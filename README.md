@@ -2,12 +2,6 @@
 
 > **Mục tiêu:** API tổng hợp các **CX scenarios** F&B tại **Hồ Chí Minh (`HCM`)**, **Hà Nội (`HAN`)** và **Đà Nẵng (`DAD`)** từ đánh giá Google Maps theo kiến trúc **2 lớp có liên kết** (`raw_reviews` → `scenario_reviews` → `scenarios`), chuẩn hóa đầu ra bằng **tiếng Việt** và quản lý danh mục **Google Business Profile (`gcid:*`) động**.
 
-## Vị trí trong hệ thống `~/opc`
-- **Tầng:** `T1` *(Công cụ & API kịch bản dùng chung — `visibility: public`; đổi sang `private`/`T2` nếu chứa dữ liệu vận hành riêng của khách hàng)*
-- **Đường dẫn:** `/Users/apple/Products/fnb-scenario-api`
-- **Kho dữ liệu nặng ngoài Git (`.har`, raw snapshots):** `/Users/apple/Artifacts/fnb-scenario-api/`
-- **Đặc tả chi tiết:** [docs/spec.md](docs/spec.md)
-
 ## Tech stack
 - **Python 3.12+ + `uv`** (đồng bộ với `fnb-supplier-api`)
 - **FastAPI + Pydantic v2** (validation nghiêm ngặt `extra="forbid"` & OpenAPI)
