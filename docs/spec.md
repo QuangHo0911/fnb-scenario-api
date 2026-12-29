@@ -12,8 +12,8 @@ Tổng hợp đánh giá khách hàng trên Google Maps thành các **CX scenari
 - **Không thu thập PII người viết review (`HG-PII-01`):** Tất cả schema đầu vào kế thừa `StrictInputModel` (`extra="forbid"`, `str_strip_whitespace=True`) để chặn cứng các trường lạ và trường PII tác giả (`author_name`, `author_url`, `profile_url`, `avatar_url`, `reviewer_id`, `user_id`).
 - **Chính sách che PII ở Lớp 1 vs địa chỉ công khai:**
   - Review bị `HG-REV-03` từ chối do chứa SĐT/email/URL/handle sẽ được **che mờ trước khi lưu** vào `raw_reviews.text_original` (`[REDACTED_URL]`, `[REDACTED_EMAIL]`, `[REDACTED_HANDLE]`, `[REDACTED_PHONE]`), đồng thời giữ `dedupe_key` tính từ văn bản gốc chuẩn hóa NFC để vẫn chống trùng lặp chính xác.
-  - Địa chỉ công khai Google Maps (`address`) vẫn được phép lưu trên `raw_reviews`.
-  - Các trường `business_name`, `district`, `review_external_id` (khi ingest) và `scenario_title`, `scenario_description`, `district`, `highlights.likes`, `highlights.dislikes` (khi tạo/cập nhật scenario) đều được quét qua `pii_guards.py` và trả `422` nếu chứa URL, email, handle liên hệ hoặc SĐT.
+  - Địa chỉ công khai Google Maps (`address`) và đường dẫn trang quán (`business_url`, đã lọc tracking/sensitive params qua `HG-BIZ-02`) vẫn được phép lưu trên `raw_reviews`/`scenarios`.
+  - Các trường `business_name`, `business_id`, `district`, `review_external_id` (khi ingest) và `scenario_title`, `scenario_description`, `district`, `highlights.likes`, `highlights.dislikes` (khi tạo/cập nhật scenario) đều được quét qua `pii_guards.py` và trả `422` nếu chứa URL, email, handle liên hệ hoặc SĐT.
 - **Không vượt CAPTCHA / anti-bot:** chỉ xây hạ tầng nhận dữ liệu sạch qua `POST /v1/ingest/reviews` và adapter nội bộ.
 - **File nặng / raw capture (`.har`, raw snapshots):** lưu ngoài Git tại `/Users/apple/Artifacts/fnb-scenario-api/` và niêm phong bằng `artifact_seal.py`.
 - **Lưu ý ToS Google Maps Platform (mục 3.2.3):** Places API (New) giới hạn tối đa 5 review/địa điểm và ToS cấm scrape/cache/tái phân phối nội dung Google Maps ra ngoài dịch vụ. Repo giữ `visibility: private` cho mục đích nghiên cứu nội bộ; nếu phát hành rộng rãi về sau cần chuyển sang nguồn được cấp phép hoặc chỉ xuất nội dung CX đã tổng hợp/viết lại.
@@ -32,7 +32,7 @@ scenarios (Lớp 2 — CX scenario chuẩn hóa tiếng Việt trả qua API)
 - Khóa chống trùng `dedupe_key`:
   - Có `review_external_id`: `(platform, pid:<place_id>, ext:<external_id>)` nếu có `place_id`, ngược lại `(platform, ext:<external_id>)`.
   - Không có `review_external_id`: `(platform, pid:<place_id> | biz:<business_name_nfc_lower>, txt:<text_nfc_lower>)`.
-- Khi `scenarios` liên kết review từ nhiều nền tảng khác nhau, `source.platform` trả `"mixed"` (không tự gán cứng `"google_maps"`). `linked_reviews` trả kèm provenance (`business_name`, `location`, `primary_category_code`, `platform`, `place_id`) và sắp xếp theo `(linked_at, raw_review_id)`.
+- Khi `scenarios` liên kết review từ nhiều nền tảng khác nhau, `source.platform` trả `"mixed"` (không tự gán cứng `"google_maps"`). `source` và `linked_reviews` trả kèm định danh quán phục vụ cập nhật review sau này: `business_id` (tự fallback từ `place_id` khi ingest nếu bỏ trống, có index để lọc nhanh) và `business_url` (đã làm sạch tracking params). `linked_reviews` còn trả kèm provenance (`business_name`, `location`, `primary_category_code`, `platform`, `place_id`) và sắp xếp theo `(linked_at, raw_review_id)`.
 
 ## 4. Tiêu chí chọn review (Hard Filter + Chấm điểm 0–100)
 
@@ -74,4 +74,7 @@ Mỗi nhóm từ khóa chỉ tính tối đa 1 lần và không cộng trùng gi
 - **`HG-PII-01`**: chặn mọi trường thừa/PII tác giả (`extra="forbid"`) và loại khoảng trắng/ký tự ẩn ở toàn bộ input schemas.
 - **`HG-REV-01..05`**: kiểm soát chất lượng review đầu vào ở Lớp 1.
 - **`HG-CAT-01..03`**: mã `category_code` hợp lệ (`^gcid:[a-z][a-z0-9_]*$`, tối đa `100` ký tự), tối đa 9 `secondary_categories` (sau khi dedupe case/khoảng trắng), fail-closed category chưa duyệt hoặc đang tắt mềm (`is_active=false`).
+- **`HG-BIZ-01..02`**:
+  - `HG-BIZ-01` (`business_id`): không placeholder/khoảng trắng/URL/email/handle/SĐT, tối đa `160` ký tự; tự động fallback từ `place_id` khi ingest nếu không truyền riêng.
+  - `HG-BIZ-02` (`business_url`): chỉ chấp nhận `http://` hoặc `https://` hợp lệ (không `user:pass@`), xóa fragment và tracking params (`utm_*`, `fbclid`, `gclid`, `igsh`, `ref`, `mc_cid`, `mc_eid`, `si`), chặn tham số nhạy cảm (`token`, `access_token`, `api_key`, `apikey`, `key`, `signature`, `sig`, `cookie`, `auth`, `password`, `secret`), tối đa `500` ký tự sau chuẩn hóa.
 - **`HG-SCN-01..04`**: `scenario_title` (6–160 ký tự, không placeholder, không PII/URL), `business_name` khác rỗng/không placeholder/không PII (áp dụng cả khi ingest), `scenario_description` đủ nội dung & không lộ SĐT/email/URL/handle, quét PII trên `district` và `highlights`, `location` ∈ `HCM | HAN | DAD`, chỉ liên kết tới `raw_reviews` ở trạng thái `accepted` có cùng `location` và `primary_category_code ∈ {primary, *secondary}`, từ chối `review_links` trùng ID khác role. *(Lưu ý: `scenario_description` hiện chưa áp cổng ngôn ngữ bắt buộc tiếng Việt ở tầng API.)*

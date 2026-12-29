@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from .normalize import count_clauses, count_words, normalize_search_text, normalize_whitespace
 from .pii_guards import detect_pii_and_links
@@ -8,10 +9,27 @@ from .review_quality import MIN_CHARS, MIN_CLAUSES, MIN_WORDS, MIN_WORDS_ABSOLUT
 
 MAX_SECONDARY_CATEGORIES = 9
 MAX_CATEGORY_CODE_LENGTH = 100
+MAX_BUSINESS_ID_LENGTH = 160
+MAX_BUSINESS_URL_LENGTH = 500
 _GCID_RE = re.compile(r"^gcid:[a-z][a-z0-9_]*$")
 _PLACEHOLDER_VALUES = {"n/a", "na", "none", "null", "tbd", "todo", "khong co", "khac", "..."}
 _PLACEHOLDER_PREFIX_RE = re.compile(r"^(?:tbd|todo)\b")
 _ALNUM_RE = re.compile(r"[A-Za-zÀ-ỹĐđ0-9]")
+_TRACKING_PARAM_PREFIXES = ("utm_",)
+_TRACKING_PARAMS = {"fbclid", "gclid", "igsh", "ref", "mc_cid", "mc_eid", "si"}
+_SENSITIVE_QUERY_PARAMS = {
+    "token",
+    "access_token",
+    "api_key",
+    "apikey",
+    "key",
+    "signature",
+    "sig",
+    "cookie",
+    "auth",
+    "password",
+    "secret",
+}
 
 
 class HardGateError(ValueError):
@@ -91,6 +109,88 @@ def validate_business_name(name: str) -> str:
             "business_name bắt buộc khác rỗng và không phải placeholder",
         )
     return validate_no_pii_text(cleaned, "business_name")
+
+
+def validate_business_id(value: str) -> str:
+    cleaned = normalize_whitespace(value)
+    if _is_placeholder_or_degenerate(cleaned):
+        raise HardGateError(
+            "HG-BIZ-01",
+            "business_id",
+            "business_id không được để trống hoặc dùng giá trị giữ chỗ",
+        )
+    if len(cleaned) > MAX_BUSINESS_ID_LENGTH:
+        raise HardGateError(
+            "HG-BIZ-01",
+            "business_id",
+            f"business_id tối đa {MAX_BUSINESS_ID_LENGTH} ký tự",
+        )
+    if any(ch.isspace() for ch in cleaned):
+        raise HardGateError(
+            "HG-BIZ-01",
+            "business_id",
+            "business_id không được chứa khoảng trắng",
+        )
+    if "://" in cleaned or cleaned.lower().startswith("www."):
+        raise HardGateError(
+            "HG-BIZ-01",
+            "business_id",
+            "business_id không phải URL — hãy đặt đường dẫn vào trường business_url",
+        )
+    if detect_pii_and_links(cleaned):
+        raise HardGateError(
+            "HG-BIZ-01",
+            "business_id",
+            "business_id không được chứa email, handle liên hệ, URL hoặc số điện thoại cá nhân",
+        )
+    return cleaned
+
+
+def validate_and_sanitize_business_url(url: str) -> str:
+    cleaned = normalize_whitespace(url)
+    if _is_placeholder_or_degenerate(cleaned):
+        raise HardGateError(
+            "HG-BIZ-02",
+            "business_url",
+            "business_url không được dùng giá trị giữ chỗ",
+        )
+    parts = urlsplit(cleaned)
+    scheme = parts.scheme.lower()
+    if scheme not in ("http", "https") or not parts.hostname:
+        raise HardGateError(
+            "HG-BIZ-02",
+            "business_url",
+            "business_url bắt buộc là URL hợp lệ dùng http:// hoặc https://",
+        )
+    if parts.username is not None or parts.password is not None:
+        raise HardGateError(
+            "HG-BIZ-02",
+            "business_url",
+            "business_url không được chứa thông tin đăng nhập (user:pass@)",
+        )
+    filtered_query: list[tuple[str, str]] = []
+    for key, val in parse_qsl(parts.query, keep_blank_values=True):
+        key_l = key.strip().lower()
+        if key_l in _SENSITIVE_QUERY_PARAMS:
+            raise HardGateError(
+                "HG-BIZ-02",
+                "business_url",
+                f"business_url chứa tham số nhạy cảm bị chặn: '{key}'",
+            )
+        if key_l in _TRACKING_PARAMS or key_l.startswith(_TRACKING_PARAM_PREFIXES):
+            continue
+        filtered_query.append((key, val))
+
+    sanitized = urlunsplit(
+        (scheme, parts.netloc, parts.path, urlencode(filtered_query, doseq=True), "")
+    )
+    if len(sanitized) > MAX_BUSINESS_URL_LENGTH:
+        raise HardGateError(
+            "HG-BIZ-02",
+            "business_url",
+            f"business_url sau chuẩn hóa tối đa {MAX_BUSINESS_URL_LENGTH} ký tự",
+        )
+    return sanitized
 
 
 def validate_highlights(likes: list[str], dislikes: list[str]) -> tuple[list[str], list[str]]:

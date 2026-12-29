@@ -84,35 +84,42 @@ def test_populated_upgrade_0001_to_0002_and_downgrade(tmp_path: Path):
     try:
         with sf() as s:
             seed_core_vn_categories(s)
-            s.add(
-                RawReview(
-                    id="rev_pop_1",
-                    business_name="Cafe A",
-                    location="HCM",
-                    raw_category="Cafe",
-                    primary_category_code="gcid:cafe",
-                    dedupe_key="d_pop_1",
-                    text_original="Great coffee and staff.",
-                    filter_status="accepted",
-                    quality_score=80,
-                    rating=4,
-                )
+            now_iso = "2026-12-29 12:00:00.000000"
+            s.execute(
+                text(
+                    "INSERT INTO raw_reviews ("
+                    "id, platform, place_id, business_name, location, district, address, "
+                    "raw_category, raw_secondary_categories_json, primary_category_code, "
+                    "secondary_category_codes_json, review_external_id, dedupe_key, text_original, "
+                    "language, rating, published_at, fetched_at, quality_score, score_breakdown_json, "
+                    "detected_aspects_json, detected_journey_stages_json, filter_status, "
+                    "reject_reasons_json, created_at, updated_at"
+                    ") VALUES ("
+                    "'rev_pop_1', 'google_maps', NULL, 'Cafe A', 'HCM', NULL, NULL, "
+                    "'Cafe', '[]', 'gcid:cafe', '[]', NULL, 'd_pop_1', 'Great coffee and staff.', "
+                    "'unknown', 4, NULL, :now, 80, '{}', '[]', '[]', 'accepted', '[]', :now, :now"
+                    ")"
+                ),
+                {"now": now_iso},
             )
-            s.add(
-                Scenario(
-                    id="scn_pop_1",
-                    scenario_title="Good coffee scenario",
-                    business_name="Cafe A",
-                    primary_category_code="gcid:cafe",
-                    location="HCM",
-                    scenario_description="Good coffee and friendly staff. Quick service and fair price.",
-                    sentiment="positive",
-                    quality_score=80,
-                    review_count_used=1,
-                    is_synthesized=False,
-                )
+            s.execute(
+                text(
+                    "INSERT INTO scenarios ("
+                    "id, scenario_title, business_name, primary_category_code, "
+                    "secondary_category_codes_json, location, district, scenario_description, "
+                    "sentiment, rating_avg, aspects_json, journey_stages_json, "
+                    "highlights_likes_json, highlights_dislikes_json, quality_score, "
+                    "review_count_used, is_synthesized, source_platform, place_id, "
+                    "published_from, published_to, created_at, updated_at"
+                    ") VALUES ("
+                    "'scn_pop_1', 'Good coffee scenario', 'Cafe A', 'gcid:cafe', "
+                    "'[]', 'HCM', NULL, 'Good coffee and friendly staff. Quick service and fair price.', "
+                    "'positive', NULL, '[]', '[]', '[]', '[]', 80, 1, 0, 'google_maps', NULL, "
+                    "NULL, NULL, :now, :now"
+                    ")"
+                ),
+                {"now": now_iso},
             )
-            s.flush()
             s.add(ScenarioReview(scenario_id="scn_pop_1", raw_review_id="rev_pop_1", role="primary"))
             s.add(
                 IngestionQuarantine(

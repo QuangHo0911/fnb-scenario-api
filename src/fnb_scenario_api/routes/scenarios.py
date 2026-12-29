@@ -52,6 +52,8 @@ def _serialize_scenario(row: Scenario) -> ScenarioResponse:
         source=ScenarioSourceInfo(
             platform=row.source_platform,
             place_id=row.place_id,
+            business_id=row.business_id,
+            business_url=row.business_url,
             review_count_used=row.review_count_used,
             published_from=row.published_from,
             published_to=row.published_to,
@@ -69,6 +71,8 @@ def _serialize_detail(row: Scenario) -> ScenarioDetailResponse:
             raw_review_id=link.raw_review.id,
             role=link.role,
             business_name=link.raw_review.business_name,
+            business_id=link.raw_review.business_id,
+            business_url=link.raw_review.business_url,
             location=LocationCode(link.raw_review.location),
             primary_category_code=link.raw_review.primary_category_code,
             platform=link.raw_review.platform,
@@ -88,6 +92,7 @@ def _serialize_detail(row: Scenario) -> ScenarioDetailResponse:
 def list_scenarios(
     location: LocationCode | None = None,
     category_code: str | None = None,
+    business_id: str | None = None,
     sentiment: Sentiment | None = None,
     aspect: AspectTag | None = None,
     journey_stage: JourneyStage | None = None,
@@ -107,6 +112,8 @@ def list_scenarios(
         stmt = stmt.where(Scenario.location == location.value)
     if category_code is not None:
         stmt = stmt.where(Scenario.primary_category_code == category_code.strip().lower())
+    if business_id is not None:
+        stmt = stmt.where(Scenario.business_id == business_id.strip())
     if sentiment is not None:
         stmt = stmt.where(Scenario.sentiment == sentiment.value)
     if is_synthesized is not None:

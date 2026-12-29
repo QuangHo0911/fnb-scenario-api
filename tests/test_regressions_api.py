@@ -719,3 +719,151 @@ def test_startup_auto_create_schema_false_after_migration(tmp_path: Path):
             "gcid:steak_house",
             "gcid:live_music_bar",
         }
+
+
+def test_business_id_and_url_validation_derivation_and_filter(tmp_path: Path):
+    with _make_client(tmp_path) as client:
+        # 1. Invalid business_id / business_url rejected with 422 (atomic batch rollback)
+        for bad_item in [
+            {
+                "business_id": "https://maps.google.com/place/abc",
+                "business_name": "Cafe Biz Test",
+                "location": "HCM",
+                "raw_category": "Cafe",
+                "text_original": CAFE_GOOD_EN,
+            },
+            {
+                "business_id": "biz with space",
+                "business_name": "Cafe Biz Test",
+                "location": "HCM",
+                "raw_category": "Cafe",
+                "text_original": CAFE_GOOD_EN,
+            },
+            {
+                "business_id": "ChIJ_bad_url",
+                "business_url": "javascript:alert(1)",
+                "business_name": "Cafe Biz Test",
+                "location": "HCM",
+                "raw_category": "Cafe",
+                "text_original": CAFE_GOOD_EN,
+            },
+            {
+                "business_id": "ChIJ_secret_key",
+                "business_url": "https://www.google.com/maps/place/Test/?cid=123&api_key=SECRET",
+                "business_name": "Cafe Biz Test",
+                "location": "HCM",
+                "raw_category": "Cafe",
+                "text_original": CAFE_GOOD_EN,
+            },
+            {
+                "business_id": "ChIJ_creds",
+                "business_url": "https://user:pass@www.google.com/maps/place/Test/",
+                "business_name": "Cafe Biz Test",
+                "location": "HCM",
+                "raw_category": "Cafe",
+                "text_original": CAFE_GOOD_EN,
+            },
+        ]:
+            resp = client.post("/v1/ingest/reviews", json={"items": [bad_item]})
+            assert resp.status_code == 422, f"Expected 422 for {bad_item}, got {resp.status_code}"
+
+        # 2. Tracking params stripped & place_id fallback to business_id
+        ingest = client.post(
+            "/v1/ingest/reviews",
+            json={
+                "items": [
+                    {
+                        "place_id": "ChIJ_workshop_01",
+                        "business_url": (
+                            "https://www.google.com/maps/place/The+Workshop/"
+                            "?cid=999&utm_source=share&fbclid=abc#reviews"
+                        ),
+                        "business_name": "The Workshop Coffee",
+                        "location": "HCM",
+                        "raw_category": "Cafe",
+                        "review_external_id": "ext_biz_1",
+                        "text_original": CAFE_GOOD_EN,
+                        "rating": 5,
+                    },
+                    {
+                        "place_id": "ChIJ_other_02",
+                        "business_id": "biz_custom_02",
+                        "business_url": "https://maps.app.goo.gl/SampleCafe?gclid=xyz",
+                        "business_name": "Cafe Khác",
+                        "location": "HCM",
+                        "raw_category": "Cafe",
+                        "review_external_id": "ext_biz_2",
+                        "text_original": CAFE_GOOD_VI,
+                        "rating": 4,
+                    },
+                ]
+            },
+        )
+        assert ingest.status_code == 200
+        r1_id = ingest.json()["outcomes"][0]["raw_review_id"]
+        r2_id = ingest.json()["outcomes"][1]["raw_review_id"]
+
+        r1 = client.get(f"/v1/raw-reviews/{r1_id}").json()
+        assert r1["business_id"] == "ChIJ_workshop_01"
+        assert r1["business_url"] == "https://www.google.com/maps/place/The+Workshop/?cid=999"
+
+        r2 = client.get(f"/v1/raw-reviews/{r2_id}").json()
+        assert r2["business_id"] == "biz_custom_02"
+        assert r2["business_url"] == "https://maps.app.goo.gl/SampleCafe"
+
+        # 3. Filter raw-reviews by business_id
+        filtered_rr = client.get("/v1/raw-reviews", params={"business_id": "ChIJ_workshop_01"}).json()
+        assert [x["id"] for x in filtered_rr] == [r1_id]
+
+        # 4. Scenario auto-derives business_id & business_url from linked review
+        scn = client.post(
+            "/v1/scenarios",
+            json={
+                "scenario_title": "Trải nghiệm cà phê có sẵn mã quán và đường dẫn",
+                "business_name": "The Workshop Coffee",
+                "primary_category_code": "gcid:cafe",
+                "location": "HCM",
+                "scenario_description": (
+                    "Khách tìm quán cà phê ngon, bước lên cầu thang được nhân viên chào đón và đưa menu nhanh. "
+                    "Đồ uống lên nhanh, hương vị ổn và mức giá hợp lý dù càng về sau càng đông."
+                ),
+                "sentiment": "positive",
+                "raw_review_ids": [r1_id],
+            },
+        )
+        assert scn.status_code == 201
+        d = scn.json()
+        assert d["source"]["business_id"] == "ChIJ_workshop_01"
+        assert d["source"]["business_url"] == "https://www.google.com/maps/place/The+Workshop/?cid=999"
+        assert d["linked_reviews"][0]["business_id"] == "ChIJ_workshop_01"
+        assert (
+            d["linked_reviews"][0]["business_url"]
+            == "https://www.google.com/maps/place/The+Workshop/?cid=999"
+        )
+
+        # 5. Filter scenarios by business_id & PATCH update/null-clear
+        filtered_scn = client.get("/v1/scenarios", params={"business_id": "ChIJ_workshop_01"}).json()
+        assert [x["id"] for x in filtered_scn] == [d["id"]]
+
+        patched = client.patch(
+            f"/v1/scenarios/{d['id']}",
+            json={
+                "business_id": "biz_override_99",
+                "business_url": "https://www.google.com/maps/place/Workshop+Updated/?utm_medium=cpc&cid=999",
+            },
+        )
+        assert patched.status_code == 200
+        assert patched.json()["source"]["business_id"] == "biz_override_99"
+        assert (
+            patched.json()["source"]["business_url"]
+            == "https://www.google.com/maps/place/Workshop+Updated/?cid=999"
+        )
+
+        cleared = client.patch(
+            f"/v1/scenarios/{d['id']}",
+            json={"business_id": None, "business_url": None},
+        )
+        assert cleared.status_code == 200
+        assert cleared.json()["source"]["business_id"] is None
+        assert cleared.json()["source"]["business_url"] is None
+

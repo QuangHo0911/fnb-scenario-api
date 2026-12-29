@@ -19,6 +19,8 @@ def _to_response(row: RawReview) -> RawReviewResponse:
         id=row.id,
         platform=row.platform,
         place_id=row.place_id,
+        business_id=row.business_id,
+        business_url=row.business_url,
         business_name=row.business_name,
         location=LocationCode(row.location),
         district=row.district,
@@ -77,6 +79,7 @@ def list_raw_reviews(
     location: LocationCode | None = None,
     filter_status: ReviewFilterStatus | None = None,
     primary_category_code: str | None = None,
+    business_id: str | None = None,
     language: ReviewLanguage | None = None,
     rating: int | None = Query(default=None, ge=1, le=5),
     min_quality_score: int | None = Query(default=None, ge=0, le=100),
@@ -92,6 +95,8 @@ def list_raw_reviews(
         stmt = stmt.where(RawReview.filter_status == filter_status.value)
     if primary_category_code is not None:
         stmt = stmt.where(RawReview.primary_category_code == primary_category_code.strip().lower())
+    if business_id is not None:
+        stmt = stmt.where(RawReview.business_id == business_id.strip())
     if language is not None:
         stmt = stmt.where(RawReview.language == language.value)
     if rating is not None:

@@ -17,6 +17,8 @@ from ..db.models import (
 from ..enums import MappingStatus, QuarantineStatus, ReviewFilterStatus, ScenarioReviewRole
 from ..hard_gates import (
     HardGateError,
+    validate_and_sanitize_business_url,
+    validate_business_id,
     validate_business_name,
     validate_category_code,
     validate_highlights,
@@ -118,9 +120,17 @@ def _to_utc_aware(dt):
 
 def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestReviewsResponse:
     # Validate metadata fields upfront across the whole batch so HardGateError fails atomically.
-    validated_items: list[tuple[str, str | None, str | None, str | None, str]] = []
+    validated_items: list[
+        tuple[str, str | None, str | None, str | None, str | None, str | None, str | None, str]
+    ] = []
     for item in payload.items:
         business_name = validate_business_name(item.business_name)
+        place_id = normalize_whitespace(item.place_id) or None if item.place_id else None
+        raw_bid = item.business_id if item.business_id else place_id
+        business_id = validate_business_id(raw_bid) if raw_bid else None
+        business_url = (
+            validate_and_sanitize_business_url(item.business_url) if item.business_url else None
+        )
         district = validate_no_pii_text(item.district, "district") or None if item.district else None
         review_external_id = (
             validate_no_pii_text(item.review_external_id, "review_external_id") or None
@@ -129,7 +139,9 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
         )
         address = normalize_whitespace(item.address) or None if item.address else None
         platform = normalize_whitespace(item.platform).lower()
-        validated_items.append((business_name, district, review_external_id, address, platform))
+        validated_items.append(
+            (business_name, place_id, business_id, business_url, district, review_external_id, address, platform)
+        )
 
     outcomes: list[IngestItemOutcome] = []
     accepted_cnt = 0
@@ -138,11 +150,20 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
     duplicate_cnt = 0
 
     for idx, item in enumerate(payload.items):
-        business_name, district, review_external_id, address, platform = validated_items[idx]
+        (
+            business_name,
+            place_id,
+            business_id,
+            business_url,
+            district,
+            review_external_id,
+            address,
+            platform,
+        ) = validated_items[idx]
         text_original = item.text_original.strip()
         dedupe_key = compute_review_dedupe_key(
             platform=platform,
-            place_id=item.place_id,
+            place_id=place_id,
             business_name=business_name,
             external_id=review_external_id,
             text_original=text_original,
@@ -219,7 +240,9 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
 
         review = RawReview(
             platform=platform,
-            place_id=item.place_id,
+            place_id=place_id,
+            business_id=business_id,
+            business_url=business_url,
             business_name=business_name,
             location=item.location.value,
             district=district,
@@ -454,6 +477,18 @@ def create_scenario(session: Session, payload: ScenarioCreate) -> Scenario:
 
     unique_place_ids = {r.place_id for r in reviews if r.place_id}
     place_id = next(iter(unique_place_ids)) if len(unique_place_ids) == 1 else None
+    unique_business_ids = {r.business_id for r in reviews if r.business_id}
+    business_id = (
+        validate_business_id(payload.business_id)
+        if payload.business_id
+        else (next(iter(unique_business_ids)) if len(unique_business_ids) == 1 else None)
+    )
+    unique_business_urls = {r.business_url for r in reviews if r.business_url}
+    business_url = (
+        validate_and_sanitize_business_url(payload.business_url)
+        if payload.business_url
+        else (next(iter(unique_business_urls)) if len(unique_business_urls) == 1 else None)
+    )
     unique_platforms = {r.platform for r in reviews}
     source_platform = next(iter(unique_platforms)) if len(unique_platforms) == 1 else "mixed"
 
@@ -486,6 +521,8 @@ def create_scenario(session: Session, payload: ScenarioCreate) -> Scenario:
         is_synthesized=len(reviews) > 1,
         source_platform=source_platform,
         place_id=place_id,
+        business_id=business_id,
+        business_url=business_url,
         published_from=published_from,
         published_to=published_to,
     )
@@ -526,6 +563,16 @@ def update_scenario(session: Session, scenario: Scenario, payload: ScenarioUpdat
             scenario.district = None
         else:
             scenario.district = validate_no_pii_text(payload.district, "district") or None
+    if "business_id" in payload.model_fields_set:
+        scenario.business_id = (
+            validate_business_id(payload.business_id) if payload.business_id is not None else None
+        )
+    if "business_url" in payload.model_fields_set:
+        scenario.business_url = (
+            validate_and_sanitize_business_url(payload.business_url)
+            if payload.business_url is not None
+            else None
+        )
 
     session.commit()
     session.refresh(scenario)

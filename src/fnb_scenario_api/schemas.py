@@ -127,6 +127,8 @@ class CategoryMappingResponse(BaseModel):
 class RawReviewIngestItem(StrictInputModel):
     platform: CleanStr = Field(default="google_maps", min_length=1, max_length=50)
     place_id: CleanOptStr = Field(default=None, max_length=160)
+    business_id: CleanOptStr = Field(default=None, max_length=160)
+    business_url: CleanOptStr = Field(default=None, max_length=500)
     business_name: CleanStr = Field(..., min_length=1, max_length=240)
     location: LocationCode
     district: CleanOptStr = Field(default=None, max_length=120)
@@ -189,6 +191,8 @@ class RawReviewResponse(BaseModel):
     id: str
     platform: str
     place_id: str | None
+    business_id: str | None
+    business_url: str | None
     business_name: str
     location: LocationCode
     district: str | None
@@ -265,6 +269,8 @@ class ScenarioCategoryInfo(BaseModel):
 class ScenarioSourceInfo(BaseModel):
     platform: str
     place_id: str | None
+    business_id: str | None
+    business_url: str | None
     review_count_used: int
     published_from: datetime | None
     published_to: datetime | None
@@ -279,6 +285,8 @@ class ScenarioReviewLinkInput(StrictInputModel):
 class ScenarioCreate(StrictInputModel):
     scenario_title: CleanStr = Field(..., min_length=6, max_length=160)
     business_name: CleanStr = Field(..., min_length=1, max_length=240)
+    business_id: CleanOptStr = Field(default=None, max_length=160)
+    business_url: CleanOptStr = Field(default=None, max_length=500)
     primary_category_code: CleanStr = Field(..., min_length=1, max_length=100, examples=["gcid:cafe"])
     secondary_categories: list[Annotated[CleanStr, Field(max_length=100)]] = Field(
         default_factory=list, max_length=50
@@ -296,6 +304,8 @@ class ScenarioCreate(StrictInputModel):
 
 class ScenarioUpdate(StrictInputModel):
     scenario_title: CleanStr | None = Field(default=None, min_length=6, max_length=160)
+    business_id: CleanOptStr = Field(default=None, max_length=160)
+    business_url: CleanOptStr = Field(default=None, max_length=500)
     scenario_description: CleanStr | None = Field(default=None, min_length=1, max_length=8000)
     sentiment: Sentiment | None = None
     aspects: list[AspectTag] | None = None
@@ -308,6 +318,8 @@ class ScenarioLinkedReview(BaseModel):
     raw_review_id: str
     role: str
     business_name: str
+    business_id: str | None
+    business_url: str | None
     location: LocationCode
     primary_category_code: str | None
     platform: str
