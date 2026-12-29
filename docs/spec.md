@@ -16,7 +16,7 @@ Tổng hợp đánh giá khách hàng trên Google Maps thành các **CX scenari
   - Các trường `business_name`, `business_id`, `district`, `review_external_id` (khi ingest) và `scenario_title`, `scenario_description`, `district`, `highlights.likes`, `highlights.dislikes` (khi tạo/cập nhật scenario) đều được quét qua `pii_guards.py` và trả `422` nếu chứa URL, email, handle liên hệ hoặc SĐT.
 - **Không vượt CAPTCHA / anti-bot:** chỉ xây hạ tầng nhận dữ liệu sạch qua `POST /v1/ingest/reviews` và adapter nội bộ.
 - **File nặng / raw capture (`.har`, raw snapshots):** lưu ngoài Git tại `/Users/apple/Artifacts/fnb-scenario-api/` và niêm phong bằng `artifact_seal.py`.
-- **Lưu ý ToS Google Maps Platform (mục 3.2.3):** Places API (New) giới hạn tối đa 5 review/địa điểm và ToS cấm scrape/cache/tái phân phối nội dung Google Maps ra ngoài dịch vụ. Repo giữ `visibility: private` cho mục đích nghiên cứu nội bộ; nếu phát hành rộng rãi về sau cần chuyển sang nguồn được cấp phép hoặc chỉ xuất nội dung CX đã tổng hợp/viết lại.
+- **Lưu ý ToS Google Maps Platform (mục 3.2.3):** Places API (New) giới hạn tối đa 5 review/địa điểm và ToS cấm scrape/cache/tái phân phối nội dung Google Maps ra ngoài dịch vụ. Repo hiện ở `visibility: public` (chỉ chứa code khung, schema, Hard Gates và test giả lập); tuyệt đối không commit dữ liệu Google Maps thô hay `.har` vào repo, và khi phát hành dữ liệu thật cần dùng nguồn được cấp phép hoặc chỉ xuất nội dung CX đã tổng hợp/viết lại.
 
 ## 3. Kiến trúc 2 lớp có liên kết & thời gian chuẩn UTC
 

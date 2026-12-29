@@ -3,7 +3,7 @@
 > **Mục tiêu:** API tổng hợp các **CX scenarios** F&B tại **Hồ Chí Minh (`HCM`)**, **Hà Nội (`HAN`)** và **Đà Nẵng (`DAD`)** từ đánh giá Google Maps theo kiến trúc **2 lớp có liên kết** (`raw_reviews` → `scenario_reviews` → `scenarios`), chuẩn hóa đầu ra bằng **tiếng Việt** và quản lý danh mục **Google Business Profile (`gcid:*`) động**.
 
 ## Vị trí trong hệ thống `~/opc`
-- **Tầng:** `T1` *(Công cụ & API kịch bản dùng chung — `visibility: private`; đổi sang `T2` nếu chứa dữ liệu vận hành riêng của khách hàng)*
+- **Tầng:** `T1` *(Công cụ & API kịch bản dùng chung — `visibility: public`; đổi sang `private`/`T2` nếu chứa dữ liệu vận hành riêng của khách hàng)*
 - **Đường dẫn:** `/Users/apple/Products/fnb-scenario-api`
 - **Kho dữ liệu nặng ngoài Git (`.har`, raw snapshots):** `/Users/apple/Artifacts/fnb-scenario-api/`
 - **Đặc tả chi tiết:** [docs/spec.md](docs/spec.md)
@@ -58,7 +58,7 @@ uv run uvicorn fnb_scenario_api.main:app --reload
 - `HG-PII-01` chặn cứng mọi trường thừa/PII tác giả (`extra="forbid"`) trên toàn bộ input schemas (`author_name`, `author_url`, `profile_url`, `avatar_url`, `reviewer_id`, `user_id`, ...).
 - Quét URL/short-link/email/`@handle`/SĐT (kể cả ký tự ẩn zero-width & obfuscation `[at]`/`[dot]`/`hxxps://`) qua module dùng chung `pii_guards.py` trên nội dung review và metadata kịch bản/ingest (riêng `address` công khai từ Google Maps được phép lưu ở `raw_reviews`).
 - Không tích hợp vượt CAPTCHA/anti-bot.
-- Giữ `.har` / raw capture ngoài Git tại `/Users/apple/Artifacts/fnb-scenario-api/` và giữ repo ở `visibility: private`.
+- Giữ `.har` / raw capture, review Google Maps thô và dữ liệu riêng của khách ngoài Git tại `/Users/apple/Artifacts/fnb-scenario-api/` (repo `visibility: public` — chỉ đẩy code khung, schema, test giả lập hoặc dữ liệu được cấp phép/tổng hợp).
 
 ## Trạng thái
 - Đã hoàn thiện FastAPI + Pydantic v2 + SQLAlchemy 2.0 (`UTCDateTime`, `JSON(none_as_null=True)`, `CHECK` constraints, `RESTRICT` FKs) + Alembic (`0001_initial_schema` → `0002_hardening_constraints` → `0003_add_business_id_url`) + Review Quality Engine + `pii_guards.py` + Hard Gates (`HG-BIZ-01..02` cho `business_id`/`business_url`) + test suite.
