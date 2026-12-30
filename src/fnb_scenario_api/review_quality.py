@@ -19,9 +19,15 @@ MIN_WORDS = 25
 MIN_WORDS_ABSOLUTE = 12
 MIN_CHARS = 120
 MIN_CLAUSES = 2
-DEFAULT_MIN_SCORE = 60
+MIN_NON_LATIN_CHARS = 10
+DEFAULT_MIN_SCORE = 50
 DEFAULT_MAX_AGE_DAYS = 730
 MAX_FUTURE_SKEW = timedelta(days=1)
+
+# Languages scored directly without requiring Vietnamese translation first.
+_DIRECT_SCORE_LANGUAGES: frozenset[ReviewLanguage] = frozenset(
+    {ReviewLanguage.VI, ReviewLanguage.EN, ReviewLanguage.MIXED}
+)
 
 # Each keyword group matches at most once and uses strict Unicode word boundaries.
 # Short/ambiguous Vietnamese terms are kept in accented NFC lowercase form so unrelated
@@ -45,6 +51,7 @@ _ASPECT_KEYWORDS: dict[AspectTag, tuple[KeywordGroup, ...]] = {
         ("coffee",), ("espresso",), ("latte",), ("tea",), ("cocktail", "cocktails"),
         ("wine",), ("beer",), ("drink", "drinks"), ("palate",), ("milk wash",),
         ("rooibos",), ("mocktail", "mocktails"), ("barista",), ("bartender",),
+        ("selection", "selections"),
         ("cà phê", "ca phe"), ("trà",), ("đồ uống", "do uong"), ("rượu",), ("bia",),
         ("nước uống", "nuoc uong"), ("nước ép", "nuoc ep"), ("pha chế", "pha che"),
         ("vị đặc trưng", "vi dac trung"),
@@ -66,10 +73,13 @@ _ASPECT_KEYWORDS: dict[AspectTag, tuple[KeywordGroup, ...]] = {
     ),
     AspectTag.AMBIENCE: (
         ("ambience", "ambiance"), ("atmosphere",), ("vibe",), ("decor",),
-        ("lighting",), ("cozy",), ("loud",), ("noisy",), ("quiet",), ("crowded",),
+        ("lighting",), ("natural light",), ("cozy",), ("loud",), ("noisy",),
+        ("quiet",), ("spacious",), ("crowded",), ("loft",), ("chill",),
         ("air conditioning",), ("smell",), ("view",),
-        ("không gian", "khong gian"), ("ánh sáng", "anh sang"), ("ồn", "ồn ào"),
-        ("yên tĩnh", "yen tinh"), ("đông đúc", "đông khách", "quán đông", "khach dong"),
+        ("không gian", "khong gian"), ("ánh sáng", "anh sang"),
+        ("ánh sáng tự nhiên", "anh sang tu nhien"), ("ồn", "ồn ào"),
+        ("yên tĩnh", "yen tinh"), ("rộng thoáng", "rong thoang"), ("thoáng mát", "thoang mat"),
+        ("đông đúc", "đông khách", "quán đông", "khach dong"),
         ("ấm cúng", "am cung"), ("ngột ngạt", "ngot ngat"),
     ),
     AspectTag.MUSIC_ACOUSTIC: (
@@ -89,10 +99,15 @@ _ASPECT_KEYWORDS: dict[AspectTag, tuple[KeywordGroup, ...]] = {
     ),
     AspectTag.SEATING_FLOW: (
         ("seat", "seated", "seating"), ("table", "tables"),
-        ("staircase", "stairs"), ("parking",), ("walked up",),
+        ("staircase", "stairs"), ("upstairs",), ("climbing up", "climb up"),
+        ("difficult to find", "hard to find", "obscure entrance", "entrance"),
+        ("parking",), ("walked up",),
         ("layout",), ("indoor",), ("outdoor",), ("rooftop",),
         ("xếp chỗ", "xep cho"), ("chỗ ngồi", "cho ngoi"), ("bàn",),
-        ("cầu thang", "cau thang"), ("gửi xe", "gui xe"), ("bãi xe", "bai xe"),
+        ("cầu thang", "cau thang"), ("tầng lầu", "tang lau"), ("trên lầu", "tren lau"),
+        ("tầng 2", "tầng 3"), ("khu chung cư", "chung cư", "chung cu"),
+        ("khó tìm", "kho tim", "dễ tìm", "de tim"), ("trong hẻm", "ngõ nhỏ"),
+        ("gửi xe", "gui xe"), ("bãi xe", "bai xe"),
         ("ngoài trời", "ngoai troi"), ("sân thượng", "san thuong"),
     ),
     AspectTag.HYGIENE: (
@@ -113,15 +128,20 @@ _JOURNEY_KEYWORDS: dict[JourneyStage, tuple[KeywordGroup, ...]] = {
     JourneyStage.DISCOVERY: (
         ("randomly found",), ("looking for",), ("for the need",), ("heard about",),
         ("visited",), ("came here",), ("stopped by",), ("first time",), ("found this place",),
+        ("difficult to find", "hard to find", "hidden gem", "obscure entrance"),
         ("tình cờ", "tinh co"), ("tìm quán", "tim quan"),
+        ("khó tìm", "kho tim", "dễ tìm", "de tim"), ("vị trí", "vi tri"),
         ("ghé thử", "ghe thu", "ghé quán", "ghe quan"), ("lần đầu", "lan dau"),
         ("được giới thiệu", "duoc gioi thieu"), ("thấy trên mạng", "thay tren mang"),
     ),
     JourneyStage.ARRIVAL_GREETING: (
-        ("walked up",), ("staircase", "stairs"), ("entered",), ("arrived",),
-        ("greeted",), ("welcome", "welcomed"), ("door",), ("parking",),
+        ("walked up",), ("staircase", "stairs"), ("upstairs",), ("climbing up", "climb up"),
+        ("entered",), ("arrived",), ("greeted",), ("welcome", "welcomed"),
+        ("door", "entrance"), ("parking",),
         ("bước vào", "buoc vao"), ("gửi xe", "gui xe"), ("chào đón", "chao don"),
-        ("cầu thang", "cau thang"), ("đón tiếp", "don tiep"), ("vừa đến", "vua den"),
+        ("cầu thang", "cau thang"), ("tầng lầu", "tang lau"), ("trên lầu", "tren lau"),
+        ("khu chung cư", "chung cư", "chung cu"),
+        ("đón tiếp", "don tiep"), ("vừa đến", "vua den"),
     ),
     JourneyStage.SEATING: (
         ("seat you", "seated"), ("table",), ("brought over menu", "bring over menus", "menu", "menus"),
@@ -147,9 +167,11 @@ _JOURNEY_KEYWORDS: dict[JourneyStage, tuple[KeywordGroup, ...]] = {
     ),
     JourneyStage.AMBIENCE_LIVE: (
         ("live music",), ("band",), ("singer",), ("music",), ("busier",),
-        ("crowded",), ("vibe",), ("atmosphere",),
+        ("crowded",), ("vibe",), ("atmosphere",), ("nice place to work", "good for work"),
         ("nhạc sống", "nhac song"), ("ban nhạc", "ban nhac"), ("ca sĩ", "ca si"),
         ("đông dần", "dong dan"), ("không gian", "khong gian"),
+        ("yên tĩnh", "yen tinh"), ("rộng thoáng", "rong thoang"),
+        ("ánh sáng tự nhiên", "anh sang tu nhien"),
         ("âm thanh", "am thanh"), ("ồn ào", "on ao"),
     ),
     JourneyStage.PAYMENT: (
@@ -189,19 +211,30 @@ _SPECIFICITY_CUES: tuple[KeywordGroup, ...] = (
     ("không đồng đều", "khong dong deu"), ("kén khẩu vị", "ken khau vi"),
     ("đậm đà", "dam da"), ("hơi ồn", "quá ồn"), ("lịch sự", "lich su"),
     ("hơi chậm", "hoi cham"), ("hơi cao", "hoi cao"), ("ổn định", "on dinh"),
+    ("difficult to find", "hard to find"), ("upstairs",), ("climbing up",),
+    ("obscure entrance",), ("selection", "selections"), ("spacious",),
+    ("natural light",), ("quiet",), ("worth climbing",),
+    ("yên tĩnh", "yen tinh"), ("rộng thoáng", "rong thoang"), ("thoáng mát", "thoang mat"),
+    ("ánh sáng tự nhiên", "anh sang tu nhien"), ("nhiều ánh sáng", "nhieu anh sang"),
+    ("pha chế cẩn thận", "pha che can than"), ("cẩn thận", "can than"),
+    ("tầng lầu", "tang lau"), ("trên lầu", "tren lau"), ("khó tìm", "kho tim"),
+    ("dễ tìm", "de tim"), ("khu chung cư", "chung cu"), ("rất đẹp", "rat dep"),
+    ("quá đẹp", "qua dep"),
 )
 
 _CONTEXT_CUES: tuple[KeywordGroup, ...] = (
     ("busier",), ("day progressed",), ("evening",), ("weekend",), ("lunch",),
     ("dinner",), ("morning",), ("night",), ("for a place like this",),
     ("price", "prices"), ("affordable",), ("expensive",), ("group",),
-    ("friends",), ("date",), ("work",), ("solo",), ("tourist",),
-    ("need of",), ("randomly found",),
+    ("friends",), ("date",), ("work",), ("study",), ("solo",), ("tourist",),
+    ("downtown",), ("district",), ("need of",), ("randomly found",),
     ("buổi tối", "buoi toi", "tối thứ"), ("buổi trưa", "buoi trua"),
     ("buổi sáng", "buoi sang"), ("cuối tuần", "cuoi tuan"),
     ("giờ cao điểm", "gio cao diem"), ("đông dần", "dong dan"),
     ("giá",), ("hợp lý", "hop ly"), ("đắt",), ("đi nhóm", "di nhom"),
-    ("hẹn hò", "hen ho"), ("làm việc", "lam viec"), ("một mình", "mot minh"),
+    ("hẹn hò", "hen ho"), ("làm việc", "lam viec"), ("học tập", "hoc tap"),
+    ("gặp gỡ bạn bè", "gap go ban be"), ("trung tâm", "trung tam"),
+    ("quận 1", "quan 1"), ("một mình", "mot minh"),
     ("du lịch", "du lich"), ("khách đông", "khach dong"), ("ngày thường", "ngay thuong"),
 )
 
@@ -221,7 +254,8 @@ _VERDICT_CUES: tuple[KeywordGroup, ...] = (
     ("giới thiệu", "gioi thieu"), ("khuyến nghị", "khuyen nghi"),
     ("đáng thử", "dang thu"), ("không nên", "khong nen"),
     ("sẽ ghé", "se ghe"), ("tránh",), ("không đáng", "khong dang"),
-    ("nên thử", "nen thu"),
+    ("nên thử", "nen thu"), ("thích hợp", "thich hop"), ("phù hợp", "phu hop"),
+    ("suitable for",), ("great for",), ("good for",),
 )
 
 _BLAND_FILLER_CUES: tuple[KeywordGroup, ...] = (
@@ -262,7 +296,8 @@ class ReviewQualityResult:
     clause_count: int
     passed_hard_filters: bool
     accepted: bool
-    quality_score: int
+    needs_translation: bool = False
+    quality_score: int = 0
     score_breakdown: dict[str, int] = field(default_factory=dict)
     detected_aspects: list[str] = field(default_factory=list)
     detected_journey_stages: list[str] = field(default_factory=list)
@@ -360,11 +395,6 @@ def _is_keyword_stuffing(nfc_lower: str, aspect_count: int) -> bool:
     )
     prose_ratio = non_lex_count / total
 
-    # Pure or lightly stopword-padded bag-of-keywords dump.
-    if lex_ratio >= 0.78 and prose_ratio < 0.10:
-        return True
-
-    # Heavily stopword-padded dump: long clause packed almost entirely with aspect/lexicon tokens.
     max_chunk_lex = max(
         (
             sum(
@@ -376,6 +406,12 @@ def _is_keyword_stuffing(nfc_lower: str, aspect_count: int) -> bool:
         ),
         default=0,
     )
+    # Jammed run-on lexicon dump (including lightly stopword-padded or VI bag-of-keywords dumps).
+    if lex_ratio >= 0.78 and max_chunk_lex >= 10:
+        return True
+    # Comma-separated bare noun/aspect list dump without prose context.
+    if aspect_density >= 0.70 and lex_ratio >= 0.85 and prose_ratio < 0.10:
+        return True
     return prose_ratio < 0.08 and aspect_density >= 0.45 and max_chunk_lex >= 7
 
 
@@ -390,30 +426,30 @@ def _is_all_caps_shouting(text: str) -> bool:
 def evaluate_review_quality(
     text_original: str,
     *,
+    text_vi: str | None = None,
     published_at: datetime | None = None,
     reference_time: datetime | None = None,
     min_score: int = DEFAULT_MIN_SCORE,
     max_age_days: int | None = DEFAULT_MAX_AGE_DAYS,
 ) -> ReviewQualityResult:
-    cleaned = normalize_whitespace(text_original or "")
-    nfc_lower = cleaned.lower()
-    lang = detect_language(cleaned)
-    word_count = count_words(cleaned)
-    char_count = len(cleaned)
-    clause_count = count_clauses(cleaned)
+    raw_cleaned = normalize_whitespace(text_original or "")
+    lang = detect_language(raw_cleaned)
+    vi_cleaned = normalize_whitespace(text_vi) if text_vi else ""
 
+    # Run HG-REV-01/03/05 on raw text (always verify source isn't empty, spam, PII, or stale).
     reject_reasons: list[str] = []
 
-    # HG-REV-01: non-empty real text
-    if not cleaned or not re.search(r"[A-Za-zÀ-ỹĐđ]", cleaned):
+    # HG-REV-01: non-empty real text in ANY human script (Latin, Vietnamese, CJK, Hangul, Thai, Cyrillic...)
+    if not raw_cleaned or not any(ch.isalpha() for ch in raw_cleaned):
         reject_reasons.append("HG-REV-01: empty or non-textual review content")
         return ReviewQualityResult(
             language=lang,
-            word_count=word_count,
-            char_count=char_count,
-            clause_count=clause_count,
+            word_count=count_words(raw_cleaned),
+            char_count=len(raw_cleaned),
+            clause_count=count_clauses(raw_cleaned),
             passed_hard_filters=False,
             accepted=False,
+            needs_translation=False,
             quality_score=0,
             score_breakdown={
                 "specificity_likes_dislikes": 0,
@@ -425,7 +461,88 @@ def evaluate_review_quality(
             reject_reasons=reject_reasons,
         )
 
-    # HG-REV-02: pragmatic minimum length & structure (keeps concise journey reviews like 56 words)
+    # Check PII/spam/URL/promo on original text (and on translation if provided).
+    check_text = raw_cleaned if not vi_cleaned else f"{raw_cleaned}\n{vi_cleaned}"
+    pii_hits = detect_pii_and_links(check_text)
+    if "url" in pii_hits:
+        reject_reasons.append("HG-REV-03: contains URL/link")
+    if "email" in pii_hits:
+        reject_reasons.append("HG-REV-03: contains email address")
+    if "handle" in pii_hits:
+        reject_reasons.append("HG-REV-03: contains messaging handle")
+    if "phone" in pii_hits:
+        reject_reasons.append("HG-REV-03: contains phone number")
+    if has_promo_spam(check_text):
+        reject_reasons.append("HG-REV-03: promotional/voucher spam signal")
+
+    # When evaluating non-VI/EN/MIXED review WITHOUT a Vietnamese translation yet,
+    # accept substantive texts into `TRANSLATION_PENDING_VI` quarantine instead of dropping them.
+    if not vi_cleaned and lang not in _DIRECT_SCORE_LANGUAGES:
+        alpha_chars = sum(1 for ch in raw_cleaned if ch.isalpha())
+        raw_words = count_words(raw_cleaned)
+        raw_clauses = count_clauses(raw_cleaned)
+        is_cjk_like = lang in (ReviewLanguage.ZH, ReviewLanguage.JA, ReviewLanguage.KO, ReviewLanguage.TH)
+        if is_cjk_like:
+            if alpha_chars < MIN_NON_LATIN_CHARS:
+                reject_reasons.append(
+                    f"HG-REV-02: insufficient non-Latin length (alpha_chars={alpha_chars} < {MIN_NON_LATIN_CHARS})"
+                )
+        elif raw_words < MIN_WORDS_ABSOLUTE or (raw_words < MIN_WORDS and len(raw_cleaned) < MIN_CHARS):
+            reject_reasons.append(
+                f"HG-REV-02: insufficient length/structure (words={raw_words}, chars={len(raw_cleaned)}, clauses={raw_clauses})"
+            )
+
+        if _has_excessive_repetition(raw_cleaned.lower()):
+            reject_reasons.append("HG-REV-03: excessive token repetition")
+        if _is_all_caps_shouting(raw_cleaned):
+            reject_reasons.append("HG-REV-03: all-caps low-signal text")
+
+        if published_at is not None:
+            ref = reference_time or datetime.now(UTC)
+            now = ref if ref.tzinfo is not None else ref.replace(tzinfo=UTC)
+            pub = published_at if published_at.tzinfo is not None else published_at.replace(tzinfo=UTC)
+            now_utc = now.astimezone(UTC)
+            pub_utc = pub.astimezone(UTC)
+            if (pub_utc - now_utc) > MAX_FUTURE_SKEW:
+                future_days = (pub_utc - now_utc).days
+                reject_reasons.append(f"HG-REV-05: published_at is in the future ({future_days} days ahead)")
+            elif max_age_days is not None:
+                age_days = (now_utc - pub_utc).days
+                if age_days > max_age_days:
+                    reject_reasons.append(
+                        f"HG-REV-05: review too old ({age_days} days > {max_age_days} days)"
+                    )
+
+        passed_pre = len(reject_reasons) == 0
+        if passed_pre:
+            reject_reasons.append("TRANSLATION_PENDING_VI")
+        return ReviewQualityResult(
+            language=lang,
+            word_count=raw_words,
+            char_count=len(raw_cleaned),
+            clause_count=raw_clauses,
+            passed_hard_filters=passed_pre,
+            accepted=False,
+            needs_translation=passed_pre,
+            quality_score=0,
+            score_breakdown={
+                "specificity_likes_dislikes": 0,
+                "journey_progression": 0,
+                "context_signals": 0,
+                "balance_and_verdict": 0,
+                "natural_depth": 0,
+            },
+            reject_reasons=reject_reasons,
+        )
+
+    # Score using Vietnamese translation (`text_vi`) whenever provided, otherwise original VI/EN/MIXED text.
+    cleaned = vi_cleaned or raw_cleaned
+    nfc_lower = cleaned.lower()
+    word_count = count_words(cleaned)
+    char_count = len(cleaned)
+    clause_count = count_clauses(cleaned)
+
+    # HG-REV-02: pragmatic minimum length & structure
     if (
         word_count < MIN_WORDS_ABSOLUTE
         or (word_count < MIN_WORDS and char_count < MIN_CHARS)
@@ -435,18 +552,6 @@ def evaluate_review_quality(
             f"HG-REV-02: insufficient length/structure (words={word_count}, chars={char_count}, clauses={clause_count})"
         )
 
-    # HG-REV-03: spam, promo, contact leaks, excessive repetition, shouting
-    pii_hits = detect_pii_and_links(cleaned)
-    if "url" in pii_hits:
-        reject_reasons.append("HG-REV-03: contains URL/link")
-    if "email" in pii_hits:
-        reject_reasons.append("HG-REV-03: contains email address")
-    if "handle" in pii_hits:
-        reject_reasons.append("HG-REV-03: contains messaging handle")
-    if "phone" in pii_hits:
-        reject_reasons.append("HG-REV-03: contains phone number")
-    if has_promo_spam(cleaned):
-        reject_reasons.append("HG-REV-03: promotional/voucher spam signal")
     if _has_excessive_repetition(nfc_lower):
         reject_reasons.append("HG-REV-03: excessive token repetition")
     if _is_all_caps_shouting(cleaned):
@@ -507,16 +612,16 @@ def evaluate_review_quality(
     if stage_count >= 4:
         journey_score = 30
     elif stage_count == 3:
-        journey_score = 24
+        journey_score = 26
     elif stage_count == 2:
-        journey_score = 18
+        journey_score = 22
     elif stage_count == 1:
-        journey_score = 8
+        journey_score = 15
     else:
         journey_score = 0
 
     if spec_hits == 0 and has_bland_filler:
-        journey_score = min(journey_score, 18)
+        journey_score = min(journey_score, 15)
 
     ctx_hits = len(_match_groups(nfc_lower, _COMPILED_CONTEXT))
     context_score = min(15, ctx_hits * 5)

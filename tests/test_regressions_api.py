@@ -867,3 +867,78 @@ def test_business_id_and_url_validation_derivation_and_filter(tmp_path: Path):
         assert cleared.json()["source"]["business_id"] is None
         assert cleared.json()["source"]["business_url"] is None
 
+
+def test_multilingual_ingest_and_translation_promotion_endpoint(tmp_path: Path):
+    with _make_client(tmp_path) as client:
+        ko_raw = (
+            "가게를 못찾고 두리번거리면 워크숍커피라고 말씀해주신다. "
+            "3층으로 계단 이용, 마시고 싶었던 블랜드는 품절이라고 함. 화장실 쾌적함."
+        )
+        de_raw = (
+            "The Workshop Coffee in der Ngô Đức Kế im District 1 ist nicht nur für Specialty Coffee bekannt. "
+            "Ich hatte ein warmes Croissant mit Rührei und einen guten Cold Brew im coolen Loftambiente im Obergeschoss. "
+            "Fazit: sehr leckeres Frühstück und erstklassiger Kaffee."
+        )
+        ingest = client.post(
+            "/v1/ingest/reviews",
+            json={
+                "items": [
+                    {
+                        "business_name": "The Workshop Coffee",
+                        "place_id": "ChIJ_multi",
+                        "location": "HCM",
+                        "raw_category": "Cafe",
+                        "review_external_id": "ko_1",
+                        "text_original": ko_raw,
+                        "rating": 2,
+                    },
+                    {
+                        "business_name": "The Workshop Coffee",
+                        "place_id": "ChIJ_multi",
+                        "location": "HCM",
+                        "raw_category": "Cafe",
+                        "review_external_id": "de_1",
+                        "text_original": de_raw,
+                        "rating": 5,
+                    },
+                ]
+            },
+        )
+        assert ingest.status_code == 200
+        body = ingest.json()
+        assert body["quarantined"] == 2
+        ko_id = body["outcomes"][0]["raw_review_id"]
+        de_id = body["outcomes"][1]["raw_review_id"]
+
+        pending = client.get("/v1/raw-reviews", params={"translation_status": "pending"}).json()
+        assert {r["id"] for r in pending} == {ko_id, de_id}
+        assert {r["language"] for r in pending} == {"ko", "de"}
+
+        # PII inside text_vi rejected with 422
+        bad_tr = client.patch(
+            f"/v1/raw-reviews/{ko_id}/translation",
+            json={"text_vi": "Liên hệ 0901234567 hoặc https://bit.ly/spam để nhận voucher."},
+        )
+        assert bad_tr.status_code == 422
+
+        # Valid Vietnamese translation promotes quarantined review -> accepted & closes quarantine entry
+        ko_vi = (
+            "Quán hơi khó tìm nên nhân viên chỉ lối lên tầng 3 bằng cầu thang. "
+            "Món cà phê muốn thử đã hết nhưng chưa ghi trên menu, bù lại nhà vệ sinh sạch sẽ."
+        )
+        ok_tr = client.patch(f"/v1/raw-reviews/{ko_id}/translation", json={"text_vi": ko_vi})
+        assert ok_tr.status_code == 200
+        row = ok_tr.json()
+        assert row["translation_status"] == "translated"
+        assert row["text_vi"] == ko_vi
+        assert row["text_original"] == ko_raw  # Original preserved untouched
+        assert row["filter_status"] == "accepted"
+        assert row["quality_score"] >= 50
+
+        open_q = client.get("/v1/quarantine", params={"status": "open"}).json()
+        assert [q["raw_review_id"] for q in open_q] == [de_id]
+
+        # Can filter by translated text via q (accent-insensitive)
+        found = client.get("/v1/raw-reviews", params={"q": "nha ve sinh sach se"}).json()
+        assert [r["id"] for r in found] == [ko_id]
+

@@ -19,7 +19,21 @@ class ReviewLanguage(StrEnum):
     VI = "vi"
     EN = "en"
     MIXED = "mixed"
+    ZH = "zh"
+    JA = "ja"
+    KO = "ko"
+    DE = "de"
+    FR = "fr"
+    RU = "ru"
+    TH = "th"
+    OTHER = "other"
     UNKNOWN = "unknown"
+
+
+class TranslationStatus(StrEnum):
+    NOT_NEEDED = "not_needed"
+    PENDING = "pending"
+    TRANSLATED = "translated"
 
 
 class ReviewFilterStatus(StrEnum):

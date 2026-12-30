@@ -1,6 +1,7 @@
-# Connectors (`reverse-api-engineer` / nguồn nội bộ)
+# Connectors & Adapters (`reverse-api-engineer` / nguồn nội bộ)
 
-- Lưu toàn bộ file capture `.har` và raw snapshots **ngoài Git** tại `/Users/apple/Artifacts/fnb-scenario-api/`.
-- Không thêm logic vượt CAPTCHA hay anti-bot.
-- Loại bỏ hoàn toàn thông tin định danh người viết review (`author_name`, `author_url`, `profile_url`, `avatar_url`, `reviewer_id`, `user_id`) **trước** khi gửi vào `POST /v1/ingest/reviews`.
-- Viết adapter kế thừa `BaseReviewAdapter` tại `src/fnb_scenario_api/adapters/`.
+- Lưu toàn bộ file capture `.har` và raw snapshots **ngoài Git** tại `/Users/apple/Artifacts/fnb-scenario-api/` và niêm phong bằng `python3 /Users/apple/opc/spine/artifact_seal.py seal /Users/apple/Artifacts`.
+- Không thêm logic vượt CAPTCHA, `limited view`, đăng nhập hay anti-bot. Khi gặp chặn (`401`, `403`, `429`, `451`, `503`, redirect `accounts.google.com`/`consent.google.com`, `sorry`, `unusual traffic`, `verify you are human`, `recaptcha`, `sign in`, `limited view`), `SourceBlockedError` dừng an toàn, loại bỏ query string khỏi URL trong thông báo lỗi và báo nguyên văn lý do.
+- Loại bỏ hoàn toàn thông tin định danh người viết review **đệ quy** trên dict/list/tuple (`strip_author_pii_fields`, chuẩn hóa khóa CamelCase/kebab-case/dot về snake_case và bỏ qua khóa không phải `str` an toàn theo `FORBIDDEN_AUTHOR_PII_KEYS`: `author_name`, `author_url`, `profile_url`, `avatar_url`, `avatar`, `reviewer_id`, `user_id`, `contrib_id`, `contributor_url`, `data_review_id`...) **trước** khi gửi vào `POST /v1/ingest/reviews`.
+- Adapter đã có: `GoogleMapsReviewAdapter` tại [google_maps.py](../adapters/google_maps.py) (kế thừa `BaseReviewAdapter`). Giữ nguyên văn `text_original` & `rating`, **không tự bịa** `published_at` từ chuỗi tương đối (`"a week ago"` → `null`).
+- Connector/parser: [google_maps_client.py](../connectors/google_maps_client.py) (`parse_preview_place_rpc`, `load_snapshot_reviews`, `detect_block_signal`, `fetch_public_place_page`).

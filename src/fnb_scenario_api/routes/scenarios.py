@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from ..db.models import Category, Scenario, ScenarioReview
 from ..deps import get_db
-from ..enums import AspectTag, JourneyStage, LocationCode, Sentiment
+from ..enums import AspectTag, JourneyStage, LocationCode, Sentiment, TranslationStatus
 from ..hard_gates import HardGateError
 from ..normalize import normalize_search_text
 from ..schemas import (
@@ -82,6 +82,8 @@ def _serialize_detail(row: Scenario) -> ScenarioDetailResponse:
             quality_score=link.raw_review.quality_score,
             published_at=link.raw_review.published_at,
             text_original=link.raw_review.text_original,
+            text_vi=link.raw_review.text_vi,
+            translation_status=TranslationStatus(link.raw_review.translation_status),
         )
         for link in row.review_links
     ]

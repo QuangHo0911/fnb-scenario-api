@@ -149,7 +149,7 @@ def test_reject_keyword_stuffing_and_bland_boilerplate():
     )
     r_en_b = evaluate_review_quality(en_boiler)
     assert r_en_b.accepted is False
-    assert r_en_b.quality_score < 60
+    assert r_en_b.quality_score < 50
 
     vi_boiler = (
         "Quán ăn nằm ở trung tâm thành phố, món ăn cũng bình thường không có gì đặc biệt lắm. "
@@ -157,7 +157,7 @@ def test_reject_keyword_stuffing_and_bland_boilerplate():
     )
     r_vi_b = evaluate_review_quality(vi_boiler)
     assert r_vi_b.accepted is False
-    assert r_vi_b.quality_score < 60
+    assert r_vi_b.quality_score < 50
 
     # NEW-REG-01: stopword-padded stuffing must still be rejected.
     stuffed_padded = (
@@ -264,3 +264,58 @@ def test_reject_stale_and_future_review_with_naive_reference():
     )
     assert res_future.accepted is False
     assert any("future" in r for r in res_future.reject_reasons)
+
+
+def test_single_touchpoint_cx_reviews_and_multilingual_translation_flow():
+    # User-approved real reviews describing >= 1 CX touch point (wayfinding/upstairs, quiet, workspace, natural light)
+    en_upstairs = (
+        "This place is little bit difficult to find is upstairs, however it’s worth climbing up the stairs. "
+        "Great atmosphere a lost selections of Coffee. Highly recommend this place."
+    )
+    r_en = evaluate_review_quality(en_upstairs)
+    assert r_en.passed_hard_filters is True
+    assert r_en.accepted is True
+    assert r_en.quality_score >= 50
+    assert "seating_flow" in r_en.detected_aspects
+    assert "discovery" in r_en.detected_journey_stages
+
+    vi_workspace = (
+        "Nằm ở vị trí quá đẹp, ngay trung tâm quận 1 góc Đồng Khởi và Ngô Đức Kế, "
+        "The Workshop Coffee tuy nằm trên tầng lầu khu chung cư nhưng rất đẹp, yên tĩnh, thích hợp làm việc. "
+        "Cà phê pha chế cẩn thận, không gian rộng thoáng với nhiều ánh sáng tự nhiên, "
+        "phù hợp để học tập, làm việc hoặc gặp gỡ bạn bè tại trung tâm Sài Gòn."
+    )
+    r_vi = evaluate_review_quality(vi_workspace)
+    assert r_vi.passed_hard_filters is True
+    assert r_vi.accepted is True
+    assert r_vi.quality_score >= 50
+    assert "ambience" in r_vi.detected_aspects
+    assert "beverage" in r_vi.detected_aspects
+
+    # Non-VI/EN substantive review queues for Vietnamese translation instead of failing HG-REV-01/02
+    ko_text = (
+        "가게를 못찾고 두리번거리면 워크숍커피라고 말씀해주신다. "
+        "3층으로 계단 이용, 마시고 싶었던 블랜드는 품절이라고 함. 화장실 쾌적함."
+    )
+    r_ko_pending = evaluate_review_quality(ko_text)
+    assert r_ko_pending.language == ReviewLanguage.KO
+    assert r_ko_pending.accepted is False
+    assert r_ko_pending.needs_translation is True
+    assert "TRANSLATION_PENDING_VI" in r_ko_pending.reject_reasons
+
+    # Once Vietnamese translation is provided, score directly on the VI 1-touchpoint rubric
+    ko_vi = (
+        "Khó tìm quán nên nếu nhìn quanh nhân viên sẽ chỉ lối lên lầu 3 bằng cầu thang. "
+        "Món cà phê muốn thử đã hết hàng nhưng chưa ghi trên menu, bù lại nhà vệ sinh sạch sẽ."
+    )
+    r_ko_translated = evaluate_review_quality(ko_text, text_vi=ko_vi)
+    assert r_ko_translated.language == ReviewLanguage.KO
+    assert r_ko_translated.needs_translation is False
+    assert r_ko_translated.accepted is True
+    assert r_ko_translated.quality_score >= 50
+
+    # Ultra-short CJK snippet stays rejected by HG-REV-02 (< 10 alpha chars)
+    r_zh_short = evaluate_review_quality("提拉米蘇很好吃")
+    assert r_zh_short.language == ReviewLanguage.ZH
+    assert r_zh_short.needs_translation is False
+    assert any("HG-REV-02" in r for r in r_zh_short.reject_reasons)

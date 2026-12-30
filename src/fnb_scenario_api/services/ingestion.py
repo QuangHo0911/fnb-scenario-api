@@ -14,7 +14,14 @@ from ..db.models import (
     SourceCategoryMapping,
     utcnow,
 )
-from ..enums import MappingStatus, QuarantineStatus, ReviewFilterStatus, ScenarioReviewRole
+from ..enums import (
+    MappingStatus,
+    QuarantineStatus,
+    ReviewFilterStatus,
+    ReviewLanguage,
+    ScenarioReviewRole,
+    TranslationStatus,
+)
 from ..hard_gates import (
     HardGateError,
     validate_and_sanitize_business_url,
@@ -186,6 +193,7 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
 
         quality = evaluate_review_quality(
             text_original,
+            text_vi=item.text_vi,
             published_at=item.published_at,
             min_score=payload.min_score,
             max_age_days=payload.max_age_days,
@@ -206,7 +214,7 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
 
         reasons = list(quality.reject_reasons)
         q_reason: str | None = None
-        if not quality.accepted:
+        if not quality.accepted and not quality.needs_translation:
             filter_status = ReviewFilterStatus.REJECTED.value
             if mapping_is_ignored:
                 reasons.append("CATEGORY_IGNORED")
@@ -229,6 +237,10 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
             )
             reasons.append(q_reason)
             quarantined_cnt += 1
+        elif quality.needs_translation:
+            filter_status = ReviewFilterStatus.QUARANTINED.value
+            q_reason = "TRANSLATION_PENDING_VI"
+            quarantined_cnt += 1
         else:
             filter_status = ReviewFilterStatus.ACCEPTED.value
             accepted_cnt += 1
@@ -237,6 +249,19 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
         stored_text = (
             redact_pii_and_links(text_original) if detect_pii_and_links(text_original) else text_original
         )
+        if item.text_vi:
+            stored_text_vi: str | None = (
+                redact_pii_and_links(item.text_vi)
+                if detect_pii_and_links(item.text_vi)
+                else item.text_vi
+            )
+            translation_status = TranslationStatus.TRANSLATED.value
+        elif quality.language == ReviewLanguage.VI:
+            stored_text_vi = stored_text
+            translation_status = TranslationStatus.NOT_NEEDED.value
+        else:
+            stored_text_vi = None
+            translation_status = TranslationStatus.PENDING.value
 
         review = RawReview(
             platform=platform,
@@ -254,6 +279,8 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
             review_external_id=review_external_id,
             dedupe_key=dedupe_key,
             text_original=stored_text,
+            text_vi=stored_text_vi,
+            translation_status=translation_status,
             language=quality.language.value,
             rating=item.rating,
             published_at=_to_utc_aware(item.published_at),
@@ -306,7 +333,7 @@ def reprocess_quarantine(
     session: Session,
     *,
     mapping_id: int | None = None,
-    min_score: int = 60,
+    min_score: int = 50,
     max_age_days: int | None = 730,
 ) -> QuarantineReprocessResponse:
     stmt = select(IngestionQuarantine).where(IngestionQuarantine.status == QuarantineStatus.OPEN.value)
@@ -352,6 +379,7 @@ def reprocess_quarantine(
 
         quality = evaluate_review_quality(
             review.text_original,
+            text_vi=review.text_vi,
             published_at=review.published_at,
             min_score=min_score,
             max_age_days=max_age_days,
@@ -365,6 +393,11 @@ def reprocess_quarantine(
         review.detected_aspects_json = quality.detected_aspects
         review.detected_journey_stages_json = quality.detected_journey_stages
 
+        if quality.needs_translation:
+            review.filter_status = ReviewFilterStatus.QUARANTINED.value
+            review.reject_reasons_json = ["TRANSLATION_PENDING_VI"]
+            still_open += 1
+            continue
         if quality.accepted:
             review.filter_status = ReviewFilterStatus.ACCEPTED.value
             review.reject_reasons_json = []
@@ -543,6 +576,67 @@ def create_scenario(session: Session, payload: ScenarioCreate) -> Scenario:
     return scenario
 
 
+def apply_review_translation(
+    session: Session,
+    review: RawReview,
+    *,
+    text_vi: str,
+    min_score: int = 50,
+    max_age_days: int | None = 730,
+) -> RawReview:
+    """Attach a Vietnamese translation to any raw_review and re-evaluate on the VI CX rubric."""
+    cleaned_vi = validate_no_pii_text(text_vi, "text_vi")
+    review.text_vi = cleaned_vi
+    review.translation_status = TranslationStatus.TRANSLATED.value
+
+    quality = evaluate_review_quality(
+        review.text_original,
+        text_vi=cleaned_vi,
+        published_at=review.published_at,
+        min_score=min_score,
+        max_age_days=max_age_days,
+    )
+    review.quality_score = quality.quality_score
+    review.score_breakdown_json = quality.score_breakdown
+    review.detected_aspects_json = quality.detected_aspects
+    review.detected_journey_stages_json = quality.detected_journey_stages
+
+    # Close any open TRANSLATION_PENDING_VI quarantine entry once translated.
+    open_trans_entries = list(
+        session.scalars(
+            select(IngestionQuarantine).where(
+                IngestionQuarantine.raw_review_id == review.id,
+                IngestionQuarantine.reason == "TRANSLATION_PENDING_VI",
+                IngestionQuarantine.status == QuarantineStatus.OPEN.value,
+            )
+        )
+    )
+    for entry in open_trans_entries:
+        entry.status = QuarantineStatus.RESOLVED.value
+        entry.resolved_at = utcnow()
+
+    has_active_primary = (
+        review.primary_category_code is not None
+        and _is_active_category(session, review.primary_category_code)
+    )
+    if has_active_primary:
+        if quality.accepted:
+            review.filter_status = ReviewFilterStatus.ACCEPTED.value
+            review.reject_reasons_json = []
+        else:
+            review.filter_status = ReviewFilterStatus.REJECTED.value
+            review.reject_reasons_json = list(quality.reject_reasons)
+    else:
+        # Category still pending/inactive; keep fail-closed reason without TRANSLATION_PENDING_VI.
+        review.reject_reasons_json = [
+            r for r in (review.reject_reasons_json or []) if r != "TRANSLATION_PENDING_VI"
+        ]
+
+    session.commit()
+    session.refresh(review)
+    return review
+
+
 def update_scenario(session: Session, scenario: Scenario, payload: ScenarioUpdate) -> Scenario:
     if payload.scenario_title is not None:
         scenario.scenario_title = validate_scenario_title(payload.scenario_title)
@@ -577,3 +671,64 @@ def update_scenario(session: Session, scenario: Scenario, payload: ScenarioUpdat
     session.commit()
     session.refresh(scenario)
     return scenario
+
+
+def apply_review_translation(
+    session: Session,
+    review: RawReview,
+    *,
+    text_vi: str,
+    min_score: int = 50,
+    max_age_days: int | None = 730,
+) -> RawReview:
+    """Attach a Vietnamese translation to any raw_review and re-evaluate on the VI CX rubric."""
+    cleaned_vi = validate_no_pii_text(text_vi, "text_vi")
+    review.text_vi = cleaned_vi
+    review.translation_status = TranslationStatus.TRANSLATED.value
+
+    quality = evaluate_review_quality(
+        review.text_original,
+        text_vi=cleaned_vi,
+        published_at=review.published_at,
+        min_score=min_score,
+        max_age_days=max_age_days,
+    )
+    review.quality_score = quality.quality_score
+    review.score_breakdown_json = quality.score_breakdown
+    review.detected_aspects_json = quality.detected_aspects
+    review.detected_journey_stages_json = quality.detected_journey_stages
+
+    # Close any open TRANSLATION_PENDING_VI quarantine entry once translated.
+    open_trans_entries = list(
+        session.scalars(
+            select(IngestionQuarantine).where(
+                IngestionQuarantine.raw_review_id == review.id,
+                IngestionQuarantine.reason == "TRANSLATION_PENDING_VI",
+                IngestionQuarantine.status == QuarantineStatus.OPEN.value,
+            )
+        )
+    )
+    for entry in open_trans_entries:
+        entry.status = QuarantineStatus.RESOLVED.value
+        entry.resolved_at = utcnow()
+
+    has_active_primary = (
+        review.primary_category_code is not None
+        and _is_active_category(session, review.primary_category_code)
+    )
+    if has_active_primary:
+        if quality.accepted:
+            review.filter_status = ReviewFilterStatus.ACCEPTED.value
+            review.reject_reasons_json = []
+        else:
+            review.filter_status = ReviewFilterStatus.REJECTED.value
+            review.reject_reasons_json = list(quality.reject_reasons)
+    else:
+        # Category still pending/inactive; keep fail-closed reason without TRANSLATION_PENDING_VI.
+        review.reject_reasons_json = [
+            r for r in (review.reject_reasons_json or []) if r != "TRANSLATION_PENDING_VI"
+        ]
+
+    session.commit()
+    session.refresh(review)
+    return review

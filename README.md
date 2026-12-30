@@ -19,6 +19,29 @@ uv run uvicorn fnb_scenario_api.main:app --reload
 - Swagger UI: `http://127.0.0.1:8000/docs`
 - OpenAPI JSON: `http://127.0.0.1:8000/openapi.json`
 - Chạy test: `uv run pytest`
+- Dịch review ngoại ngữ (`translation_status=pending`) sang tiếng Việt (`text_vi`):
+  - Xuất mẫu miễn phí: `uv run python scripts/translate_reviews.py --mode export --file pending.json`
+  - Nhập bản dịch & chấm lại CX: `uv run python scripts/translate_reviews.py --mode import --file pending.json` *(hỗ trợ `--dry-run`, `--filter-status`, `--language`, `--business-id`, `--rate-limit-seconds`; hoặc opt-in `--mode gemini` / `--mode openai` khi tự đặt `GEMINI_API_KEY` / `OPENAI_API_KEY`)*
+- Cập nhật review mới (CLI): chạy qua `uv run python scripts/refresh_reviews.py ...` (hoặc `.venv/bin/python`, không gọi `python3` hệ thống):
+  ```bash
+  uv run python scripts/refresh_reviews.py \
+    --source-dir /Users/apple/Artifacts/fnb-scenario-api \
+    --dry-run
+  ```
+  - **Tìm snapshot (`--source-dir`):** ưu tiên `<business_id>.json` hoặc `<business_id>_reviews_raw.json`; nếu chưa thấy thì quét `*.json` trong thư mục (bỏ qua `*_ingest_report.json`, `rpc_index.json`, `manifest.json`) để khớp `place.business_id` hoặc `place.place_id`.
+  - **Chế độ live probe (bỏ trống `--source-dir`):** chỉ thực hiện một GET thăm dò lịch sự và luôn dừng fail-closed (`SourceBlockedError`, exit `2`) khi gặp `401`/`403`/`429`/`451`/`503`, redirect `accounts.google.com`/`consent.google.com`, CAPTCHA, `limited view`, lỗi mạng, hoặc HTML shell không có dữ liệu review có cấu trúc (không vượt anti-bot).
+  - **Các cờ CLI:**
+    - `--api-base-url` (mặc định `http://127.0.0.1:8000`): base URL của `fnb-scenario-api`.
+    - `--businesses-file`: file JSON/CSV danh sách quán (tự khử trùng `business_id`); bỏ trống thì đọc `GET /v1/raw-reviews` (kèm override `source.business_url` từ `GET /v1/scenarios`, chỉ đọc, không ghi đè/xóa `scenarios`).
+    - `--source-dir`: thư mục chứa snapshot JSON đã bỏ PII; bỏ trống dùng live probe fail-closed.
+    - `--max-reviews` (mặc định `20`, bắt buộc `>= 1`; giới hạn API `POST /v1/ingest/reviews` là `500`/batch).
+    - `--rate-limit-seconds` (mặc định `2.0`): thời gian nghỉ tối thiểu giữa 2 quán.
+    - `--timeout-seconds` (mặc định `20.0`): HTTP timeout (giây).
+    - `--min-score` (mặc định `60`): ngưỡng chất lượng CX tối thiểu (`0–100`).
+    - `--max-age-days` (mặc định `730`; đặt `0` để tắt kiểm tra tuổi).
+    - `--dry-run`: chỉ đọc và chuẩn hóa payload, không gọi `POST /v1/ingest/reviews`.
+    - `--report-out`: đường dẫn xuất báo cáo JSON.
+  - **Mã thoát (exit code):** `0` thành công, `1` có lỗi dữ liệu/API `4xx`/`5xx` ở ít nhất 1 quán (vẫn xử lý các quán còn lại), `2` dừng an toàn do block/CAPTCHA/`403`/`429`/lỗi mạng (hoặc sai tham số CLI).
 
 ### Biến môi trường & thứ tự triển khai
 - `DATABASE_URL` (mặc định `sqlite:///./fnb_scenarios.db`)
@@ -43,7 +66,7 @@ uv run uvicorn fnb_scenario_api.main:app --reload
 | Health | `GET /health` | Trạng thái service |
 | Danh mục | `GET / POST /v1/categories`, `PATCH /v1/categories/{category_code}`, `POST /v1/categories/bulk-import` | Quản lý động (`409` khi trùng, `404` khi thiếu, `null` xóa `places_api_type`) & nhập hàng loạt `gcid:*` GBP |
 | Ánh xạ | `GET /v1/category-mappings`, `PATCH /v1/category-mappings/{mapping_id}` | Duyệt (`approved` đòi hỏi category đang `is_active=true`), tạm chờ (`pending`) hoặc bỏ qua (`ignored`) |
-| Raw reviews | `GET /v1/raw-reviews`, `GET /v1/raw-reviews/{review_id}`, `POST /v1/raw-reviews/preview-score` | Tra cứu Lớp 1 (lọc thêm `business_id`, phân trang SQL khi không có `q`) & chấm thử review không lưu DB (`max_length=8000`) |
+| Raw reviews | `GET /v1/raw-reviews`, `GET /v1/raw-reviews/{review_id}`, `PATCH /v1/raw-reviews/{review_id}/translation`, `POST /v1/raw-reviews/preview-score` | Tra cứu Lớp 1 (lọc thêm `business_id`, `language`, `translation_status`), gắn bản dịch tiếng Việt (`text_vi`) & chấm thử review (mặc định `min_score=50`) |
 | Ingest | `POST /v1/ingest/reviews` | Nạp batch review: lọc, chấm điểm, che PII khi lưu rejected, chuẩn hóa `business_id`/`business_url`, dedupe, quarantine |
 | Quarantine | `GET /v1/quarantine`, `GET /v1/quarantine/summary`, `POST /v1/quarantine/reprocess` | `?status=open\|resolved\|ignored\|all` (mặc định `open`), summary gom theo `mapping_id`, `reprocess` cho phép body rỗng và trả kèm `resolved_ignored` |
 | Scenarios | `GET / POST /v1/scenarios`, `GET / PATCH /v1/scenarios/{scenario_id}` | Lọc `location`, `category_code`, `business_id`, `sentiment`, `aspect`, `journey_stage`, `is_synthesized`, `min_quality_score`, `q`, `limit`, `offset`; `null` xóa `district`, `business_id`, `business_url` |
@@ -55,6 +78,6 @@ uv run uvicorn fnb_scenario_api.main:app --reload
 - Giữ `.har` / raw capture, review Google Maps thô và dữ liệu riêng của khách ngoài Git tại `/Users/apple/Artifacts/fnb-scenario-api/` (repo `visibility: public` — chỉ đẩy code khung, schema, test giả lập hoặc dữ liệu được cấp phép/tổng hợp).
 
 ## Trạng thái
-- Đã hoàn thiện FastAPI + Pydantic v2 + SQLAlchemy 2.0 (`UTCDateTime`, `JSON(none_as_null=True)`, `CHECK` constraints, `RESTRICT` FKs) + Alembic (`0001_initial_schema` → `0002_hardening_constraints` → `0003_add_business_id_url`) + Review Quality Engine + `pii_guards.py` + Hard Gates (`HG-BIZ-01..02` cho `business_id`/`business_url`) + test suite.
-- Chưa build script tự động cập nhật review mới hay connector `reverse-api-engineer` thật.
+- Đã hoàn thiện FastAPI + Pydantic v2 + SQLAlchemy 2.0 (`UTCDateTime`, `JSON(none_as_null=True)`, `CHECK` constraints, `RESTRICT` FKs) + Alembic (`0001_initial_schema` → `0002_hardening_constraints` → `0003_add_business_id_url` → `0004_multilingual_and_text_vi`) + Review Quality Engine (hỗ trợ đa ngôn ngữ + `text_vi` + rubric `>= 1` điểm chạm CX, `min_score=50`) + `pii_guards.py` + Hard Gates (`HG-BIZ-01..02`) + `GoogleMapsReviewAdapter` + CLI `scripts/refresh_reviews.py` + test suite.
+- Chế độ cập nhật live HTTP trực tiếp chỉ thăm dò fail-closed (không vượt CAPTCHA/anti-bot/`limited view`); thu thập review thực tế qua snapshot đã bỏ PII (`--source-dir`) hoặc nguồn API được cấp phép.
 - Đang ở Giai đoạn 1 với 3 loại hình VN cốt lõi; sẵn sàng mở rộng ~500+ `gcid:*` qua `POST /v1/categories/bulk-import` sau khi duyệt.

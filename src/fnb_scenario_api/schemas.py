@@ -15,6 +15,7 @@ from .enums import (
     ReviewLanguage,
     ScenarioReviewRole,
     Sentiment,
+    TranslationStatus,
 )
 from .normalize import normalize_whitespace
 
@@ -137,6 +138,7 @@ class RawReviewIngestItem(StrictInputModel):
     raw_secondary_categories: list[str] = Field(default_factory=list, max_length=9)
     review_external_id: CleanOptStr = Field(default=None, max_length=160)
     text_original: str = Field(..., max_length=8000)
+    text_vi: CleanOptStr = Field(default=None, max_length=8000)
     rating: int | None = Field(default=None, ge=1, le=5)
     published_at: datetime | None = None
     fetched_at: datetime | None = None
@@ -144,7 +146,7 @@ class RawReviewIngestItem(StrictInputModel):
 
 class IngestReviewsRequest(StrictInputModel):
     items: list[RawReviewIngestItem] = Field(..., min_length=1, max_length=500)
-    min_score: int = Field(default=60, ge=0, le=100)
+    min_score: int = Field(default=50, ge=0, le=100)
     max_age_days: int | None = Field(default=730, ge=1)
 
 
@@ -168,8 +170,9 @@ class IngestReviewsResponse(BaseModel):
 
 class PreviewScoreRequest(StrictInputModel):
     text_original: str = Field(..., max_length=8000)
+    text_vi: CleanOptStr = Field(default=None, max_length=8000)
     published_at: datetime | None = None
-    min_score: int = Field(default=60, ge=0, le=100)
+    min_score: int = Field(default=50, ge=0, le=100)
     max_age_days: int | None = Field(default=730, ge=1)
 
 
@@ -180,11 +183,18 @@ class PreviewScoreResponse(BaseModel):
     clause_count: int
     passed_hard_filters: bool
     accepted: bool
+    needs_translation: bool = False
     quality_score: int
     score_breakdown: dict[str, int]
     detected_aspects: list[str]
     detected_journey_stages: list[str]
     reject_reasons: list[str]
+
+
+class RawReviewTranslationUpdate(StrictInputModel):
+    text_vi: CleanStr = Field(..., min_length=1, max_length=8000)
+    min_score: int = Field(default=50, ge=0, le=100)
+    max_age_days: int | None = Field(default=730, ge=1)
 
 
 class RawReviewResponse(BaseModel):
@@ -203,6 +213,8 @@ class RawReviewResponse(BaseModel):
     secondary_category_codes: list[str]
     review_external_id: str | None
     text_original: str
+    text_vi: str | None
+    translation_status: TranslationStatus
     language: str
     rating: int | None
     published_at: datetime | None
@@ -240,7 +252,7 @@ class QuarantineSummaryGroup(BaseModel):
 
 class QuarantineReprocessRequest(StrictInputModel):
     mapping_id: int | None = None
-    min_score: int = Field(default=60, ge=0, le=100)
+    min_score: int = Field(default=50, ge=0, le=100)
     max_age_days: int | None = Field(default=730, ge=1)
 
 
@@ -329,6 +341,8 @@ class ScenarioLinkedReview(BaseModel):
     quality_score: int
     published_at: datetime | None
     text_original: str
+    text_vi: str | None = None
+    translation_status: TranslationStatus = TranslationStatus.PENDING
 
 
 class ScenarioResponse(BaseModel):

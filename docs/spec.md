@@ -37,18 +37,27 @@ scenarios (Lớp 2 — CX scenario chuẩn hóa tiếng Việt trả qua API)
 ## 4. Tiêu chí chọn review (Hard Filter + Chấm điểm 0–100)
 
 ### Hard Filters (`HG-REV-01..05`)
-- `HG-REV-01`: có nội dung chữ thực chất (loại rỗng, chỉ ký tự ẩn/zero-width, chỉ chấm sao, chỉ ảnh/video, chỉ tag chip mặc định).
-- `HG-REV-02`: độ dài thực dụng `>= 12 từ` tuyệt đối, **và** (`>= 25 từ` hoặc `>= 120 ký tự`), **và** `>= 2 câu/mệnh đề` (không tách nhầm số thập phân `4.5` hay giờ `10:30`; hỗ trợ review phẩy tiếng Việt có `>= 3` cụm `>= 3 từ`).
-- `HG-REV-03`: chống rác/quảng cáo/PII (loại ký tự format ẩn `Cf` trước khi quét; chặn URL, `hxxps://`, short-link/messaging `bit.ly`, `tinyurl.com`, `t.me/`, `zalo.me/`, `goo.gl/`, `fb.com/`, `fb.me/`, `shorturl.at/`, email kể cả `[at]`/`[dot]`, Zalo/Telegram `@handle`, SĐT/hotline VN `03/05/07/08/09`, `02x`, `+84 (0)`, `1800/1900` nhưng tránh bắt nhầm mã hóa đơn `0000123456`; chặn voucher/seeding VN/EN, nhồi từ khóa thiếu từ nối tự nhiên, lặp từ Unicode và ALL CAPS).
-- `HG-REV-04`: đề cập ít nhất 1 yếu tố F&B cụ thể (`food_quality`, `beverage`, `service`, `wait_time`, `ambience`, `music_acoustic`, `pricing_value`, `seating_flow`, `hygiene`, `reservation`) khớp theo ranh giới từ Unicode, ưu tiên tiếng Việt có dấu để tránh va chạm (`bạn`/`bàn`/`bẩn`, `do`/`dở`, `đang`/`đắng`, `người`/`nguội`, `giá`/`gia`, `chờ`/`cho`, `mặn`/`man`, `ồn`/`on`).
+- `HG-REV-01`: có nội dung chữ thực chất ở **bất kỳ hệ chữ nào** (`isalpha()`: Latin, Việt, Trung, Nhật, Hàn, Thái, Nga, ...; loại rỗng, ký tự ẩn, chỉ chấm sao/emoji).
+- `HG-REV-02`: độ dài thực dụng:
+  - Nhóm ngôn ngữ chấm trực tiếp (`vi`, `en`, `mixed`): `>= 12 từ` tuyệt đối, **và** (`>= 25 từ` hoặc `>= 120 ký tự`), **và** `>= 2 câu/mệnh đề`.
+  - Nhóm CJK/Hàn/Nhật/Thái chưa có bản dịch `text_vi`: tối thiểu `>= 10` ký tự chữ (`alpha_chars`) → vào hàng chờ `TRANSLATION_PENDING_VI` thay vì bị loại.
+- `HG-REV-03`: chống rác/quảng cáo/PII (loại ký tự format ẩn `Cf` trước khi quét; chặn URL, `hxxps://`, short-link/messaging `bit.ly`, `tinyurl.com`, `t.me/`, `zalo.me/`, `goo.gl/`, `fb.com/`, `fb.me/`, `shorturl.at/`, email kể cả `[at]`/`[dot]`, Zalo/Telegram `@handle`, SĐT/hotline VN nhưng tránh bắt nhầm mã hóa đơn `0000123456`; chặn voucher/seeding VN/EN, nhồi từ khóa, lặp từ Unicode và ALL CAPS).
+- `HG-REV-04`: đề cập **ít nhất 1 yếu tố F&B / điểm chạm CX cụ thể** (`food_quality`, `beverage`, `service`, `wait_time`, `ambience`, `music_acoustic`, `pricing_value`, `seating_flow`, `hygiene`, `reservation` — bao gồm lối vào/trên lầu/khó tìm, ánh sáng tự nhiên, yên tĩnh, phù hợp làm việc/học tập). Khớp theo ranh giới từ Unicode, ưu tiên tiếng Việt có dấu để tránh va chạm (`bạn`/`bàn`/`bẩn`, `do`/`dở`, `đang`/`đắng`, `người`/`nguội`, `giá`/`gia`, `chờ`/`cho`, `mặn`/`man`, `ồn`/`on`).
 - `HG-REV-05`: không vượt tương lai quá `1 ngày` (chống sai lệch đồng hồ), và còn trong cửa sổ thời gian (mặc định `<= 730 ngày` / ~24 tháng khi `max_age_days` được đặt).
 
-### Rubric chấm điểm CX (ngưỡng nhận mặc định `>= 60/100`)
-Mỗi nhóm từ khóa chỉ tính tối đa 1 lần và không cộng trùng giữa `specificity` và `aspect_hit_count`; nhận diện cụm từ chung chung (`"bình thường"`, `"okay"`, `"fine"`) không có chi tiết cảm quan sẽ bị giới hạn điểm.
-1. Chỉ rõ thích/không thích cụ thể: **30 điểm**
-2. Rõ hành trình trải nghiệm: **8 điểm** (1 điểm chạm), **18 điểm** (2), **24 điểm** (3), **30 điểm** (4+ điểm chạm)
-3. Ngữ cảnh & giá trị (lý do ghé, độ đông, giá cả): **15 điểm**
-4. Cân bằng & kết luận hành động (tương phản + khuyến nghị quay lại): **15 điểm**
+### Đa ngôn ngữ & chuyển ngữ tiếng Việt (`0004_multilingual_and_text_vi`)
+- `raw_reviews.language` hỗ trợ 12 mã: `vi`, `en`, `mixed`, `zh`, `ja`, `ko`, `de`, `fr`, `ru`, `th`, `other`, `unknown`.
+- `raw_reviews.text_vi` & `translation_status` (`not_needed | pending | translated`):
+  - Review `vi` tự gán `text_vi = text_original`, `translation_status = 'not_needed'`.
+  - Review `zh`/`ja`/`ko`/`de`/`fr`/`ru`/`th`/`other` đủ độ dài mà chưa có `text_vi` sẽ được giữ ở `quarantined` (`TRANSLATION_PENDING_VI`, `translation_status = 'pending'`).
+  - Gọi `PATCH /v1/raw-reviews/{review_id}/translation` (hoặc truyền sẵn `text_vi` khi ingest) để nạp bản dịch tiếng Việt; hệ thống **chấm điểm trực tiếp trên `text_vi`** và vẫn giữ nguyên `text_original` gốc.
+
+### Rubric chấm điểm CX (ngưỡng nhận mặc định `>= 50/100` — chấp nhận review có `>= 1` điểm chạm hành trình CX)
+Mỗi nhóm từ khóa chỉ tính tối đa 1 lần và không cộng trùng giữa `specificity` và `aspect_hit_count`; nhận diện cụm từ chung chung (`"bình thường"`, `"okay"`, `"fine"`) không có chi tiết cảm quan sẽ bị giới hạn điểm dưới 50.
+1. Chỉ rõ thích/không thích hoặc mô tả không gian/tiện ích/đường đi cụ thể: **30 điểm**
+2. Rõ điểm chạm hành trình CX: **15 điểm** (1 điểm chạm), **22 điểm** (2), **26 điểm** (3), **30 điểm** (4+ điểm chạm)
+3. Ngữ cảnh & mục đích ghé (lý do ghé, độ đông, giá cả, làm việc/học tập/trung tâm): **15 điểm**
+4. Cân bằng, khuyến nghị & độ phù hợp (`thích hợp`, `phù hợp`, `recommend`, `however`, ...): **15 điểm**
 5. Độ sâu tự nhiên (độ dài hợp lý, đa dạng từ vựng): **10 điểm**
 
 **Khuyến nghị lấy mẫu phân tầng (khi thu thập thực tế):** theo từng `category × location`, nhắm tỷ lệ `40%` (1–2★) · `25%` (3★) · `35%` (4–5★).

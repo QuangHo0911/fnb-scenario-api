@@ -76,8 +76,12 @@ class RawReview(Base):
     __table_args__ = (
         CheckConstraint("location IN ('HCM', 'HAN', 'DAD')", name="ck_raw_reviews_location"),
         CheckConstraint(
-            "language IN ('vi', 'en', 'mixed', 'unknown')",
+            "language IN ('vi', 'en', 'mixed', 'zh', 'ja', 'ko', 'de', 'fr', 'ru', 'th', 'other', 'unknown')",
             name="ck_raw_reviews_language",
+        ),
+        CheckConstraint(
+            "translation_status IN ('not_needed', 'pending', 'translated')",
+            name="ck_raw_reviews_translation_status",
         ),
         CheckConstraint(
             "rating IS NULL OR (rating >= 1 AND rating <= 5)",
@@ -118,6 +122,10 @@ class RawReview(Base):
     review_external_id: Mapped[str | None] = mapped_column(String(160), nullable=True)
     dedupe_key: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
     text_original: Mapped[str] = mapped_column(Text, nullable=False)
+    text_vi: Mapped[str | None] = mapped_column(Text, nullable=True)
+    translation_status: Mapped[str] = mapped_column(
+        String(24), nullable=False, default="pending", index=True
+    )
     language: Mapped[str] = mapped_column(String(16), nullable=False, default="unknown", index=True)
     rating: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
     published_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)

@@ -34,8 +34,17 @@ def test_language_detection():
 
 
 def test_language_detection_diacritic_and_loanword_regressions():
-    # CHK2-07
-    assert detect_language("Très bien, la nourriture est délicieuse.") == ReviewLanguage.UNKNOWN
+    # CHK2-07 + multilingual expansion (0004): French/German/Korean/Chinese/Japanese/Thai/Russian detected accurately.
+    assert detect_language("Très bien, la nourriture est délicieuse.") == ReviewLanguage.FR
+    assert (
+        detect_language("The Workshop Coffee ist nicht nur für Specialty Coffee bekannt. Fazit: super lecker.")
+        == ReviewLanguage.DE
+    )
+    assert detect_language("금액대비 아쉬움이 많이 남던 스페셜티") == ReviewLanguage.KO
+    assert detect_language("店員好可愛，很細心介紹") == ReviewLanguage.ZH
+    assert detect_language("とても美味しいコーヒーでした。") == ReviewLanguage.JA
+    assert detect_language("กาแฟอร่อยมาก บรรยากาศดี") == ReviewLanguage.TH
+    assert detect_language("Очень вкусный кофе и уютное место.") == ReviewLanguage.RU
     assert detect_language("Great phở and cà phê!") == ReviewLanguage.EN
     assert (
         detect_language("Great café with nice coffee and friendly staff, would recommend again.")

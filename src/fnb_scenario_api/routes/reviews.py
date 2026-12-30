@@ -6,10 +6,17 @@ from sqlalchemy.orm import Session
 
 from ..db.models import RawReview
 from ..deps import get_db
-from ..enums import LocationCode, ReviewFilterStatus, ReviewLanguage
+from ..enums import LocationCode, ReviewFilterStatus, ReviewLanguage, TranslationStatus
+from ..hard_gates import HardGateError
 from ..normalize import normalize_search_text
 from ..review_quality import evaluate_review_quality
-from ..schemas import PreviewScoreRequest, PreviewScoreResponse, RawReviewResponse
+from ..schemas import (
+    PreviewScoreRequest,
+    PreviewScoreResponse,
+    RawReviewResponse,
+    RawReviewTranslationUpdate,
+)
+from ..services import apply_review_translation
 
 router = APIRouter(prefix="/v1/raw-reviews", tags=["raw-reviews"])
 
@@ -31,6 +38,8 @@ def _to_response(row: RawReview) -> RawReviewResponse:
         secondary_category_codes=row.secondary_category_codes_json or [],
         review_external_id=row.review_external_id,
         text_original=row.text_original,
+        text_vi=row.text_vi,
+        translation_status=TranslationStatus(row.translation_status),
         language=row.language,
         rating=row.rating,
         published_at=row.published_at,
@@ -55,6 +64,7 @@ def preview_review_score(payload: PreviewScoreRequest) -> PreviewScoreResponse:
     """Stateless check for Hard Filters (HG-REV-01..05) and 0–100 CX scoring rubric."""
     res = evaluate_review_quality(
         payload.text_original,
+        text_vi=payload.text_vi,
         published_at=payload.published_at,
         min_score=payload.min_score,
         max_age_days=payload.max_age_days,
@@ -66,6 +76,7 @@ def preview_review_score(payload: PreviewScoreRequest) -> PreviewScoreResponse:
         clause_count=res.clause_count,
         passed_hard_filters=res.passed_hard_filters,
         accepted=res.accepted,
+        needs_translation=res.needs_translation,
         quality_score=res.quality_score,
         score_breakdown=res.score_breakdown,
         detected_aspects=res.detected_aspects,
@@ -81,6 +92,7 @@ def list_raw_reviews(
     primary_category_code: str | None = None,
     business_id: str | None = None,
     language: ReviewLanguage | None = None,
+    translation_status: TranslationStatus | None = None,
     rating: int | None = Query(default=None, ge=1, le=5),
     min_quality_score: int | None = Query(default=None, ge=0, le=100),
     q: str | None = None,
@@ -99,6 +111,8 @@ def list_raw_reviews(
         stmt = stmt.where(RawReview.business_id == business_id.strip())
     if language is not None:
         stmt = stmt.where(RawReview.language == language.value)
+    if translation_status is not None:
+        stmt = stmt.where(RawReview.translation_status == translation_status.value)
     if rating is not None:
         stmt = stmt.where(RawReview.rating == rating)
     if min_quality_score is not None:
@@ -113,7 +127,10 @@ def list_raw_reviews(
     filtered = [
         r
         for r in rows
-        if needle in normalize_search_text(f"{r.business_name} {r.raw_category} {r.text_original}")
+        if needle
+        in normalize_search_text(
+            f"{r.business_name} {r.raw_category} {r.text_original} {r.text_vi or ''}"
+        )
     ]
     return [_to_response(r) for r in filtered[offset : offset + limit]]
 
@@ -129,3 +146,28 @@ def get_raw_review(review_id: str, db: Session = Depends(get_db)) -> RawReviewRe
     if row is None:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy raw_review '{review_id}'")
     return _to_response(row)
+
+
+@router.patch(
+    "/{review_id}/translation",
+    response_model=RawReviewResponse,
+    summary="Cập nhật bản dịch tiếng Việt (text_vi) và chấm lại điểm CX",
+    responses={404: {"description": "Không tìm thấy raw_review"}},
+)
+def update_review_translation(
+    review_id: str, payload: RawReviewTranslationUpdate, db: Session = Depends(get_db)
+) -> RawReviewResponse:
+    row = db.get(RawReview, review_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail=f"Không tìm thấy raw_review '{review_id}'")
+    try:
+        updated = apply_review_translation(
+            db,
+            row,
+            text_vi=payload.text_vi,
+            min_score=payload.min_score,
+            max_age_days=payload.max_age_days,
+        )
+    except HardGateError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return _to_response(updated)

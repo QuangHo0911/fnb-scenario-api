@@ -9,9 +9,24 @@ from .pii_guards import strip_invisible_chars
 
 _WHITESPACE_RE = re.compile(r"\s+")
 _WORD_RE = re.compile(r"[A-Za-zÀ-ỹĐđ0-9]+(?:['’-][A-Za-zÀ-ỹĐđ0-9]+)?")
-# Split sentence/clause delimiters without breaking decimals (4.5) or times (10:30).
-_CLAUSE_SPLIT_RE = re.compile(r"(?:(?<!\d)[.!?;:]|[.!?;:](?!\d)|\n)")
-# Diacritics uniquely Vietnamese (excluding pan-European accents like èéêàâçùûô).
+# Split sentence/clause delimiters (incl. CJK fullwidth punctuation) without breaking decimals (4.5) or times (10:30).
+_CLAUSE_SPLIT_RE = re.compile(r"(?:(?<!\d)[.!?;:]|[.!?;:](?!\d)|[。！？；\n])")
+_KO_RE = re.compile(r"[\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F]")
+_JA_KANA_RE = re.compile(r"[\u3040-\u30FF]")
+_CJK_HAN_RE = re.compile(r"[\u4E00-\u9FFF\u3400-\u4DBF]")
+_TH_RE = re.compile(r"[\u0E00-\u0E7F]")
+_RU_RE = re.compile(r"[\u0400-\u04FF]")
+_DE_WORDS = {
+    "der", "die", "das", "und", "ist", "ein", "eine", "einem", "einer", "einen",
+    "nicht", "nur", "sondern", "auch", "beim", "war", "wirklich", "sehr", "dazu",
+    "noch", "fazit", "ich", "hatte", "mit", "im", "von", "für", "fur", "aber",
+    "guter", "super", "lecker", "leckeres", "kaffee", "frühstück", "fruhstuck",
+}
+_FR_WORDS = {
+    "très", "tres", "est", "une", "des", "les", "la", "le", "pour", "avec",
+    "dans", "nourriture", "délicieuse", "delicieuse", "merci", "bien", "pas",
+    "plus", "vous", "nous", "qui", "que", "bon", "bonne", "café",
+}
 _VI_SPECIFIC_DIACRITIC_RE = re.compile(
     r"[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳýỷỹỵ]",
     re.IGNORECASE,
@@ -77,6 +92,10 @@ def count_words(text: str) -> int:
 
 def count_clauses(text: str) -> int:
     cleaned = normalize_whitespace(text)
+    is_cjk_or_th = bool(_CJK_HAN_RE.search(cleaned) or _JA_KANA_RE.search(cleaned) or _TH_RE.search(cleaned))
+    if is_cjk_or_th:
+        parts = [p.strip() for p in re.split(r"[。！？；.!?;，,、\n]+", cleaned) if any(ch.isalpha() for ch in p)]
+        return len(parts)
     parts = [p.strip() for p in _CLAUSE_SPLIT_RE.split(cleaned) if count_words(p) >= 2]
     if len(parts) >= 2:
         return len(parts)
@@ -107,15 +126,38 @@ def detect_language(text: str) -> ReviewLanguage:
     if not cleaned:
         return ReviewLanguage.UNKNOWN
 
+    # Non-Latin scripts take unambiguous precedence when dominant.
+    ko_hits = len(_KO_RE.findall(cleaned))
+    ja_hits = len(_JA_KANA_RE.findall(cleaned))
+    zh_hits = len(_CJK_HAN_RE.findall(cleaned))
+    th_hits = len(_TH_RE.findall(cleaned))
+    ru_hits = len(_RU_RE.findall(cleaned))
+    alpha_total = sum(1 for ch in cleaned if ch.isalpha())
+    if alpha_total == 0:
+        return ReviewLanguage.UNKNOWN
+
+    if ko_hits >= 2 and ko_hits / alpha_total >= 0.20:
+        return ReviewLanguage.KO
+    if ja_hits >= 2 and (ja_hits + zh_hits) / alpha_total >= 0.20:
+        return ReviewLanguage.JA
+    if zh_hits >= 2 and zh_hits / alpha_total >= 0.20:
+        return ReviewLanguage.ZH
+    if th_hits >= 2 and th_hits / alpha_total >= 0.20:
+        return ReviewLanguage.TH
+    if ru_hits >= 2 and ru_hits / alpha_total >= 0.20:
+        return ReviewLanguage.RU
+
     tokens = [t.lower() for t in _WORD_RE.findall(cleaned)]
     if not tokens:
-        return ReviewLanguage.UNKNOWN
+        return ReviewLanguage.OTHER
 
     has_vi_specific = bool(_VI_SPECIFIC_DIACRITIC_RE.search(cleaned))
     vi_func_hits = sum(1 for tok in tokens if tok in _VI_FUNCTION_WORDS)
     vi_unacc_hits = sum(1 for tok in tokens if strip_accents(tok) in _VI_UNACCENTED_WORDS)
     en_strong_hits = sum(1 for tok in tokens if tok in _EN_STRONG_WORDS)
     en_total_hits = en_strong_hits + sum(1 for tok in tokens if tok in _EN_LOANWORD_HINTS)
+    de_hits = sum(1 for tok in tokens if tok in _DE_WORDS)
+    fr_hits = sum(1 for tok in tokens if tok in _FR_WORDS)
 
     is_vi_signal = (has_vi_specific and vi_func_hits >= 1) or vi_func_hits >= 2 or vi_unacc_hits >= 3
 
@@ -128,10 +170,20 @@ def detect_language(text: str) -> ReviewLanguage:
             return ReviewLanguage.MIXED
         return ReviewLanguage.VI
 
+    if de_hits >= 3 and de_hits > en_strong_hits:
+        return ReviewLanguage.DE
+    if fr_hits >= 3 and fr_hits > en_strong_hits:
+        return ReviewLanguage.FR
+
     if en_strong_hits >= 2 or (en_strong_hits >= 1 and en_total_hits >= 3):
         return ReviewLanguage.EN
 
-    return ReviewLanguage.UNKNOWN
+    if de_hits >= 2:
+        return ReviewLanguage.DE
+    if fr_hits >= 2:
+        return ReviewLanguage.FR
+
+    return ReviewLanguage.OTHER
 
 
 def compute_review_dedupe_key(
