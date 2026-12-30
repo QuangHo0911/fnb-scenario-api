@@ -76,7 +76,10 @@ Mỗi nhóm từ khóa chỉ tính tối đa 1 lần và không cộng trùng gi
   - `review_count` đếm tổng lượt review không trùng lặp đã đi qua mapping (bao gồm `accepted`, `rejected`, `quarantined`).
 - **Tắt mềm (`is_active=false`):** dữ liệu `scenarios` lịch sử vẫn đọc được qua `GET`, nhưng chặn duyệt mapping mới, chặn ingest/reprocess nhận review mới và chặn tạo `scenario` mới với category đó.
 - **Quarantine API:** `GET /v1/quarantine` hỗ trợ `status=open|resolved|ignored|all` (mặc định `open`). `GET /v1/quarantine/summary` gom theo `mapping_id`. `POST /v1/quarantine/reprocess` nhận body tùy chọn và trả `checked == resolved_accepted + resolved_rejected + resolved_ignored + still_open`.
-- **Giai đoạn 2 (sau khi duyệt MVP):** nhập hàng loạt ~500+ category GBP `gcid:*` qua `POST /v1/categories/bulk-import` (`source` mặc định `"gbp_bulk_import"`, cập nhật `source` khi được truyền rõ, đếm distinct `created`/`updated`, trả `aliases_skipped_conflict` nếu alias đụng mapping đã có, chống đụng độ alias `name_en`/`name_vi` trùng sau chuẩn hóa trong cùng batch).
+- **Giai đoạn 2 (đã sẵn sàng bộ dữ liệu 533 loại hình `gcid:*`):**
+  - Dataset: `src/fnb_scenario_api/db/data/gbp_fnb_categories.json` (`530` từ nhóm `Food & Drink` của `lobstrio/google-business-categories`, bản cập nhật `2026-11-12`, giấy phép **`CC BY 4.0`** — nguồn https://www.lobstr.io/blog/google-business-categories + `3` nhãn bổ sung liên quan trực tiếp đến F&B/nightlife VN: `gcid:night_club`, `gcid:live_music_venue`, `gcid:bubble_tea_store`).
+  - `46` loại hình phổ biến đã có tên tiếng Việt chuẩn hóa (`name_vi`); các mục còn lại tạm giữ `name_vi = name_en` để dịch dần mà không tự bịa. `69` loại hình khớp trực tiếp `places_api_type` của Google Places API (New) Table A.
+  - Nạp hàng loạt idempotent qua `scripts/import_gbp_categories.py` → `POST /v1/categories/bulk-import` (`source` mặc định `"gbp_bulk_import"`, trả `aliases_skipped_conflict` nếu alias đụng mapping đã có, chống đụng độ alias `name_en`/`name_vi` trùng sau chuẩn hóa trong cùng batch).
 
 ## 6. Hard Gates chính
 

@@ -1,0 +1,4807 @@
+{
+  "source": "lobstrio/google-business-categories",
+  "source_url": "https://www.lobstr.io/blog/google-business-categories",
+  "license": "CC BY 4.0",
+  "upstream_updated_at": "2026-11-12",
+  "notes": "530 categories from Google Business Profile 'Food & Drink' group plus 3 adjacent F&B/nightlife categories (night_club, live_music_venue, bubble_tea_store). Common VN categories carry curated Vietnamese names; remaining entries default name_vi to name_en pending progressive localization.",
+  "count": 533,
+  "items": [
+    {
+      "category_code": "gcid:acaraje_restaurant",
+      "name_en": "Acaraje restaurant",
+      "name_vi": "Acaraje restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:afghani_restaurant",
+      "name_en": "Afghan restaurant",
+      "name_vi": "Afghan restaurant",
+      "places_api_type": "afghani_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:african_restaurant",
+      "name_en": "African restaurant",
+      "name_vi": "African restaurant",
+      "places_api_type": "african_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:algerian_restaurant",
+      "name_en": "Algerian Restaurant",
+      "name_vi": "Algerian Restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:alsace_restaurant",
+      "name_en": "Alsace restaurant",
+      "name_vi": "Alsace restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:american_restaurant",
+      "name_en": "American restaurant",
+      "name_vi": "American restaurant",
+      "places_api_type": "american_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:an_hui_restaurant",
+      "name_en": "Anhui restaurant",
+      "name_vi": "Anhui restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:anago_restaurant",
+      "name_en": "Anago restaurant",
+      "name_vi": "Anago restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:andalusian_restaurant",
+      "name_en": "Andalusian restaurant",
+      "name_vi": "Andalusian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:andhra_restaurant",
+      "name_en": "Andhra restaurant",
+      "name_vi": "Andhra restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:angler_fish_restaurant",
+      "name_en": "Angler fish restaurant",
+      "name_vi": "Angler fish restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:animal_cafe",
+      "name_en": "Animal cafe",
+      "name_vi": "Animal cafe",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:arab_restaurant",
+      "name_en": "Arab restaurant",
+      "name_vi": "Arab restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:argentinian_restaurant",
+      "name_en": "Argentinian restaurant",
+      "name_vi": "Argentinian restaurant",
+      "places_api_type": "argentinian_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:armenian_restaurant",
+      "name_en": "Armenian restaurant",
+      "name_vi": "Armenian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:art_cafe",
+      "name_en": "Art cafe",
+      "name_vi": "Art cafe",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:asador",
+      "name_en": "Grill",
+      "name_vi": "Grill",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:asian_fusion_restaurant",
+      "name_en": "Asian fusion restaurant",
+      "name_vi": "Asian fusion restaurant",
+      "places_api_type": "asian_fusion_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:asian_restaurant",
+      "name_en": "Asian restaurant",
+      "name_vi": "Asian restaurant",
+      "places_api_type": "asian_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:assamese_restaurant",
+      "name_en": "Assamese restaurant",
+      "name_vi": "Assamese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:asturian_restaurant",
+      "name_en": "Asturian restaurant",
+      "name_vi": "Asturian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:australian_restaurant",
+      "name_en": "Australian restaurant",
+      "name_vi": "Australian restaurant",
+      "places_api_type": "australian_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:austrian_restaurant",
+      "name_en": "Austrian restaurant",
+      "name_vi": "Austrian restaurant",
+      "places_api_type": "austrian_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:awadhi_restaurant",
+      "name_en": "Awadhi restaurant",
+      "name_vi": "Awadhi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:ayam_penyet_restaurant",
+      "name_en": "Ayam penyet restaurant",
+      "name_vi": "Ayam penyet restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:azerbaijani_restaurant",
+      "name_en": "Azerbaijani restaurant",
+      "name_vi": "Azerbaijani restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:baden_restaurant",
+      "name_en": "Baden restaurant",
+      "name_vi": "Baden restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bagel_shop",
+      "name_en": "Bagel shop",
+      "name_vi": "Bagel shop",
+      "places_api_type": "bagel_shop",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bakery",
+      "name_en": "Bakery",
+      "name_vi": "Tiệm bánh",
+      "places_api_type": "bakery",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bakery_equipment",
+      "name_en": "Bakery equipment",
+      "name_vi": "Bakery equipment",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bakso_restaurant",
+      "name_en": "Bakso restaurant",
+      "name_vi": "Bakso restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:balinese_restaurant",
+      "name_en": "Balinese restaurant",
+      "name_vi": "Balinese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bangladeshi_restaurant",
+      "name_en": "Bangladeshi restaurant",
+      "name_vi": "Bangladeshi restaurant",
+      "places_api_type": "bangladeshi_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bar",
+      "name_en": "Bar",
+      "name_vi": "Quán bar",
+      "places_api_type": "bar",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bar_and_grill",
+      "name_en": "Bar & grill",
+      "name_vi": "Quán bar & nướng",
+      "places_api_type": "bar_and_grill",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bar_pmu",
+      "name_en": "Bar PMU",
+      "name_vi": "Bar PMU",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bar_restaurant_furniture_store",
+      "name_en": "Bar restaurant furniture store",
+      "name_vi": "Bar restaurant furniture store",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bar_tabac",
+      "name_en": "Bar tabac",
+      "name_vi": "Bar tabac",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:barbecue_restaurant",
+      "name_en": "Barbecue restaurant",
+      "name_vi": "Nhà hàng nướng BBQ",
+      "places_api_type": "barbecue_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:barbecue_spots",
+      "name_en": "Barbecue area",
+      "name_vi": "Barbecue area",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bartending_service",
+      "name_en": "Bartending service",
+      "name_vi": "Bartending service",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:basque_restaurant",
+      "name_en": "Basque restaurant",
+      "name_vi": "Basque restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:batak_restaurant",
+      "name_en": "Batak restaurant",
+      "name_vi": "Batak restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bavarian_restaurant",
+      "name_en": "Bavarian restaurant",
+      "name_vi": "Bavarian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:beef_rice_bowl_restaurant",
+      "name_en": "Gyudon restaurant",
+      "name_vi": "Gyudon restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:beer_garden",
+      "name_en": "Beer garden",
+      "name_vi": "Vườn bia",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:beer_hall",
+      "name_en": "Beer hall",
+      "name_vi": "Beer hall",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:belgian_restaurant",
+      "name_en": "Belgian restaurant",
+      "name_vi": "Belgian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bengali_restaurant",
+      "name_en": "Bengali restaurant",
+      "name_vi": "Bengali restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:berry_restaurant",
+      "name_en": "Berry restaurant",
+      "name_vi": "Berry restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:betawi_restaurant",
+      "name_en": "Betawi restaurant",
+      "name_vi": "Betawi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:biryani_restaurant",
+      "name_en": "Biryani restaurant",
+      "name_vi": "Biryani restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bistro",
+      "name_en": "Bistro",
+      "name_vi": "Quán bistro",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:brazilian_pastelaria",
+      "name_en": "Brazilian pastelaria",
+      "name_vi": "Brazilian pastelaria",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:brazilian_restaurant",
+      "name_en": "Brazilian restaurant",
+      "name_vi": "Brazilian restaurant",
+      "places_api_type": "brazilian_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:breakfast_restaurant",
+      "name_en": "Breakfast restaurant",
+      "name_vi": "Nhà hàng bữa sáng",
+      "places_api_type": "breakfast_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:brewery",
+      "name_en": "Brewery",
+      "name_vi": "Nhà máy bia",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:brewpub",
+      "name_en": "Brewpub",
+      "name_vi": "Quán bia thủ công",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:british_restaurant",
+      "name_en": "British restaurant",
+      "name_vi": "British restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:brunch_restaurant",
+      "name_en": "Brunch restaurant",
+      "name_vi": "Nhà hàng brunch",
+      "places_api_type": "brunch_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bubble_tea_store",
+      "name_en": "Bubble tea store",
+      "name_vi": "Tiệm trà sữa",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:buffet_restaurant",
+      "name_en": "Buffet restaurant",
+      "name_vi": "Nhà hàng buffet",
+      "places_api_type": "buffet_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:bulgarian_restaurant",
+      "name_en": "Bulgarian restaurant",
+      "name_vi": "Bulgarian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:burmese_restaurant",
+      "name_en": "Burmese restaurant",
+      "name_vi": "Burmese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:burrito_restaurant",
+      "name_en": "Burrito restaurant",
+      "name_vi": "Burrito restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:butcher_shop_deli",
+      "name_en": "Butcher shop deli",
+      "name_vi": "Butcher shop deli",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cafe",
+      "name_en": "Cafe",
+      "name_vi": "Quán cà phê",
+      "places_api_type": "cafe",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cafeteria",
+      "name_en": "Cafeteria",
+      "name_vi": "Cafeteria",
+      "places_api_type": "cafeteria",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cajun_restaurant",
+      "name_en": "Cajun restaurant",
+      "name_vi": "Cajun restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:californian_restaurant",
+      "name_en": "Californian restaurant",
+      "name_vi": "Californian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cambodian_restaurant",
+      "name_en": "Cambodian restaurant",
+      "name_vi": "Cambodian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:canadian_pacific_northwest_restaurant",
+      "name_en": "Pacific Northwest restaurant (Canada)",
+      "name_vi": "Pacific Northwest restaurant (Canada)",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:canadian_restaurant",
+      "name_en": "Canadian restaurant",
+      "name_vi": "Canadian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cantabrian_restaurant",
+      "name_en": "Cantabrian restaurant",
+      "name_vi": "Cantabrian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cantonese_restaurant",
+      "name_en": "Cantonese restaurant",
+      "name_vi": "Cantonese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cape_verdean_restaurant",
+      "name_en": "Cape Verdean restaurant",
+      "name_vi": "Cape Verdean restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:caribbean_restaurant",
+      "name_en": "Caribbean restaurant",
+      "name_vi": "Caribbean restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:carvery_restaurant",
+      "name_en": "Carvery",
+      "name_vi": "Carvery",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:castilian_restaurant",
+      "name_en": "Castilian restaurant",
+      "name_vi": "Castilian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:casual_japanese_style_restaurant",
+      "name_en": "Syokudo and Teishoku restaurant",
+      "name_vi": "Syokudo and Teishoku restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:casual_sushi_restaurant",
+      "name_en": "Conveyor belt sushi restaurant",
+      "name_vi": "Conveyor belt sushi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cat_cafe",
+      "name_en": "Cat cafe",
+      "name_vi": "Cat cafe",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:catalonian_restaurant",
+      "name_en": "Catalonian restaurant",
+      "name_vi": "Catalonian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:catering_equipment_rental_service",
+      "name_en": "Catering equipment rental service",
+      "name_vi": "Catering equipment rental service",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:catering_food_and_drink_supplies",
+      "name_en": "Catering food and drink supplier",
+      "name_vi": "Catering food and drink supplier",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:catering_service",
+      "name_en": "Caterer",
+      "name_vi": "Caterer",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:caucasian_restaurant",
+      "name_en": "Caucasian restaurant",
+      "name_vi": "Caucasian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cendol_restaurant",
+      "name_en": "Cendol restaurant",
+      "name_vi": "Cendol restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:central_american_restaurant",
+      "name_en": "Central American restaurant",
+      "name_vi": "Central American restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:central_european_restaurant",
+      "name_en": "Central European restaurant",
+      "name_vi": "Central European restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:central_javanese_restaurant",
+      "name_en": "Central Javanese restaurant",
+      "name_vi": "Central Javanese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:champon_noodle_restaurant",
+      "name_en": "Champon noodle restaurant",
+      "name_vi": "Champon noodle restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chankonabe_restaurant",
+      "name_en": "Chanko restaurant",
+      "name_vi": "Chanko restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:charcuterie",
+      "name_en": "Charcuterie",
+      "name_vi": "Charcuterie",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cheesesteak_restaurant",
+      "name_en": "Cheesesteak restaurant",
+      "name_vi": "Cheesesteak restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chesapeake_restaurant",
+      "name_en": "Chesapeake restaurant",
+      "name_vi": "Chesapeake restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chettinad_restaurtant",
+      "name_en": "Chettinad restaurant",
+      "name_vi": "Chettinad restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chicken_restaurant",
+      "name_en": "Chicken restaurant",
+      "name_vi": "Chicken restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chicken_wings_restaurant",
+      "name_en": "Chicken wings restaurant",
+      "name_vi": "Chicken wings restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:childrens_cafe",
+      "name_en": "Children's cafe",
+      "name_vi": "Children's cafe",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:childrens_party_buffet",
+      "name_en": "Children's party buffet",
+      "name_vi": "Children's party buffet",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chilean_restaurant",
+      "name_en": "Chilean restaurant",
+      "name_vi": "Chilean restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chinese_noodle_restaurant",
+      "name_en": "Chinese noodle restaurant",
+      "name_vi": "Chinese noodle restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chinese_pastry",
+      "name_en": "Chinese bakery",
+      "name_vi": "Chinese bakery",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chinese_restaurant",
+      "name_en": "Chinese restaurant",
+      "name_vi": "Nhà hàng Trung Hoa",
+      "places_api_type": "chinese_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chinese_takeaway",
+      "name_en": "Chinese takeaway",
+      "name_vi": "Chinese takeaway",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chinese_tea_house",
+      "name_en": "Chinese tea house",
+      "name_vi": "Chinese tea house",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chocolate_artisan",
+      "name_en": "Chocolate artisan",
+      "name_vi": "Chocolate artisan",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chocolate_cafe",
+      "name_en": "Chocolate cafe",
+      "name_vi": "Chocolate cafe",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chocolate_factory",
+      "name_en": "Chocolate factory",
+      "name_vi": "Chocolate factory",
+      "places_api_type": "chocolate_factory",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chocolate_shop",
+      "name_en": "Chocolate shop",
+      "name_vi": "Chocolate shop",
+      "places_api_type": "chocolate_shop",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chop_bar",
+      "name_en": "Chop bar",
+      "name_vi": "Chop bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:chophouse_restaurant",
+      "name_en": "Chophouse restaurant",
+      "name_vi": "Chophouse restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:churreria",
+      "name_en": "Churreria",
+      "name_vi": "Churreria",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cider_bar",
+      "name_en": "Cider bar",
+      "name_vi": "Cider bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cider_mill",
+      "name_en": "Cider mill",
+      "name_vi": "Cider mill",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cig_kofte_restaurant",
+      "name_en": "Cig kofte restaurant",
+      "name_vi": "Cig kofte restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cocktail_bar",
+      "name_en": "Cocktail bar",
+      "name_vi": "Quán bar cocktail",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:coffee_roasters",
+      "name_en": "Coffee roastery",
+      "name_vi": "Coffee roastery",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:coffee_shop",
+      "name_en": "Coffee shop",
+      "name_vi": "Quán cà phê",
+      "places_api_type": "coffee_shop",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:coffee_stand",
+      "name_en": "Coffee stand",
+      "name_vi": "Coffee stand",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:coffee_store",
+      "name_en": "Coffee store",
+      "name_vi": "Coffee store",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:coffee_vending_machine",
+      "name_en": "Coffee vending machine",
+      "name_vi": "Coffee vending machine",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cold_noodle_restaurant",
+      "name_en": "Cold noodle restaurant",
+      "name_vi": "Cold noodle restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:colombian_restaurant",
+      "name_en": "Colombian restaurant",
+      "name_vi": "Colombian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:comic_cafe",
+      "name_en": "Comic cafe",
+      "name_vi": "Comic cafe",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:confectionery",
+      "name_en": "Confectionery store",
+      "name_vi": "Confectionery store",
+      "places_api_type": "confectionery",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:contemporary_louisiana_restaurant",
+      "name_en": "Contemporary Louisiana restaurant",
+      "name_vi": "Contemporary Louisiana restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:continental_restaurant",
+      "name_en": "Continental restaurant",
+      "name_vi": "Continental restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cosplay_cafe",
+      "name_en": "Cosplay cafe",
+      "name_vi": "Cosplay cafe",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:costa_rican_restaurant",
+      "name_en": "Costa Rican restaurant",
+      "name_vi": "Costa Rican restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:country_food_restaurant",
+      "name_en": "Country food restaurant",
+      "name_vi": "Country food restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:couscous_restaurant",
+      "name_en": "Couscous restaurant",
+      "name_vi": "Couscous restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:crab_dish_restaurant",
+      "name_en": "Crab house",
+      "name_vi": "Crab house",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:creole_restaurant",
+      "name_en": "Creole restaurant",
+      "name_vi": "Creole restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:creperie",
+      "name_en": "Creperie",
+      "name_vi": "Creperie",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:croatian_restaurant",
+      "name_en": "Croatian restaurant",
+      "name_vi": "Croatian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cuban_restaurant",
+      "name_en": "Cuban restaurant",
+      "name_vi": "Cuban restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:cured_ham_bar",
+      "name_en": "Cured ham bar",
+      "name_vi": "Cured ham bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:czech_restaurant",
+      "name_en": "Czech restaurant",
+      "name_vi": "Czech restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dan_dan_noodle_restaurant",
+      "name_en": "Dan Dan noodle restaurant",
+      "name_vi": "Dan Dan noodle restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dance_restaurant",
+      "name_en": "Dance restaurant",
+      "name_vi": "Dance restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:danish_restaurant",
+      "name_en": "Danish restaurant",
+      "name_vi": "Danish restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dart_bar",
+      "name_en": "Dart bar",
+      "name_vi": "Dart bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:deli",
+      "name_en": "Deli",
+      "name_vi": "Deli",
+      "places_api_type": "deli",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:delivery_chinese_restaurant",
+      "name_en": "Delivery Chinese restaurant",
+      "name_vi": "Delivery Chinese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dessert_buffet",
+      "name_en": "Sweets and dessert buffet",
+      "name_vi": "Sweets and dessert buffet",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dessert_restaurant",
+      "name_en": "Dessert restaurant",
+      "name_vi": "Dessert restaurant",
+      "places_api_type": "dessert_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dhaba",
+      "name_en": "Dhaba",
+      "name_vi": "Dhaba",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dim_sum_restaurant",
+      "name_en": "Dim sum restaurant",
+      "name_vi": "Dim sum restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:diner",
+      "name_en": "Diner",
+      "name_vi": "Diner",
+      "places_api_type": "diner",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:distillery",
+      "name_en": "Distillery",
+      "name_vi": "Distillery",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dog_cafe",
+      "name_en": "Dog cafe",
+      "name_vi": "Dog cafe",
+      "places_api_type": "dog_cafe",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dojo_restaurant",
+      "name_en": "Dojo restaurant",
+      "name_vi": "Dojo restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dominican_restaurant",
+      "name_en": "Dominican restaurant",
+      "name_vi": "Dominican restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:donburi_dishes",
+      "name_en": "Donburi restaurant",
+      "name_vi": "Donburi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:doner_kebab_restaurant",
+      "name_en": "Doner kebab restaurant",
+      "name_vi": "Doner kebab restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:donut_shop",
+      "name_en": "Donut shop",
+      "name_vi": "Donut shop",
+      "places_api_type": "donut_shop",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dumpling_restaurant",
+      "name_en": "Dumpling restaurant",
+      "name_vi": "Dumpling restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:durum_restaurant",
+      "name_en": "Durum restaurant",
+      "name_vi": "Durum restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:dutch_restaurant",
+      "name_en": "Dutch restaurant",
+      "name_vi": "Dutch restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:east_african_restaurant",
+      "name_en": "East African restaurant",
+      "name_vi": "East African restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:east_javanese_restaurant",
+      "name_en": "East Javanese restaurant",
+      "name_vi": "East Javanese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:eastern_european_restaurant",
+      "name_en": "Eastern European restaurant",
+      "name_vi": "Eastern European restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:eclectic_restaurant",
+      "name_en": "Eclectic restaurant",
+      "name_vi": "Eclectic restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:ecuadorian_restaurant",
+      "name_en": "Ecuadorian restaurant",
+      "name_vi": "Ecuadorian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:egyptian_restaurant",
+      "name_en": "Egyptian restaurant",
+      "name_vi": "Egyptian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:english_restaurant",
+      "name_en": "English restaurant",
+      "name_vi": "English restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:eritrean_restaurant",
+      "name_en": "Eritrean restaurant",
+      "name_vi": "Eritrean restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:espresso_bar",
+      "name_en": "Espresso bar",
+      "name_vi": "Espresso bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:ethiopian_restaurant",
+      "name_en": "Ethiopian restaurant",
+      "name_vi": "Ethiopian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:european_restaurant",
+      "name_en": "European restaurant",
+      "name_vi": "European restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:extremadurian_restaurant",
+      "name_en": "Extremaduran restaurant",
+      "name_vi": "Extremaduran restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:falafel_restaurant",
+      "name_en": "Falafel restaurant",
+      "name_vi": "Falafel restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:family_restaurant",
+      "name_en": "Family restaurant",
+      "name_vi": "Family restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fast_food_restaurant",
+      "name_en": "Fast food restaurant",
+      "name_vi": "Nhà hàng thức ăn nhanh",
+      "places_api_type": "fast_food_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:filipino_restaurant",
+      "name_en": "Filipino restaurant",
+      "name_vi": "Filipino restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fine_dining_restaurant",
+      "name_en": "Fine dining restaurant",
+      "name_vi": "Nhà hàng cao cấp",
+      "places_api_type": "fine_dining_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:finnish_restaurant",
+      "name_en": "Finnish restaurant",
+      "name_vi": "Finnish restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fish_and_chips_restaurant",
+      "name_en": "Fish & chips restaurant",
+      "name_vi": "Fish & chips restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fish_and_chips_takeaway",
+      "name_en": "Fish and chips takeaway",
+      "name_vi": "Fish and chips takeaway",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fish_restaurant",
+      "name_en": "Fish restaurant",
+      "name_vi": "Fish restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:floridian_restaurant",
+      "name_en": "Floridian restaurant",
+      "name_vi": "Floridian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fondue_restaurant",
+      "name_en": "Fondue restaurant",
+      "name_vi": "Fondue restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:food_court",
+      "name_en": "Food court",
+      "name_vi": "Khu ẩm thực",
+      "places_api_type": "food_court",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:food_producer",
+      "name_en": "Food producer",
+      "name_vi": "Food producer",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:franconian_restaurant",
+      "name_en": "Franconian restaurant",
+      "name_vi": "Franconian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:french_restaurant",
+      "name_en": "French restaurant",
+      "name_vi": "Nhà hàng Pháp",
+      "places_api_type": "french_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:french_steakhouse_restaurant",
+      "name_en": "French steakhouse restaurant",
+      "name_vi": "French steakhouse restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fried_chicken_takeaway",
+      "name_en": "Fried chicken takeaway",
+      "name_vi": "Fried chicken takeaway",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:frituur",
+      "name_en": "Frituur",
+      "name_vi": "Frituur",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:frozen_yogurt_shop",
+      "name_en": "Frozen yogurt shop",
+      "name_vi": "Frozen yogurt shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fruit_parlor",
+      "name_en": "Fruit parlor",
+      "name_vi": "Fruit parlor",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fu_jian_restaurant",
+      "name_en": "Fujian restaurant",
+      "name_vi": "Fujian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fugu_restaurant",
+      "name_en": "Fugu restaurant",
+      "name_vi": "Fugu restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:fusion_restaurant",
+      "name_en": "Fusion restaurant",
+      "name_vi": "Fusion restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:galician_restaurant",
+      "name_en": "Galician restaurant",
+      "name_vi": "Galician restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:gastropub",
+      "name_en": "Gastropub",
+      "name_vi": "Gastropub",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:gay_bar",
+      "name_en": "Gay bar",
+      "name_vi": "Gay bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:georgian_restaurant",
+      "name_en": "Georgian restaurant",
+      "name_vi": "Georgian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:german_restaurant",
+      "name_en": "German restaurant",
+      "name_vi": "German restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:girl_bar",
+      "name_en": "Girl bar",
+      "name_vi": "Girl bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:gluten_free_restaurant",
+      "name_en": "Gluten-free restaurant",
+      "name_vi": "Gluten-free restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:goan_restaurant",
+      "name_en": "Goan restaurant",
+      "name_vi": "Goan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:greek_restaurant",
+      "name_en": "Greek restaurant",
+      "name_vi": "Greek restaurant",
+      "places_api_type": "greek_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:guatemalan_restaurant",
+      "name_en": "Guatemalan restaurant",
+      "name_vi": "Guatemalan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:gui_zhou_restaurant",
+      "name_en": "Guizhou restaurant",
+      "name_vi": "Guizhou restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:gujarati_restaurant",
+      "name_en": "Gujarati restaurant",
+      "name_vi": "Gujarati restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:guts_barbecue_restaurant",
+      "name_en": "Offal barbecue restaurant",
+      "name_vi": "Offal barbecue restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:gyro_restaurant",
+      "name_en": "Gyro restaurant",
+      "name_vi": "Gyro restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:haitian_restaurant",
+      "name_en": "Haitian restaurant",
+      "name_vi": "Haitian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hakka_restaurant",
+      "name_en": "Hakka restaurant",
+      "name_vi": "Hakka restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:halal_restaurant",
+      "name_en": "Halal restaurant",
+      "name_vi": "Halal restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:haleem_restaurant",
+      "name_en": "Haleem restaurant",
+      "name_vi": "Haleem restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hamburger_restaurant",
+      "name_en": "Hamburger restaurant",
+      "name_vi": "Hamburger restaurant",
+      "places_api_type": "hamburger_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:haute_french_restaurant",
+      "name_en": "Haute French restaurant",
+      "name_vi": "Haute French restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hawaiian_restaurant",
+      "name_en": "Hawaiian restaurant",
+      "name_vi": "Hawaiian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hawker_centre",
+      "name_en": "Hawker center",
+      "name_vi": "Hawker center",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hawker_stall",
+      "name_en": "Hawker stall",
+      "name_vi": "Hawker stall",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:health_food_restaurant",
+      "name_en": "Health food restaurant",
+      "name_vi": "Health food restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hoagie_restaurant",
+      "name_en": "Hoagie restaurant",
+      "name_vi": "Hoagie restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:honduran_restaurant",
+      "name_en": "Honduran restaurant",
+      "name_vi": "Honduran restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hong_kong_style_cafe",
+      "name_en": "Cha chaan teng (Hong Kong-style cafe)",
+      "name_vi": "Cha chaan teng (Hong Kong-style cafe)",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hong_kong_style_fast_food_restaurant",
+      "name_en": "Hong Kong style fast food restaurant",
+      "name_vi": "Hong Kong style fast food restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hookah_bar",
+      "name_en": "Hookah bar",
+      "name_vi": "Hookah bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hot_dog_restaurant",
+      "name_en": "Hot dog restaurant",
+      "name_vi": "Hot dog restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hot_dog_stand",
+      "name_en": "Hot dog stand",
+      "name_vi": "Hot dog stand",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hot_pot_restaurant",
+      "name_en": "Hot pot restaurant",
+      "name_vi": "Nhà hàng lẩu",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hunan_style_restaurant",
+      "name_en": "Hunan restaurant",
+      "name_vi": "Hunan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hungarian_restaurant",
+      "name_en": "Hungarian restaurant",
+      "name_vi": "Hungarian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:hyderabadi_restaurant",
+      "name_en": "Hyderabadi restaurant",
+      "name_vi": "Hyderabadi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:ice_cream_shop",
+      "name_en": "Ice cream shop",
+      "name_vi": "Tiệm kem",
+      "places_api_type": "ice_cream_shop",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:icelandic_restaurant",
+      "name_en": "Icelandic restaurant",
+      "name_vi": "Icelandic restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:ikan_bakar_restaurant",
+      "name_en": "Ikan bakar restaurant",
+      "name_vi": "Ikan bakar restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:indian_muslim_restaurant",
+      "name_en": "Indian Muslim restaurant",
+      "name_vi": "Indian Muslim restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:indian_restaurant",
+      "name_en": "Indian restaurant",
+      "name_vi": "Indian restaurant",
+      "places_api_type": "indian_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:indian_sizzler_restaurant",
+      "name_en": "Indian sizzler restaurant",
+      "name_vi": "Indian sizzler restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:indian_takeaway",
+      "name_en": "Indian takeaway",
+      "name_vi": "Indian takeaway",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:indonesian_restaurant",
+      "name_en": "Indonesian restaurant",
+      "name_vi": "Indonesian restaurant",
+      "places_api_type": "indonesian_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:internet_cafe",
+      "name_en": "Internet cafe",
+      "name_vi": "Internet cafe",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:irish_pub",
+      "name_en": "Irish pub",
+      "name_vi": "Irish pub",
+      "places_api_type": "irish_pub",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:irish_restaurant",
+      "name_en": "Irish restaurant",
+      "name_vi": "Irish restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:israeli_restaurant",
+      "name_en": "Israeli restaurant",
+      "name_vi": "Israeli restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:italian_restaurant",
+      "name_en": "Italian restaurant",
+      "name_vi": "Nhà hàng Ý",
+      "places_api_type": "italian_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:jamaican_restaurant",
+      "name_en": "Jamaican restaurant",
+      "name_vi": "Jamaican restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanese_authentic_restaurant",
+      "name_en": "Authentic Japanese restaurant",
+      "name_vi": "Authentic Japanese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanese_confectionery_shop",
+      "name_en": "Japanese confectionery shop",
+      "name_vi": "Japanese confectionery shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanese_curry_restaurant",
+      "name_en": "Japanese curry restaurant",
+      "name_vi": "Japanese curry restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanese_delicatessen",
+      "name_en": "Japanese delicatessen",
+      "name_vi": "Japanese delicatessen",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanese_high_quality_restaurant",
+      "name_en": "Ryotei restaurant",
+      "name_vi": "Ryotei restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanese_izakaya_restaurant",
+      "name_en": "Izakaya restaurant",
+      "name_vi": "Quán nhậu Izakaya",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanese_regional_restaurant",
+      "name_en": "Japanese regional restaurant",
+      "name_vi": "Japanese regional restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanese_restaurant",
+      "name_en": "Japanese restaurant",
+      "name_vi": "Nhà hàng Nhật Bản",
+      "places_api_type": "japanese_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanese_steakhouse",
+      "name_en": "Japanese steakhouse",
+      "name_vi": "Japanese steakhouse",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanese_sweets_restaurant",
+      "name_en": "Japanese sweets restaurant",
+      "name_vi": "Japanese sweets restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:japanized_western_food_restaurant",
+      "name_en": "Japanized western restaurant",
+      "name_vi": "Japanized western restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:javanese_restaurant",
+      "name_en": "Javanese restaurant",
+      "name_vi": "Javanese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:jewish_restaurant",
+      "name_en": "Jewish restaurant",
+      "name_vi": "Jewish restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:jiang_su_restaurant",
+      "name_en": "Jiangsu restaurant",
+      "name_vi": "Jiangsu restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:juice_shop",
+      "name_en": "Juice shop",
+      "name_vi": "Tiệm nước ép",
+      "places_api_type": "juice_shop",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:kaiseki_restaurant",
+      "name_en": "Kaiseki restaurant",
+      "name_vi": "Kaiseki restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:kalle_pache_restaurant",
+      "name_en": "Kalle pache restaurant",
+      "name_vi": "Kalle pache restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:karaoke_bar",
+      "name_en": "Karaoke bar",
+      "name_vi": "Quán bar karaoke",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:karnataka_restaurant",
+      "name_en": "Karnataka restaurant",
+      "name_vi": "Karnataka restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:kashmiri_restaurant",
+      "name_en": "Kashmiri restaurant",
+      "name_vi": "Kashmiri restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:kazakhstani_restaurant",
+      "name_en": "Kazakhstani restaurant",
+      "name_vi": "Kazakhstani restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:kebab_shop",
+      "name_en": "Kebab shop",
+      "name_vi": "Kebab shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:kerala_restaurant",
+      "name_en": "Kerala restaurant",
+      "name_vi": "Kerala restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:kofta_restaurant",
+      "name_en": "Kofta restaurant",
+      "name_vi": "Kofta restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:konkani_restaurant",
+      "name_en": "Konkani restaurant",
+      "name_vi": "Konkani restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:korean_barbecue_restaurant",
+      "name_en": "Korean barbecue restaurant",
+      "name_vi": "Nhà hàng nướng Hàn Quốc",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:korean_beef_restaurant",
+      "name_en": "Korean beef restaurant",
+      "name_vi": "Korean beef restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:korean_restaurant",
+      "name_en": "Korean restaurant",
+      "name_vi": "Nhà hàng Hàn Quốc",
+      "places_api_type": "korean_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:korean_rib_restaurant",
+      "name_en": "Korean rib restaurant",
+      "name_vi": "Korean rib restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:koshari_restaurant",
+      "name_en": "Koshari restaurant",
+      "name_vi": "Koshari restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:kosher_restaurant",
+      "name_en": "Kosher restaurant",
+      "name_vi": "Kosher restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:kushiyaki_restaurant",
+      "name_en": "Kushiyaki restaurant",
+      "name_vi": "Kushiyaki restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:kyoto_cuisine_restaurant",
+      "name_en": "Kyoto style Japanese restaurant",
+      "name_vi": "Kyoto style Japanese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:laotian_restaurant",
+      "name_en": "Laotian restaurant",
+      "name_vi": "Laotian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:latin_american_restaurant",
+      "name_en": "Latin American restaurant",
+      "name_vi": "Latin American restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:lebanese_restaurant",
+      "name_en": "Lebanese restaurant",
+      "name_vi": "Lebanese restaurant",
+      "places_api_type": "lebanese_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:lechon_restaurant",
+      "name_en": "Lechon restaurant",
+      "name_vi": "Lechon restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:lesbian_bar",
+      "name_en": "Lesbian bar",
+      "name_vi": "Lesbian bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:ligurian_restaurant",
+      "name_en": "Ligurian restaurant",
+      "name_vi": "Ligurian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:lithuanian_restaurant",
+      "name_en": "Lithuanian restaurant",
+      "name_vi": "Lithuanian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:live_music_bar",
+      "name_en": "Live music bar",
+      "name_vi": "Quán bar nhạc sống",
+      "places_api_type": "live_music_venue",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:live_music_venue",
+      "name_en": "Live music venue",
+      "name_vi": "Sân khấu nhạc sống",
+      "places_api_type": "live_music_venue",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:lombardian_restaurant",
+      "name_en": "Lombardian restaurant",
+      "name_vi": "Lombardian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:lounge",
+      "name_en": "Lounge bar",
+      "name_vi": "Lounge bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:lunch_restaurant",
+      "name_en": "Lunch restaurant",
+      "name_vi": "Lunch restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:macrobiotic_restaurant",
+      "name_en": "Macrobiotic restaurant",
+      "name_vi": "Macrobiotic restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:madrilian_restaurant",
+      "name_en": "Madrilian restaurant",
+      "name_vi": "Madrilian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:majorcan_restaurant",
+      "name_en": "Majorcan restaurant",
+      "name_vi": "Majorcan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:malaysian_restaurant",
+      "name_en": "Malaysian restaurant",
+      "name_vi": "Malaysian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:maltese_restaurant",
+      "name_en": "Maltese restaurant",
+      "name_vi": "Maltese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:manado_restaurant",
+      "name_en": "Manado restaurant",
+      "name_vi": "Manado restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:mandarin_restaurant",
+      "name_en": "Mandarin restaurant",
+      "name_vi": "Mandarin restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:marathi_restaurant",
+      "name_en": "Marathi restaurant",
+      "name_vi": "Marathi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:marche_restaurant",
+      "name_en": "Marche restaurant",
+      "name_vi": "Marche restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:meal_delivery",
+      "name_en": "Delivery Restaurant",
+      "name_vi": "Delivery Restaurant",
+      "places_api_type": "meal_delivery",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:meal_takeaway",
+      "name_en": "Takeout Restaurant",
+      "name_vi": "Takeout Restaurant",
+      "places_api_type": "meal_takeaway",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:meat_restaurant",
+      "name_en": "Meat dish restaurant",
+      "name_vi": "Meat dish restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:mediterranean_restaurant",
+      "name_en": "Mediterranean restaurant",
+      "name_vi": "Mediterranean restaurant",
+      "places_api_type": "mediterranean_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:mexican_restaurant",
+      "name_en": "Mexican restaurant",
+      "name_vi": "Mexican restaurant",
+      "places_api_type": "mexican_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:mexican_torta_restaurant",
+      "name_en": "Mexican torta restaurant",
+      "name_vi": "Mexican torta restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:meyhane",
+      "name_en": "Meyhane",
+      "name_vi": "Meyhane",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:mid_atlantic_us_restaurant",
+      "name_en": "Mid-Atlantic restaurant (US)",
+      "name_vi": "Mid-Atlantic restaurant (US)",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:middle_eastern_restaurant",
+      "name_en": "Middle Eastern restaurant",
+      "name_vi": "Middle Eastern restaurant",
+      "places_api_type": "middle_eastern_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:miso_cutlet_restaurant",
+      "name_en": "Miso cutlet restaurant",
+      "name_vi": "Miso cutlet restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:mobile_catering",
+      "name_en": "Mobile caterer",
+      "name_vi": "Mobile caterer",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:modern_british_restaurant",
+      "name_en": "Modern British restaurant",
+      "name_vi": "Modern British restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:modern_european_restaurant",
+      "name_en": "Modern European restaurant",
+      "name_vi": "Modern European restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:modern_french_restaurant",
+      "name_en": "Modern French restaurant",
+      "name_vi": "Modern French restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:modern_indian_restaurant",
+      "name_en": "Modern Indian restaurant",
+      "name_vi": "Modern Indian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:momo_restaurant",
+      "name_en": "Momo restaurant",
+      "name_vi": "Momo restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:mongolian_barbecue_restaurant",
+      "name_en": "Mongolian barbecue restaurant",
+      "name_vi": "Mongolian barbecue restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:monja_restaurant",
+      "name_en": "Monjayaki restaurant",
+      "name_vi": "Monjayaki restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:mordern_izakaya_restaurants",
+      "name_en": "Modern izakaya restaurant",
+      "name_vi": "Modern izakaya restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:moroccan_restaurant",
+      "name_en": "Moroccan restaurant",
+      "name_vi": "Moroccan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:mughlai_restaurant",
+      "name_en": "Mughlai restaurant",
+      "name_vi": "Mughlai restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:murtabak_restaurant",
+      "name_en": "Murtabak restaurant",
+      "name_vi": "Murtabak restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:mutton_barbecue_restaurant",
+      "name_en": "Mutton barbecue restaurant",
+      "name_vi": "Mutton barbecue restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:nasi_goreng_restaurant",
+      "name_en": "Nasi goreng restaurant",
+      "name_vi": "Nasi goreng restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:nasi_restaurant",
+      "name_en": "Nasi restaurant",
+      "name_vi": "Nasi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:nasi_uduk_restaurant",
+      "name_en": "Nasi uduk restaurant",
+      "name_vi": "Nasi uduk restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:native_american_restaurant",
+      "name_en": "Native American restaurant",
+      "name_vi": "Native American restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:navarraise_restaurant",
+      "name_en": "Navarraise restaurant",
+      "name_vi": "Navarraise restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:neapolitan_restaurant",
+      "name_en": "Neapolitan restaurant",
+      "name_vi": "Neapolitan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:nepalese_restaurant",
+      "name_en": "Nepalese restaurant",
+      "name_vi": "Nepalese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:new_england_restaurant",
+      "name_en": "New England restaurant",
+      "name_vi": "New England restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:new_us_american_restaurant",
+      "name_en": "New American restaurant",
+      "name_vi": "New American restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:new_zealand_restaurant",
+      "name_en": "New Zealand restaurant",
+      "name_vi": "New Zealand restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:nicaraguan_restaurant",
+      "name_en": "Nicaraguan restaurant",
+      "name_vi": "Nicaraguan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:night_club",
+      "name_en": "Night club",
+      "name_vi": "Câu lạc bộ đêm",
+      "places_api_type": "night_club",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:non_vegetarian_restaurant",
+      "name_en": "Non vegetarian restaurant",
+      "name_vi": "Non vegetarian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:noodle_shop",
+      "name_en": "Noodle shop",
+      "name_vi": "Noodle shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:north_african_restaurant",
+      "name_en": "North African restaurant",
+      "name_vi": "North African restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:north_eastern_indian_restaurant",
+      "name_en": "North Eastern Indian restaurant",
+      "name_vi": "North Eastern Indian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:north_indian_restaurant",
+      "name_en": "North Indian restaurant",
+      "name_vi": "North Indian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:northern_italian_restaurant",
+      "name_en": "Northern Italian restaurant",
+      "name_vi": "Northern Italian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:norwegian_restaurant",
+      "name_en": "Norwegian restaurant",
+      "name_vi": "Norwegian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:nuevo_latino_restaurant",
+      "name_en": "Nuevo Latino restaurant",
+      "name_vi": "Nuevo Latino restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:nyonya_restaurant",
+      "name_en": "Nyonya restaurant",
+      "name_vi": "Nyonya restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:oaxacan_restaurant",
+      "name_en": "Oaxacan restaurant",
+      "name_vi": "Oaxacan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:obanzai_cuisine",
+      "name_en": "Obanzai restaurant",
+      "name_vi": "Obanzai restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:oden_restaurant",
+      "name_en": "Oden restaurant",
+      "name_vi": "Oden restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:odia_restaurant",
+      "name_en": "Odia restaurant",
+      "name_vi": "Odia restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:offal_pot_cooking",
+      "name_en": "Offal pot cooking restaurant",
+      "name_vi": "Offal pot cooking restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:okonomiyaki_restaurant",
+      "name_en": "Okonomiyaki restaurant",
+      "name_vi": "Okonomiyaki restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:organic_restaurant",
+      "name_en": "Organic restaurant",
+      "name_vi": "Organic restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:oxygen_cocktail_spot",
+      "name_en": "Oxygen cocktail spot",
+      "name_vi": "Oxygen cocktail spot",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:oyster_bar_restaurant",
+      "name_en": "Oyster bar restaurant",
+      "name_vi": "Oyster bar restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pacific_rim_restaurant",
+      "name_en": "Pacific Rim restaurant",
+      "name_vi": "Pacific Rim restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:padang_restaurant",
+      "name_en": "Padang restaurant",
+      "name_vi": "Padang restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:paisa_restaurant",
+      "name_en": "Paisa restaurant",
+      "name_vi": "Paisa restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pakistani_restaurant",
+      "name_en": "Pakistani restaurant",
+      "name_vi": "Pakistani restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:palatine_restaurant",
+      "name_en": "Palatine restaurant",
+      "name_vi": "Palatine restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:palestinian_restaurant",
+      "name_en": "Palestinian restaurant",
+      "name_vi": "Palestinian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pan_asian_restaurant",
+      "name_en": "Pan-Asian restaurant",
+      "name_vi": "Pan-Asian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pan_latin_restaurant",
+      "name_en": "Pan-Latin restaurant",
+      "name_vi": "Pan-Latin restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pancake_house",
+      "name_en": "Pancake restaurant",
+      "name_vi": "Pancake restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:panipuri_shop",
+      "name_en": "Panipuri shop",
+      "name_vi": "Panipuri shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:paraguayan_restaurant",
+      "name_en": "Paraguayan restaurant",
+      "name_vi": "Paraguayan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:parsi_restaurant",
+      "name_en": "Parsi restaurant",
+      "name_vi": "Parsi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:patisserie",
+      "name_en": "Patisserie",
+      "name_vi": "Patisserie",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pay_by_weight_restaurant",
+      "name_en": "Pay by weight restaurant",
+      "name_vi": "Pay by weight restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pecel_lele_restaurant",
+      "name_en": "Pecel lele restaurant",
+      "name_vi": "Pecel lele restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pempek_restaurant",
+      "name_en": "Pempek restaurant",
+      "name_vi": "Pempek restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pennsylvania_dutch_restaurant",
+      "name_en": "Pennsylvania Dutch restaurant",
+      "name_vi": "Pennsylvania Dutch restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:persian_restaurant",
+      "name_en": "Persian restaurant",
+      "name_vi": "Persian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:personal_chef_service",
+      "name_en": "Personal chef service",
+      "name_vi": "Personal chef service",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:peruvian_restaurant",
+      "name_en": "Peruvian restaurant",
+      "name_vi": "Peruvian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pho_restaurant",
+      "name_en": "Pho restaurant",
+      "name_vi": "Pho restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:piadina_restaurant",
+      "name_en": "Piadina restaurant",
+      "name_vi": "Piadina restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:piano_bar",
+      "name_en": "Piano bar",
+      "name_vi": "Piano bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:piedmontese_restaurant",
+      "name_en": "Piedmontese restaurant",
+      "name_vi": "Piedmontese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pilaf_restaurant",
+      "name_en": "Pilaf restaurant",
+      "name_vi": "Pilaf restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pizza_delivery_service",
+      "name_en": "Pizza delivery",
+      "name_vi": "Pizza delivery",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pizza_restaurant",
+      "name_en": "Pizza restaurant",
+      "name_vi": "Nhà hàng pizza",
+      "places_api_type": "pizza_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pizzatakeaway",
+      "name_en": "Pizza Takeout",
+      "name_vi": "Pizza Takeout",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:po_boys_restaurant",
+      "name_en": "Po’ boys restaurant",
+      "name_vi": "Po’ boys restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:poke_bar",
+      "name_en": "Poke bar",
+      "name_vi": "Poke bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:polish_restaurant",
+      "name_en": "Polish restaurant",
+      "name_vi": "Polish restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:polynesian_restaurant",
+      "name_en": "Polynesian restaurant",
+      "name_vi": "Polynesian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pork_cutlet_rice_bowl_restaurant",
+      "name_en": "Katsudon restaurant",
+      "name_vi": "Katsudon restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:porridge_restaurant",
+      "name_en": "Porridge restaurant",
+      "name_vi": "Porridge restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:portuguese_restaurant",
+      "name_en": "Portuguese restaurant",
+      "name_vi": "Portuguese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pozole_restaurant",
+      "name_en": "Pozole restaurant",
+      "name_vi": "Pozole restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:provence_restaurant",
+      "name_en": "Provence restaurant",
+      "name_vi": "Provence restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pub",
+      "name_en": "Pub",
+      "name_vi": "Quán pub",
+      "places_api_type": "pub",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:pueblan_restaurant",
+      "name_en": "Pueblan restaurant",
+      "name_vi": "Pueblan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:puerto_rican_restaurant",
+      "name_en": "Puerto Rican restaurant",
+      "name_vi": "Puerto Rican restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:punjabi_restaurant",
+      "name_en": "Punjabi restaurant",
+      "name_vi": "Punjabi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:quebecois_restaurant",
+      "name_en": "Québécois restaurant",
+      "name_vi": "Québécois restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:queer_bar",
+      "name_en": "Queer bar",
+      "name_vi": "Queer bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:raclette_restaurant",
+      "name_en": "Raclette restaurant",
+      "name_vi": "Raclette restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:rajasthani_restaurant",
+      "name_en": "Rajasthani restaurant",
+      "name_vi": "Rajasthani restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:ramen_restaurant",
+      "name_en": "Ramen restaurant",
+      "name_vi": "Nhà hàng ramen",
+      "places_api_type": "ramen_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:raw_food_restaurant",
+      "name_en": "Raw food restaurant",
+      "name_vi": "Raw food restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:restaurant",
+      "name_en": "Restaurant",
+      "name_vi": "Nhà hàng",
+      "places_api_type": "restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:restaurant_brasserie",
+      "name_en": "Brasserie",
+      "name_vi": "Brasserie",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:rice_restaurant",
+      "name_en": "Rice restaurant",
+      "name_vi": "Rice restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:roman_restaurant",
+      "name_en": "Roman restaurant",
+      "name_vi": "Roman restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:romanian_restaurant",
+      "name_en": "Romanian restaurant",
+      "name_vi": "Romanian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:russian_restaurant",
+      "name_en": "Russian restaurant",
+      "name_vi": "Russian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sake_brewery",
+      "name_en": "Sake brewery",
+      "name_vi": "Sake brewery",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:salad_shop",
+      "name_en": "Salad shop",
+      "name_vi": "Salad shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:salsa_bar",
+      "name_en": "Salsa bar",
+      "name_vi": "Salsa bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:salvadoran_restaurant",
+      "name_en": "Salvadoran restaurant",
+      "name_vi": "Salvadoran restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sandwich_shop",
+      "name_en": "Sandwich shop",
+      "name_vi": "Sandwich shop",
+      "places_api_type": "sandwich_shop",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sardinian_restaurant",
+      "name_en": "Sardinian restaurant",
+      "name_vi": "Sardinian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:satay_restaurant",
+      "name_en": "Satay restaurant",
+      "name_vi": "Satay restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:scandinavian_restaurant",
+      "name_en": "Scandinavian restaurant",
+      "name_vi": "Scandinavian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:school_lunch_center",
+      "name_en": "School cafeteria",
+      "name_vi": "School cafeteria",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:scottish_restaurant",
+      "name_en": "Scottish restaurant",
+      "name_vi": "Scottish restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:seafood_donburi",
+      "name_en": "Seafood donburi restaurant",
+      "name_vi": "Seafood donburi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:seafood_restaurant",
+      "name_en": "Seafood restaurant",
+      "name_vi": "Nhà hàng hải sản",
+      "places_api_type": "seafood_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:seblak_restaurant",
+      "name_en": "Seblak restaurant",
+      "name_vi": "Seblak restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:self_service_restaurant",
+      "name_en": "Self service restaurant",
+      "name_vi": "Self service restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:serbian_restaurant",
+      "name_en": "Serbian restaurant",
+      "name_vi": "Serbian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:seychelles_restaurant",
+      "name_en": "Seychelles restaurant",
+      "name_vi": "Seychelles restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sfiha_restaurant",
+      "name_en": "Sfiha restaurant",
+      "name_vi": "Sfiha restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:shabu_shabu_and_sukiyaki_restaurant",
+      "name_en": "Sukiyaki and Shabu Shabu restaurant",
+      "name_vi": "Sukiyaki and Shabu Shabu restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:shabu_shabu_restaurant",
+      "name_en": "Shabu-shabu restaurant",
+      "name_vi": "Shabu-shabu restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:shan_dong_restaurant",
+      "name_en": "Shandong restaurant",
+      "name_vi": "Shandong restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:shanghainese_restaurant",
+      "name_en": "Shanghainese restaurant",
+      "name_vi": "Shanghainese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:shared_use_commercial_kitchen",
+      "name_en": "Shared-use commercial kitchen",
+      "name_vi": "Shared-use commercial kitchen",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:shawarma_restaurant",
+      "name_en": "Shawarma restaurant",
+      "name_vi": "Shawarma restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:shochu_brewery",
+      "name_en": "Shochu brewery",
+      "name_vi": "Shochu brewery",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sichuan_restaurant",
+      "name_en": "Sichuan restaurant",
+      "name_vi": "Sichuan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sicilian_restaurant",
+      "name_en": "Sicilian restaurant",
+      "name_vi": "Sicilian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:singaporean_restaurant",
+      "name_en": "Singaporean restaurant",
+      "name_vi": "Singaporean restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:skewer_deep_frying",
+      "name_en": "Kushiage and kushikatsu restaurant",
+      "name_vi": "Kushiage and kushikatsu restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:small_plates_restaurant",
+      "name_en": "Small plates restaurant",
+      "name_vi": "Small plates restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:smoothie_shop",
+      "name_en": "Smoothie shop",
+      "name_vi": "Smoothie shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:snack_bar",
+      "name_en": "Snack bar",
+      "name_vi": "Snack bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:soba_noodle_shop",
+      "name_en": "Soba noodle shop",
+      "name_vi": "Soba noodle shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:soft_shelled_turtle_dish_restaurant",
+      "name_en": "Suppon restaurant",
+      "name_vi": "Suppon restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:soondae_restaurant",
+      "name_en": "Soondae restaurant",
+      "name_vi": "Soondae restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:soto_ayam_restaurant",
+      "name_en": "Soto ayam restaurant",
+      "name_vi": "Soto ayam restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:soto_restaurant",
+      "name_en": "Soto restaurant",
+      "name_vi": "Soto restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:soul_food_restaurant",
+      "name_en": "Soul food restaurant",
+      "name_vi": "Soul food restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:soup_restaurant",
+      "name_en": "Soup restaurant",
+      "name_vi": "Soup restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:soup_shop",
+      "name_en": "Soup shop",
+      "name_vi": "Soup shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:south_african_restaurant",
+      "name_en": "South African restaurant",
+      "name_vi": "South African restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:south_american_restaurant",
+      "name_en": "South American restaurant",
+      "name_vi": "South American restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:south_asia_restaurant",
+      "name_en": "South Asian restaurant",
+      "name_vi": "South Asian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:south_east_asian_restaurant",
+      "name_en": "Southeast Asian restaurant",
+      "name_vi": "Southeast Asian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:south_indian_restaurant",
+      "name_en": "South Indian restaurant",
+      "name_vi": "South Indian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:south_sulawesi_restaurant",
+      "name_en": "South Sulawesi restaurant",
+      "name_vi": "South Sulawesi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:southern_italian_restaurant",
+      "name_en": "Southern Italian restaurant",
+      "name_vi": "Southern Italian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:southern_us_restaurant",
+      "name_en": "Southern restaurant (US)",
+      "name_vi": "Southern restaurant (US)",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:southwest_french_restaurant",
+      "name_en": "Southwest France restaurant",
+      "name_vi": "Southwest France restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:southwestern_us_restaurant",
+      "name_en": "Southwestern restaurant (US)",
+      "name_vi": "Southwestern restaurant (US)",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:spanish_restaurant",
+      "name_en": "Spanish restaurant",
+      "name_vi": "Spanish restaurant",
+      "places_api_type": "spanish_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sports_bar",
+      "name_en": "Sports bar",
+      "name_vi": "Quán bar thể thao",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sri_lankan_restaurant",
+      "name_en": "Sri Lankan restaurant",
+      "name_vi": "Sri Lankan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:stand_bar",
+      "name_en": "Stand bar",
+      "name_vi": "Stand bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:staple_food_package",
+      "name_en": "Staple food package",
+      "name_vi": "Staple food package",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:steak_house",
+      "name_en": "Steak house",
+      "name_vi": "Nhà hàng bít tết",
+      "places_api_type": "steak_house",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:steamboat_restaurant",
+      "name_en": "Steamboat restaurant",
+      "name_vi": "Steamboat restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:steamed_bun_shop",
+      "name_en": "Steamed bun shop",
+      "name_vi": "Steamed bun shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sugar_shack",
+      "name_en": "Sugar shack",
+      "name_vi": "Sugar shack",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sukiyaki_restaurant",
+      "name_en": "Sukiyaki restaurant",
+      "name_vi": "Sukiyaki restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sundae_restaurant",
+      "name_en": "Sundae restaurant",
+      "name_vi": "Sundae restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sundanese_restaurant",
+      "name_en": "Sundanese restaurant",
+      "name_vi": "Sundanese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:surinamese_restaurant",
+      "name_en": "Surinamese restaurant",
+      "name_vi": "Surinamese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sushi_restaurant",
+      "name_en": "Sushi restaurant",
+      "name_vi": "Nhà hàng sushi",
+      "places_api_type": "sushi_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:sushi_takeaway",
+      "name_en": "Sushi takeaway",
+      "name_vi": "Sushi takeaway",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:swabian_restaurant",
+      "name_en": "Swabian restaurant",
+      "name_vi": "Swabian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:swedish_restaurant",
+      "name_en": "Swedish restaurant",
+      "name_vi": "Swedish restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:swiss_restaurant",
+      "name_en": "Swiss restaurant",
+      "name_vi": "Swiss restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:syrian_restaurant",
+      "name_en": "Syrian restaurant",
+      "name_vi": "Syrian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tabascan_restaurant",
+      "name_en": "Tabascan restaurant",
+      "name_vi": "Tabascan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tacaca_restaurant",
+      "name_en": "Tacaca restaurant",
+      "name_vi": "Tacaca restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:taco_restaurant",
+      "name_en": "Taco restaurant",
+      "name_vi": "Taco restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:taiwanese_restaurant",
+      "name_en": "Taiwanese restaurant",
+      "name_vi": "Taiwanese restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:takoyaki_stand",
+      "name_en": "Takoyaki restaurant",
+      "name_vi": "Takoyaki restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tamale_shop",
+      "name_en": "Tamale shop",
+      "name_vi": "Tamale shop",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tapas_bar",
+      "name_en": "Tapas bar",
+      "name_vi": "Tapas bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tapas_restaurant",
+      "name_en": "Tapas restaurant",
+      "name_vi": "Tapas restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tea_house",
+      "name_en": "Tea house",
+      "name_vi": "Quán trà",
+      "places_api_type": "tea_house",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tegal_restaurant",
+      "name_en": "Tegal restaurant",
+      "name_vi": "Tegal restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:temaki_restaurant",
+      "name_en": "Temaki restaurant",
+      "name_vi": "Temaki restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tempura_bowl_restaurants",
+      "name_en": "Tempura donburi restaurant",
+      "name_vi": "Tempura donburi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tempura_dish_restaurant",
+      "name_en": "Tempura restaurant",
+      "name_vi": "Tempura restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:teppan_grill_restaurant",
+      "name_en": "Teppanyaki restaurant",
+      "name_vi": "Teppanyaki restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tex_mex_restaurant",
+      "name_en": "Tex-Mex restaurant",
+      "name_vi": "Tex-Mex restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:thai_restaurant",
+      "name_en": "Thai restaurant",
+      "name_vi": "Nhà hàng Thái Lan",
+      "places_api_type": "thai_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:thuringian_restaurant",
+      "name_en": "Thuringian restaurant",
+      "name_vi": "Thuringian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tibetan_restaurant",
+      "name_en": "Tibetan restaurant",
+      "name_vi": "Tibetan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tiffin_center",
+      "name_en": "Tiffin center",
+      "name_vi": "Tiffin center",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tiki_bar",
+      "name_en": "Tiki bar",
+      "name_vi": "Tiki bar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:toast_restaurant",
+      "name_en": "Toast restaurant",
+      "name_vi": "Toast restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tofu_restaurant",
+      "name_en": "Tofu restaurant",
+      "name_vi": "Tofu restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tongue_restaurant",
+      "name_en": "Tongue restaurant",
+      "name_vi": "Tongue restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tonkatsu_restaurant",
+      "name_en": "Tonkatsu restaurant",
+      "name_vi": "Tonkatsu restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:traditional_teahouse",
+      "name_en": "Traditional teahouse",
+      "name_vi": "Traditional teahouse",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:traditional_us_american_restaurant",
+      "name_en": "Traditional American restaurant",
+      "name_vi": "Traditional American restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tunisian_restaurant",
+      "name_en": "Tunisian restaurant",
+      "name_vi": "Tunisian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:turkish_restaurant",
+      "name_en": "Turkish restaurant",
+      "name_vi": "Turkish restaurant",
+      "places_api_type": "turkish_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:turkmen_restaurant",
+      "name_en": "Turkmen restaurant",
+      "name_vi": "Turkmen restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:tuscan_restaurant",
+      "name_en": "Tuscan restaurant",
+      "name_vi": "Tuscan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:udon_noodle_shop",
+      "name_en": "Udon noodle restaurant",
+      "name_vi": "Udon noodle restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:ukrainian_restaurant",
+      "name_en": "Ukrainian restaurant",
+      "name_vi": "Ukrainian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:unagi_restaurant",
+      "name_en": "Unagi restaurant",
+      "name_vi": "Unagi restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:uruguayan_restaurant",
+      "name_en": "Uruguayan restaurant",
+      "name_vi": "Uruguayan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:us_pacific_northwest_restaurant",
+      "name_en": "Pacific Northwest restaurant (US)",
+      "name_vi": "Pacific Northwest restaurant (US)",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:uyghur_cuisine_restaurant",
+      "name_en": "Uyghur cuisine restaurant",
+      "name_vi": "Uyghur cuisine restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:uzbek_restaurant",
+      "name_en": "Uzbeki restaurant",
+      "name_vi": "Uzbeki restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:valencian_restaurant",
+      "name_en": "Valencian restaurant",
+      "name_vi": "Valencian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:vegan_restaurant",
+      "name_en": "Vegan restaurant",
+      "name_vi": "Nhà hàng thuần chay",
+      "places_api_type": "vegan_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:vegetarian_cafe_and_deli",
+      "name_en": "Vegetarian cafe and deli",
+      "name_vi": "Vegetarian cafe and deli",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:vegetarian_restaurant",
+      "name_en": "Vegetarian restaurant",
+      "name_vi": "Nhà hàng chay",
+      "places_api_type": "vegetarian_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:venetian_restaurant",
+      "name_en": "Venetian restaurant",
+      "name_vi": "Venetian restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:venezuelan_restaurant",
+      "name_en": "Venezuelan restaurant",
+      "name_vi": "Venezuelan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:vietnamese_restaurant",
+      "name_en": "Vietnamese restaurant",
+      "name_vi": "Nhà hàng Việt Nam",
+      "places_api_type": "vietnamese_restaurant",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:wedding_bakery",
+      "name_en": "Wedding bakery",
+      "name_vi": "Wedding bakery",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:wedding_buffet",
+      "name_en": "Wedding buffet",
+      "name_vi": "Wedding buffet",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:welsh_restaurant",
+      "name_en": "Welsh restaurant",
+      "name_vi": "Welsh restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:west_african_restaurant",
+      "name_en": "West African restaurant",
+      "name_vi": "West African restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:western_restaurant",
+      "name_en": "Western restaurant",
+      "name_vi": "Western restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:wine_bar",
+      "name_en": "Wine bar",
+      "name_vi": "Quán bar rượu vang",
+      "places_api_type": "wine_bar",
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:wine_cellar",
+      "name_en": "Wine cellar",
+      "name_vi": "Wine cellar",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:winery",
+      "name_en": "Winery",
+      "name_vi": "Winery",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:wok_restaurant",
+      "name_en": "Wok restaurant",
+      "name_vi": "Wok restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:yakatabune",
+      "name_en": "Yakatabune",
+      "name_vi": "Yakatabune",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:yakiniku_restaurant",
+      "name_en": "Yakiniku restaurant",
+      "name_vi": "Yakiniku restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:yakisoba_restaurant",
+      "name_en": "Yakisoba Restaurant",
+      "name_vi": "Yakisoba Restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:yakitori_restaurant",
+      "name_en": "Yakitori restaurant",
+      "name_vi": "Yakitori restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:yemenite_restaurant",
+      "name_en": "Yemeni restaurant",
+      "name_vi": "Yemeni restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:yucatan_restaurant",
+      "name_en": "Yucatan restaurant",
+      "name_vi": "Yucatan restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    },
+    {
+      "category_code": "gcid:zhe_jiang_restaurant",
+      "name_en": "Zhejiang restaurant",
+      "name_vi": "Zhejiang restaurant",
+      "places_api_type": null,
+      "group_name": "food_and_drink",
+      "is_active": true,
+      "source": "gbp_bulk_import"
+    }
+  ]
+}

@@ -57,7 +57,7 @@ uv run uvicorn fnb_scenario_api.main:app --reload
 4. **`categories` + `source_category_mappings` + `ingestion_quarantine`:**
    - Giai đoạn 1 seed 3 loại hình cốt lõi: `gcid:cafe`, `gcid:steak_house`, `gcid:live_music_bar`.
    - Category lạ hoặc đang tắt mềm (`is_active=false`) đi vào `ingestion_quarantine` (fail-closed); category `ignored` ghi `raw_reviews.filter_status="rejected"` (`CATEGORY_IGNORED`). Duyệt mapping (`ignored → approved` sẽ tự mở lại entry `ignored`) rồi gọi `POST /v1/quarantine/reprocess`.
-   - Giai đoạn 2 mở rộng toàn bộ ~500+ `gcid:*` GBP qua `POST /v1/categories/bulk-import` (trả `created`, `updated`, `aliases_created`, `aliases_skipped_conflict`, `total_received`).
+   - Giai đoạn 2 (đã có sẵn bộ **533 loại hình `gcid:*` GBP**): `uv run python scripts/import_gbp_categories.py --api-base-url http://127.0.0.1:8000` *(hoặc `--db-url sqlite:///./fnb_scenarios.db`; nguồn `lobstrio/google-business-categories`, CC BY 4.0 — https://www.lobstr.io/blog/google-business-categories)*. Gọi `POST /v1/categories/bulk-import` (trả `created`, `updated`, `aliases_created`, `aliases_skipped_conflict`, `total_received`).
 
 ## Endpoints chính
 
