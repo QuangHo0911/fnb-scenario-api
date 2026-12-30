@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -11,6 +13,7 @@ from ..hard_gates import HardGateError
 from ..normalize import normalize_search_text
 from ..review_quality import evaluate_review_quality
 from ..schemas import (
+    OwnerResponsePayload,
     PreviewScoreRequest,
     PreviewScoreResponse,
     RawReviewResponse,
@@ -21,11 +24,23 @@ from ..services import apply_review_translation
 router = APIRouter(prefix="/v1/raw-reviews", tags=["raw-reviews"])
 
 
+def _to_utc_aware(dt: datetime | None) -> datetime | None:
+    if dt is None:
+        return None
+    return dt.replace(tzinfo=UTC) if dt.tzinfo is None else dt.astimezone(UTC)
+
+
 def _to_response(row: RawReview) -> RawReviewResponse:
+    owner_resp = (
+        OwnerResponsePayload.model_validate(row.owner_response_json)
+        if row.owner_response_json
+        else None
+    )
     return RawReviewResponse(
         id=row.id,
         platform=row.platform,
         place_id=row.place_id,
+        source_place_id=row.source_place_id,
         business_id=row.business_id,
         business_url=row.business_url,
         business_name=row.business_name,
@@ -38,12 +53,22 @@ def _to_response(row: RawReview) -> RawReviewResponse:
         secondary_category_codes=row.secondary_category_codes_json or [],
         review_external_id=row.review_external_id,
         text_original=row.text_original,
+        text_en=row.text_en,
         text_vi=row.text_vi,
         translation_status=TranslationStatus(row.translation_status),
         language=row.language,
+        original_language_raw=row.original_language_raw,
         rating=row.rating,
         published_at=row.published_at,
+        source_updated_at=row.source_updated_at,
         fetched_at=row.fetched_at,
+        is_local_guide=row.is_local_guide,
+        sub_ratings=row.sub_ratings_json or {},
+        review_attributes=row.review_attributes_json or {},
+        owner_response=owner_resp,
+        likes_count=row.likes_count,
+        views_count=row.views_count,
+        image_count=row.image_count,
         quality_score=row.quality_score,
         score_breakdown=row.score_breakdown_json or {},
         detected_aspects=row.detected_aspects_json or [],
@@ -95,6 +120,15 @@ def list_raw_reviews(
     translation_status: TranslationStatus | None = None,
     rating: int | None = Query(default=None, ge=1, le=5),
     min_quality_score: int | None = Query(default=None, ge=0, le=100),
+    published_from: datetime | None = None,
+    published_to: datetime | None = None,
+    has_sub_ratings: bool | None = None,
+    has_attributes: bool | None = None,
+    has_owner_response: bool | None = None,
+    has_text_en: bool | None = None,
+    is_local_guide: bool | None = None,
+    min_likes: int | None = Query(default=None, ge=0),
+    min_images: int | None = Query(default=None, ge=0),
     q: str | None = None,
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
@@ -117,21 +151,43 @@ def list_raw_reviews(
         stmt = stmt.where(RawReview.rating == rating)
     if min_quality_score is not None:
         stmt = stmt.where(RawReview.quality_score >= min_quality_score)
+    if published_from is not None:
+        stmt = stmt.where(RawReview.published_at >= _to_utc_aware(published_from))
+    if published_to is not None:
+        stmt = stmt.where(RawReview.published_at <= _to_utc_aware(published_to))
+    if has_owner_response is True:
+        stmt = stmt.where(RawReview.owner_response_json.is_not(None))
+    elif has_owner_response is False:
+        stmt = stmt.where(RawReview.owner_response_json.is_(None))
+    if has_text_en is True:
+        stmt = stmt.where(RawReview.text_en.is_not(None))
+    elif has_text_en is False:
+        stmt = stmt.where(RawReview.text_en.is_(None))
+    if is_local_guide is not None:
+        stmt = stmt.where(RawReview.is_local_guide == is_local_guide)
+    if min_likes is not None:
+        stmt = stmt.where(RawReview.likes_count >= min_likes)
+    if min_images is not None:
+        stmt = stmt.where(RawReview.image_count >= min_images)
 
-    if not q:
+    needs_python_filter = bool(q) or has_sub_ratings is not None or has_attributes is not None
+    if not needs_python_filter:
         stmt = stmt.limit(limit).offset(offset)
         return [_to_response(r) for r in db.scalars(stmt)]
 
     rows = list(db.scalars(stmt))
-    needle = normalize_search_text(q)
-    filtered = [
-        r
-        for r in rows
-        if needle
-        in normalize_search_text(
-            f"{r.business_name} {r.raw_category} {r.text_original} {r.text_vi or ''}"
-        )
-    ]
+    needle = normalize_search_text(q) if q else None
+    filtered: list[RawReview] = []
+    for r in rows:
+        if has_sub_ratings is not None and bool(r.sub_ratings_json) != has_sub_ratings:
+            continue
+        if has_attributes is not None and bool(r.review_attributes_json) != has_attributes:
+            continue
+        if needle is not None and needle not in normalize_search_text(
+            f"{r.business_name} {r.raw_category} {r.text_original} {r.text_en or ''} {r.text_vi or ''}"
+        ):
+            continue
+        filtered.append(r)
     return [_to_response(r) for r in filtered[offset : offset + limit]]
 
 

@@ -7,7 +7,7 @@ from fastapi import FastAPI
 
 from .config import Settings, get_settings
 from .db import Base, create_db_engine, create_session_factory, seed_core_vn_categories
-from .routes import categories, health, ingestion, reviews, scenarios
+from .routes import businesses, categories, health, ingestion, reviews, scenarios
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -41,6 +41,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router)
     app.include_router(categories.router)
     app.include_router(reviews.router)
+    app.include_router(businesses.router)
     app.include_router(ingestion.router)
     app.include_router(scenarios.router)
     return app

@@ -20,6 +20,8 @@ from fnb_scenario_api.schemas import (
     CategoryMappingUpdate,
     CategoryUpdate,
     IngestReviewsRequest,
+    OwnerResponseEntry,
+    OwnerResponsePayload,
     PreviewScoreRequest,
     QuarantineReprocessRequest,
     RawReviewIngestItem,
@@ -150,6 +152,8 @@ def test_pii_fields_forbidden_on_all_input_schemas():
             },
         ),
         (ScenarioUpdate, {}),
+        (OwnerResponseEntry, {"text": "Thanks for visiting."}),
+        (OwnerResponsePayload, {"text": "Thanks for visiting."}),
     ]
     for model_cls, base_kwargs in cases:
         with pytest.raises(ValidationError, match="author_name"):

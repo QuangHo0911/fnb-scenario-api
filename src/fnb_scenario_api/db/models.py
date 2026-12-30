@@ -95,11 +95,24 @@ class RawReview(Base):
             "filter_status IN ('accepted', 'rejected', 'quarantined')",
             name="ck_raw_reviews_filter_status",
         ),
+        CheckConstraint(
+            "likes_count IS NULL OR likes_count >= 0",
+            name="ck_raw_reviews_likes_nonneg",
+        ),
+        CheckConstraint(
+            "views_count IS NULL OR views_count >= 0",
+            name="ck_raw_reviews_views_nonneg",
+        ),
+        CheckConstraint(
+            "image_count >= 0",
+            name="ck_raw_reviews_image_count_nonneg",
+        ),
     )
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: new_id("rev"))
     platform: Mapped[str] = mapped_column(String(50), nullable=False, default="google_maps", index=True)
     place_id: Mapped[str | None] = mapped_column(String(160), nullable=True, index=True)
+    source_place_id: Mapped[str | None] = mapped_column(String(160), nullable=True, index=True)
     business_id: Mapped[str | None] = mapped_column(String(160), nullable=True, index=True)
     business_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     business_name: Mapped[str] = mapped_column(String(240), nullable=False)
@@ -122,14 +135,30 @@ class RawReview(Base):
     review_external_id: Mapped[str | None] = mapped_column(String(160), nullable=True)
     dedupe_key: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
     text_original: Mapped[str] = mapped_column(Text, nullable=False)
+    text_en: Mapped[str | None] = mapped_column(Text, nullable=True)
     text_vi: Mapped[str | None] = mapped_column(Text, nullable=True)
     translation_status: Mapped[str] = mapped_column(
         String(24), nullable=False, default="pending", index=True
     )
     language: Mapped[str] = mapped_column(String(16), nullable=False, default="unknown", index=True)
+    original_language_raw: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
     rating: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
     published_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
+    source_updated_at: Mapped[datetime | None] = mapped_column(UTCDateTime(), nullable=True)
     fetched_at: Mapped[datetime] = mapped_column(UTCDateTime(), nullable=False, default=utcnow)
+    is_local_guide: Mapped[bool | None] = mapped_column(Boolean, nullable=True, index=True)
+    sub_ratings_json: Mapped[dict] = mapped_column(
+        JSON(none_as_null=True), nullable=False, default=dict
+    )
+    review_attributes_json: Mapped[dict] = mapped_column(
+        JSON(none_as_null=True), nullable=False, default=dict
+    )
+    owner_response_json: Mapped[dict | None] = mapped_column(
+        JSON(none_as_null=True), nullable=True
+    )
+    likes_count: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    views_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    image_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0, index=True)
     quality_score: Mapped[int] = mapped_column(Integer, nullable=False, default=0, index=True)
     score_breakdown_json: Mapped[dict] = mapped_column(
         JSON(none_as_null=True), nullable=False, default=dict

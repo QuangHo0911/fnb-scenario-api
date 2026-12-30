@@ -340,6 +340,7 @@ def run_refresh(
             defaults = {
                 "business_name": place_meta.get("business_name") or biz.business_name,
                 "place_id": place_meta.get("place_id") or biz.place_id,
+                "source_place_id": place_meta.get("source_place_id"),
                 "business_id": place_meta.get("business_id") or biz.business_id,
                 "business_url": place_meta.get("business_url")
                 or place_meta.get("business_url_raw")

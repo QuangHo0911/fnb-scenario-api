@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from datetime import UTC
 
 from sqlalchemy import select
@@ -42,10 +43,52 @@ from ..schemas import (
     IngestItemOutcome,
     IngestReviewsRequest,
     IngestReviewsResponse,
+    OwnerResponsePayload,
     QuarantineReprocessResponse,
     ScenarioCreate,
     ScenarioUpdate,
 )
+
+
+_HASHED_EXT_ID_RE = re.compile(r"^gmr_[0-9a-f]{32}$")
+
+
+def _sanitize_text_if_pii(value: str) -> str:
+    return redact_pii_and_links(value) if detect_pii_and_links(value) else value
+
+
+def _sanitize_attributes(attrs: dict) -> dict:
+    cleaned: dict = {}
+    for k, v in attrs.items():
+        if isinstance(v, str):
+            cleaned[k] = _sanitize_text_if_pii(normalize_whitespace(v))
+        elif isinstance(v, list):
+            cleaned[k] = [
+                _sanitize_text_if_pii(normalize_whitespace(x)) if isinstance(x, str) else x
+                for x in v
+            ]
+        else:
+            cleaned[k] = v
+    return cleaned
+
+
+def _serialize_owner_response(payload: OwnerResponsePayload | None) -> dict | None:
+    if payload is None:
+        return None
+    replied_dt = _to_utc_aware(payload.replied_at)
+    translations_out: dict[str, dict] = {}
+    for lang, entry in payload.translations.items():
+        t_dt = _to_utc_aware(entry.replied_at)
+        translations_out[normalize_whitespace(lang)] = {
+            "text": _sanitize_text_if_pii(entry.text),
+            "replied_at": t_dt.isoformat() if t_dt is not None else None,
+        }
+    return {
+        "language": normalize_whitespace(payload.language) if payload.language else None,
+        "text": _sanitize_text_if_pii(payload.text),
+        "replied_at": replied_dt.isoformat() if replied_dt is not None else None,
+        "translations": translations_out,
+    }
 
 
 def _is_active_category(session: Session, category_code: str | None) -> bool:
@@ -128,26 +171,45 @@ def _to_utc_aware(dt):
 def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestReviewsResponse:
     # Validate metadata fields upfront across the whole batch so HardGateError fails atomically.
     validated_items: list[
-        tuple[str, str | None, str | None, str | None, str | None, str | None, str | None, str]
+        tuple[str, str | None, str | None, str | None, str | None, str | None, str | None, str | None, str]
     ] = []
     for item in payload.items:
         business_name = validate_business_name(item.business_name)
         place_id = normalize_whitespace(item.place_id) or None if item.place_id else None
+        source_place_id = (
+            validate_no_pii_text(item.source_place_id, "source_place_id") or None
+            if item.source_place_id
+            else None
+        )
         raw_bid = item.business_id if item.business_id else place_id
         business_id = validate_business_id(raw_bid) if raw_bid else None
         business_url = (
             validate_and_sanitize_business_url(item.business_url) if item.business_url else None
         )
         district = validate_no_pii_text(item.district, "district") or None if item.district else None
-        review_external_id = (
-            validate_no_pii_text(item.review_external_id, "review_external_id") or None
-            if item.review_external_id
-            else None
-        )
+        if item.review_external_id:
+            norm_ext = normalize_whitespace(item.review_external_id)
+            review_external_id = (
+                norm_ext
+                if _HASHED_EXT_ID_RE.fullmatch(norm_ext)
+                else (validate_no_pii_text(norm_ext, "review_external_id") or None)
+            )
+        else:
+            review_external_id = None
         address = normalize_whitespace(item.address) or None if item.address else None
         platform = normalize_whitespace(item.platform).lower()
         validated_items.append(
-            (business_name, place_id, business_id, business_url, district, review_external_id, address, platform)
+            (
+                business_name,
+                place_id,
+                source_place_id,
+                business_id,
+                business_url,
+                district,
+                review_external_id,
+                address,
+                platform,
+            )
         )
 
     outcomes: list[IngestItemOutcome] = []
@@ -160,6 +222,7 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
         (
             business_name,
             place_id,
+            source_place_id,
             business_id,
             business_url,
             district,
@@ -246,15 +309,10 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
             accepted_cnt += 1
 
         # Redact detected phone/email/URL/handle before persisting rejected PII reviews.
-        stored_text = (
-            redact_pii_and_links(text_original) if detect_pii_and_links(text_original) else text_original
-        )
+        stored_text = _sanitize_text_if_pii(text_original)
+        stored_text_en = _sanitize_text_if_pii(item.text_en) if item.text_en else None
         if item.text_vi:
-            stored_text_vi: str | None = (
-                redact_pii_and_links(item.text_vi)
-                if detect_pii_and_links(item.text_vi)
-                else item.text_vi
-            )
+            stored_text_vi: str | None = _sanitize_text_if_pii(item.text_vi)
             translation_status = TranslationStatus.TRANSLATED.value
         elif quality.language == ReviewLanguage.VI:
             stored_text_vi = stored_text
@@ -263,9 +321,16 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
             stored_text_vi = None
             translation_status = TranslationStatus.PENDING.value
 
+        original_lang_raw = (
+            normalize_whitespace(item.original_language_raw) or None
+            if item.original_language_raw
+            else None
+        )
+
         review = RawReview(
             platform=platform,
             place_id=place_id,
+            source_place_id=source_place_id,
             business_id=business_id,
             business_url=business_url,
             business_name=business_name,
@@ -279,12 +344,22 @@ def ingest_reviews(session: Session, payload: IngestReviewsRequest) -> IngestRev
             review_external_id=review_external_id,
             dedupe_key=dedupe_key,
             text_original=stored_text,
+            text_en=stored_text_en,
             text_vi=stored_text_vi,
             translation_status=translation_status,
             language=quality.language.value,
+            original_language_raw=original_lang_raw,
             rating=item.rating,
             published_at=_to_utc_aware(item.published_at),
+            source_updated_at=_to_utc_aware(item.source_updated_at),
             fetched_at=_to_utc_aware(item.fetched_at) or utcnow(),
+            is_local_guide=item.is_local_guide,
+            sub_ratings_json=dict(item.sub_ratings),
+            review_attributes_json=_sanitize_attributes(item.review_attributes),
+            owner_response_json=_serialize_owner_response(item.owner_response),
+            likes_count=item.likes_count,
+            views_count=item.views_count,
+            image_count=item.image_count,
             quality_score=quality.quality_score,
             score_breakdown_json=quality.score_breakdown,
             detected_aspects_json=quality.detected_aspects,

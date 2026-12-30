@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Annotated, Any
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, field_validator
 
 from .enums import (
     AspectTag,
@@ -125,9 +125,22 @@ class CategoryMappingResponse(BaseModel):
 
 
 # --- Raw Reviews (Layer 1) ---
+class OwnerResponseEntry(StrictInputModel):
+    text: CleanStr = Field(..., min_length=1, max_length=4000)
+    replied_at: datetime | None = None
+
+
+class OwnerResponsePayload(StrictInputModel):
+    language: CleanOptStr = Field(default=None, max_length=32)
+    text: CleanStr = Field(..., min_length=1, max_length=4000)
+    replied_at: datetime | None = None
+    translations: dict[str, OwnerResponseEntry] = Field(default_factory=dict)
+
+
 class RawReviewIngestItem(StrictInputModel):
     platform: CleanStr = Field(default="google_maps", min_length=1, max_length=50)
     place_id: CleanOptStr = Field(default=None, max_length=160)
+    source_place_id: CleanOptStr = Field(default=None, max_length=160)
     business_id: CleanOptStr = Field(default=None, max_length=160)
     business_url: CleanOptStr = Field(default=None, max_length=500)
     business_name: CleanStr = Field(..., min_length=1, max_length=240)
@@ -138,10 +151,59 @@ class RawReviewIngestItem(StrictInputModel):
     raw_secondary_categories: list[str] = Field(default_factory=list, max_length=9)
     review_external_id: CleanOptStr = Field(default=None, max_length=160)
     text_original: str = Field(..., max_length=8000)
+    text_en: CleanOptStr = Field(default=None, max_length=8000)
     text_vi: CleanOptStr = Field(default=None, max_length=8000)
+    original_language_raw: CleanOptStr = Field(default=None, max_length=32)
     rating: int | None = Field(default=None, ge=1, le=5)
     published_at: datetime | None = None
+    source_updated_at: datetime | None = None
     fetched_at: datetime | None = None
+    is_local_guide: bool | None = None
+    sub_ratings: dict[str, int] = Field(default_factory=dict)
+    review_attributes: dict[str, Any] = Field(default_factory=dict)
+    owner_response: OwnerResponsePayload | None = None
+    likes_count: int | None = Field(default=None, ge=0)
+    views_count: int | None = Field(default=None, ge=0)
+    image_count: int = Field(default=0, ge=0)
+
+    @field_validator("sub_ratings", mode="before")
+    @classmethod
+    def _validate_sub_ratings(cls, value: Any) -> dict[str, int]:
+        if value is None:
+            return {}
+        if not isinstance(value, dict):
+            raise ValueError("sub_ratings must be an object mapping strings to integers 1–5")
+        if len(value) > 12:
+            raise ValueError("sub_ratings allows at most 12 entries")
+        cleaned: dict[str, int] = {}
+        for k, v in value.items():
+            key = normalize_whitespace(str(k)).lower()
+            if not key or len(key) > 40:
+                raise ValueError(f"Invalid sub_ratings key: {k!r}")
+            if isinstance(v, bool) or not isinstance(v, int) or not (1 <= v <= 5):
+                raise ValueError(f"sub_ratings[{key!r}] must be an integer between 1 and 5")
+            cleaned[key] = v
+        return cleaned
+
+    @field_validator("review_attributes")
+    @classmethod
+    def _validate_review_attributes(cls, value: dict[str, Any]) -> dict[str, Any]:
+        if len(value) > 40:
+            raise ValueError("review_attributes allows at most 40 entries")
+        cleaned: dict[str, Any] = {}
+        for k, v in value.items():
+            key = normalize_whitespace(str(k)).lower()
+            if not key or len(key) > 64:
+                raise ValueError(f"Invalid review_attributes key: {k!r}")
+            if isinstance(v, (str, int, float, bool)) or v is None:
+                cleaned[key] = v
+            elif isinstance(v, list) and all(
+                isinstance(x, (str, int, float, bool)) or x is None for x in v
+            ):
+                cleaned[key] = v[:50]
+            else:
+                raise ValueError(f"review_attributes[{key!r}] must be scalar or list of scalars")
+        return cleaned
 
 
 class IngestReviewsRequest(StrictInputModel):
@@ -201,6 +263,7 @@ class RawReviewResponse(BaseModel):
     id: str
     platform: str
     place_id: str | None
+    source_place_id: str | None = None
     business_id: str | None
     business_url: str | None
     business_name: str
@@ -213,12 +276,22 @@ class RawReviewResponse(BaseModel):
     secondary_category_codes: list[str]
     review_external_id: str | None
     text_original: str
+    text_en: str | None = None
     text_vi: str | None
     translation_status: TranslationStatus
     language: str
+    original_language_raw: str | None = None
     rating: int | None
     published_at: datetime | None
+    source_updated_at: datetime | None = None
     fetched_at: datetime
+    is_local_guide: bool | None = None
+    sub_ratings: dict[str, int] = Field(default_factory=dict)
+    review_attributes: dict[str, Any] = Field(default_factory=dict)
+    owner_response: OwnerResponsePayload | None = None
+    likes_count: int | None = None
+    views_count: int | None = None
+    image_count: int = 0
     quality_score: int
     score_breakdown: dict[str, int]
     detected_aspects: list[str]
@@ -227,6 +300,45 @@ class RawReviewResponse(BaseModel):
     reject_reasons: list[str]
     created_at: datetime
     updated_at: datetime
+
+
+class BusinessSummaryResponse(BaseModel):
+    business_id: str
+    business_name: str | None = None
+    place_id: str | None = None
+    source_place_ids: list[str] = Field(default_factory=list)
+    business_url: str | None = None
+    location: LocationCode | None = None
+    district: str | None = None
+    primary_category_code: str | None = None
+    total_reviews: int = 0
+    filter_status_counts: dict[str, int] = Field(default_factory=dict)
+    translation_status_counts: dict[str, int] = Field(default_factory=dict)
+    avg_rating: float | None = None
+    star_distribution: dict[str, int] = Field(default_factory=dict)
+    reviews_by_year: dict[str, int] = Field(default_factory=dict)
+    language_counts: dict[str, int] = Field(default_factory=dict)
+    sub_ratings_avg: dict[str, float] = Field(default_factory=dict)
+    sub_ratings_counts: dict[str, int] = Field(default_factory=dict)
+    with_text_count: int = 0
+    with_text_en_count: int = 0
+    with_text_vi_count: int = 0
+    with_sub_ratings_count: int = 0
+    with_attributes_count: int = 0
+    with_owner_response_count: int = 0
+    with_images_count: int = 0
+    total_images_count: int = 0
+    total_likes: int = 0
+    edited_reviews_count: int = 0
+    local_guide_count: int = 0
+    date_min: datetime | None = None
+    date_max: datetime | None = None
+    attribute_distributions: dict[str, dict[str, int]] = Field(default_factory=dict)
+    top_recommended_dishes: list[dict[str, Any]] = Field(default_factory=list)
+    top_tips_topics: list[dict[str, Any]] = Field(default_factory=list)
+    top_aspects: list[dict[str, Any]] = Field(default_factory=list)
+    top_journey_stages: list[dict[str, Any]] = Field(default_factory=list)
+    scenario_count: int = 0
 
 
 # --- Quarantine ---
