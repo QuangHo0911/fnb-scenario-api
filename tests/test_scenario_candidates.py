@@ -45,7 +45,7 @@ def test_cluster_candidates_groups_prioritizes_and_renders_markdown():
             "location": "HCM",
             "district": "Quận 1",
             "primary_category_code": "gcid:cafe",
-            "rating": 5,
+            "rating": 3,
             "language": "vi",
             "quality_score": 82,
             "published_at": "2026-10-01T10:00:00+00:00",
@@ -66,7 +66,7 @@ def test_cluster_candidates_groups_prioritizes_and_renders_markdown():
             "location": "HCM",
             "district": "Quận 1",
             "primary_category_code": "gcid:cafe",
-            "rating": 4,
+            "rating": 3,
             "language": "en",
             "quality_score": 75,
             "published_at": "2026-09-15T10:00:00+00:00",
@@ -157,8 +157,8 @@ def test_build_scenario_candidates_cli_read_only(tmp_path: Path):
                         "raw_category": "Cafe",
                         "review_external_id": "gmr_22222222222222222222222222222222",
                         "text_original": (
-                            "Cầu thang lên quán khá dốc và hơi khó tìm lúc đầu, bù lại chỗ ngồi "
-                            "rộng rãi, ánh sáng đẹp và cà phê pour over pha ổn."
+                            "Cầu thang lên quán khá dốc lúc đầu, bù lại chỗ ngồi rộng rãi, "
+                            "ánh sáng tự nhiên đẹp và rất hợp làm việc laptop buổi chiều."
                         ),
                         "rating": 4,
                     },
@@ -194,3 +194,63 @@ def test_build_scenario_candidates_cli_read_only(tmp_path: Path):
     # Must stay strictly read-only (zero scenarios created)
     with TestClient(app) as client:
         assert client.get("/v1/scenarios").json() == []
+
+
+def test_detect_theme_fixes_homographs_upstairs_context_and_negation():
+    # 1. Vietnamese 'bàn' (table) and 'không gian' (space) must NOT collide with 'bẩn'/'gián'
+    chair_rev = {
+        "rating": 2,
+        "text_vi": "Cà phê tạm được nhưng ghế cứng không có tựa lưng, bàn cao ngồi rất đau lưng.",
+    }
+    assert detect_theme(chair_rev, "seating_flow")[0] == "seating_comfort"
+
+    space_rev = {
+        "rating": 5,
+        "text_vi": "Không gian rộng rãi, bàn dài thoáng đãng, rất đáng quay lại.",
+    }
+    assert detect_theme(space_rev, "ambience")[0] != "hygiene_restroom_ac"
+
+    # Real dirty/cockroach mention still matches hygiene_restroom_ac
+    dirty_rev = {"rating": 1, "text_vi": "Nhà vệ sinh bẩn và có gián dưới gầm ghế."}
+    assert detect_theme(dirty_rev, "hygiene")[0] == "hygiene_restroom_ac"
+
+    # 2. Positive review mentioning upstairs stairs + workspace routes to work_study_friendly,
+    #    not "hard to find"
+    upstairs_work = {
+        "rating": 5,
+        "text_vi": "Đi cầu thang lên lầu 2, không gian yên tĩnh rất hợp làm việc với laptop và có ổ cắm.",
+    }
+    assert detect_theme(upstairs_work, "seating_flow")[0] == "work_study_friendly"
+
+    # Positive review mentioning only upstairs loft atmosphere gets upstairs_loft_space
+    upstairs_only = {
+        "rating": 5,
+        "text_vi": "Quán nằm ở tầng 2 tòa nhà cũ, đi qua cầu thang gỗ rất hoài niệm.",
+    }
+    assert detect_theme(upstairs_only, "ambience")[0] == "upstairs_loft_space"
+
+    # Mixed/negative review mentioning stairs / hard to find still matches stairs_access
+    hard_to_find = {
+        "rating": 2,
+        "text_vi": "Quán rất khó tìm, không có thang máy và không có biển chỉ dẫn rõ ràng.",
+    }
+    assert detect_theme(hard_to_find, "seating_flow")[0] == "stairs_access"
+
+    # 3. Negation & mild caveat phrases must NOT trigger slow/crowded/expensive themes
+    no_wait = {
+        "rating": 5,
+        "text_vi": "Không phải chờ lâu chút nào, cà phê pour over pha rất ngon.",
+    }
+    assert detect_theme(no_wait, "beverage")[0] == "specialty_coffee_craft"
+
+    mild_busy = {
+        "rating": 5,
+        "text_en": "Great specialty coffee with pour over selection; it gets busier as the day progresses.",
+    }
+    assert detect_theme(mild_busy, "beverage")[0] == "specialty_coffee_craft"
+
+    pricey_worth = {
+        "rating": 5,
+        "text_en": "A bit pricey for Saigon, but the cappuccino was delicious and totally worth it.",
+    }
+    assert detect_theme(pricey_worth, "pricing_value")[0] == "specialty_coffee_craft"

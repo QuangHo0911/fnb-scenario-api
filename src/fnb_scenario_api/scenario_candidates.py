@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from datetime import datetime
 from typing import Any
@@ -34,74 +35,154 @@ _ASPECT_LABELS_VI: dict[str, str] = {
     "ambience": "không gian & bầu không khí",
 }
 
-# Lightweight sub-theme rules evaluated against normalized (accent-stripped lowercase) text_vi/text_en/text_original.
-_THEME_RULES: tuple[tuple[str, str, re.Pattern[str]], ...] = (
+# Theme rules: (code, label_vi, norm_pattern, accented_pattern_or_None, check_negation).
+# - `norm_pattern` matches accent-stripped lowercase text (EN + safe multi-word VI).
+# - `accented_pattern` matches NFC accented lowercase text to avoid VI homograph collisions
+#   (e.g. `bẩn` vs `bàn`, `gián` vs `không gian`, `chậm` vs `chăm`, `mắc` vs `mặc`).
+_NEGATION_BEFORE_RE = re.compile(
+    r"(?:\b(?:khong|chua|chang|ko|k|no|not|never|hardly|barely|without|isn't|wasn't|aren't|don't|didn't)\b"
+    r"|không|chưa|chẳng)(?:\s+\w+){0,2}\s*$"
+)
+
+_THEME_RULES: tuple[tuple[str, str, re.Pattern[str] | None, re.Pattern[str] | None, bool], ...] = (
+    (
+        "seating_comfort",
+        "ghế ngồi / độ thoải mái khi ngồi lâu",
+        re.compile(
+            r"\b(uncomfortable|hard seats?|no backrest|back pain|ghe cung|ghe kho chiu|khong co tua lung|dau lung)\b"
+        ),
+        None,
+        True,
+    ),
     (
         "stairs_access",
         "lối lên cầu thang / khó tìm quán",
-        re.compile(r"\b(cau thang|stair|stairs|staircase|elevator|lift|thang may|kho tim|hard to find|difficult to find|hidden|lau 2|lau 3|tang 2|tang 3|upstairs|second floor|third floor|3rd floor|2nd floor|ban hiem|khong co thang)\b"),
+        re.compile(
+            r"\b(hard to find|difficult to find|no elevator|no lift|got lost|kho tim|bi lac|khong co thang may|chua co thang may)\b"
+        ),
+        re.compile(r"\b(khó tìm|bị lạc|không có thang máy|chưa có thang máy|lối vào.*khuất)\b"),
+        True,
     ),
     (
         "work_study_friendly",
         "làm việc / học tập & Wi-Fi ổ cắm",
-        re.compile(r"\b(laptop|lam viec|hoc tap|co working|coworking|remote work|work friendly|good for work|great for work|working|study|studying|wifi|wi-fi|outlet|plug|power socket|o cam|ban dai|anh sang tu nhien|natural light)\b"),
+        re.compile(
+            r"\b(laptop|lam viec|hoc tap|co working|coworking|remote work|work friendly|good for work|great for work|"
+            r"working|study|studying|wifi|wi-fi|outlet|plug|power socket|o cam|ban dai|anh sang tu nhien|natural light)\b"
+        ),
+        None,
+        False,
     ),
     (
         "slow_or_forgotten_order",
         "lên món chậm / chờ lâu / quên đơn",
-        re.compile(r"\b(cho lau|qua lau|doi lau|quen order|quen don|cham|tre|slow|long wait|waited|waiting|30 min|25 min|40 min|45 min|1 hour|forgot|forgotten|took forever|delay)\b"),
+        re.compile(
+            r"\b(cho lau|qua lau|doi lau|quen order|quen don|long wait|waited|waiting|"
+            r"25 min|30 min|40 min|45 min|1 hour|forgot|forgotten|took forever|delay|slow service|service is slow|service was slow)\b"
+        ),
+        re.compile(r"\b(chờ lâu|đợi lâu|quá lâu|phục vụ chậm|lên món chậm|ra món chậm|quên đơn|quên order)\b"),
+        True,
     ),
     (
         "parking_traffic",
         "gửi xe / chỗ đậu xe",
         re.compile(r"\b(gui xe|dau xe|bai xe|do xe|parking|motorbike|xe may|ve xe|giu xe)\b"),
+        None,
+        False,
     ),
     (
         "crowded_noisy",
         "đông khách / ồn ào",
-        re.compile(r"\b(dong duc|qua dong|rat dong|on ao|kha on|het cho|kin cho|crowded|packed|busy|noisy|loud|hard to find a seat|no seat|full)\b"),
+        re.compile(
+            r"\b(too crowded|very crowded|really crowded|packed|super noisy|very noisy|quite noisy|too loud|"
+            r"hard to find a seat|no seat|no tables|qua dong|rat dong|on ao|kha on|het cho|kin cho)\b"
+        ),
+        re.compile(r"\b(quá đông|rất đông|ồn ào|khá ồn|hết chỗ|kín chỗ)\b"),
+        True,
     ),
     (
         "breakfast_brunch",
         "bữa sáng / brunch & đồ ăn",
-        re.compile(r"\b(bua sang|an sang|brunch|breakfast|egg benedict|eggs benedict|croissant|pancake|bruschetta|sourdough|banh mi|sandwich|salad|bacon|sausage|pasta|toast|burger)\b"),
+        re.compile(
+            r"\b(bua sang|an sang|brunch|breakfast|egg benedict|eggs benedict|croissant|pancake|bruschetta|"
+            r"sourdough|banh mi|sandwich|salad|bacon|sausage|pasta|toast|burger)\b"
+        ),
+        None,
+        False,
     ),
     (
         "specialty_coffee_craft",
         "cà phê đặc sản / pha chế thủ công",
-        re.compile(r"\b(pour over|hand drip|cold brew|espresso|specialty coffee|ca phe dac san|rang xay|roast|single origin|aeropress|chemex|v60|syphon|latte|cappuccino|flat white|salted coffee|ca phe muoi|brew bar|barista)\b"),
+        re.compile(
+            r"\b(pour over|hand drip|cold brew|espresso|specialty coffee|ca phe dac san|rang xay|roast|"
+            r"single origin|aeropress|chemex|v60|syphon|latte|cappuccino|flat white|salted coffee|ca phe muoi|brew bar|barista)\b"
+        ),
+        None,
+        False,
     ),
     (
         "price_expensive",
         "giá cao so với kỳ vọng",
-        re.compile(r"\b(gia cao|kha dat|hoi dat|rat dat|qua dat|mac|expensive|overpriced|pricey|not worth|khong dang|a bit pricey|bit expensive)\b"),
+        re.compile(
+            r"\b(gia cao|kha dat|hoi dat|rat dat|qua dat|expensive|overpriced|pricey|not worth|khong dang|a bit pricey|bit expensive)\b"
+        ),
+        re.compile(r"\b(giá cao|khá đắt|hơi đắt|rất đắt|quá đắt|hơi mắc|quá mắc|rất mắc|không đáng)\b"),
+        True,
     ),
     (
         "price_reasonable",
         "giá hợp lý / xứng đáng",
-        re.compile(r"\b(gia hop ly|gia on|gia phai chang|xung dang|reasonable price|good price|fair price|affordable|worth the price|worth it)\b"),
+        re.compile(
+            r"\b(gia hop ly|gia on|gia phai chang|xung dang|reasonable price|good price|fair price|affordable|worth the price|worth it)\b"
+        ),
+        None,
+        True,
     ),
     (
         "staff_attitude_issue",
         "thái độ phục vụ chưa tốt",
-        re.compile(r"\b(thai do|kho chiu|tho o|khong than thien|tho lo|thieu chuyen nghiep|rude|unfriendly|inattentive|ignored|dismissive|bad attitude|poor service|terrible service|bad service|unwelcoming)\b"),
+        re.compile(
+            r"\b(thai do|kho chiu|tho o|khong than thien|tho lo|thieu chuyen nghiep|rude|unfriendly|"
+            r"inattentive|ignored|dismissive|bad attitude|poor service|terrible service|bad service|unwelcoming)\b"
+        ),
+        None,
+        False,
     ),
     (
         "staff_friendly_attentive",
         "nhân viên thân thiện / tư vấn nhiệt tình",
-        re.compile(r"\b(than thien|nhiet tinh|chu dao|tu van|goi y|de thuong|friendly|attentive|helpful|welcoming|nice staff|great staff|kind|polite|recommend)\b"),
+        re.compile(
+            r"\b(than thien|nhiet tinh|chu dao|tu van|goi y|de thuong|friendly|attentive|helpful|welcoming|nice staff|great staff|kind|polite)\b"
+        ),
+        None,
+        True,
     ),
     (
         "hygiene_restroom_ac",
         "vệ sinh / nhà vệ sinh / điều hòa",
-        re.compile(r"\b(ve sinh|nha ve sinh|toilet|restroom|bathroom|dirty|clean|ban|sach se|dieu hoa|may lanh|air con|ac |nong|hot inside|cold inside|odor|smell|mui|cockroach|insect|gian|ruoi)\b"),
+        re.compile(
+            r"\b(ve sinh|nha ve sinh|toilet|restroom|bathroom|dirty|filthy|sach se|"
+            r"dieu hoa|may lanh|air con|aircon|hot inside|cold inside|odor|bad smell|smelly|cockroach|insect)\b"
+        ),
+        re.compile(r"\b(bẩn|gián|ruồi|mùi hôi|hôi|nhà vệ sinh|máy lạnh|điều hòa)\b"),
+        True,
     ),
     (
         "payment_issue",
         "thanh toán / hóa đơn",
-        re.compile(r"\b(thanh toan|hoa don|bill|receipt|card|credit card|cash only|tien mat|chuyen khoan|payment|charge|overcharge|service charge|vat)\b"),
+        re.compile(
+            r"\b(thanh toan|hoa don|bill|receipt|credit card|cash only|tien mat|chuyen khoan|payment|overcharge|service charge|vat)\b"
+        ),
+        None,
+        False,
     ),
 )
+
+_UPSTAIRS_SETTING_RE = re.compile(
+    r"\b(cau thang|stair|stairs|staircase|upstairs|second floor|third floor|3rd floor|2nd floor|lau 2|lau 3|tang 2|tang 3|loft)\b"
+)
+_VALUE_ENDORSE_RE = re.compile(r"\b(worth it|worth the price|xung dang|gia hop ly|reasonable price|fair price)\b")
+_MILD_BUSY_RE = re.compile(r"\b(gets busier|getting busier|cang ve trua cang dong|dong hon ve sau)\b")
 
 _CATEGORICAL_SUMMARY_KEYS: tuple[str, ...] = (
     "meal_type",
@@ -143,24 +224,53 @@ def pick_primary_aspect(detected_aspects: list[str] | None) -> str:
     return "general"
 
 
+def _pattern_matches(pattern: re.Pattern[str] | None, text: str, *, check_negation: bool) -> bool:
+    if pattern is None:
+        return False
+    for match in pattern.finditer(text):
+        if check_negation:
+            prefix = text[max(0, match.start() - 28) : match.start()]
+            if _NEGATION_BEFORE_RE.search(prefix):
+                continue
+        return True
+    return False
+
+
 def detect_theme(row: dict[str, Any], primary_aspect: str) -> tuple[str, str]:
     text_blob = " ".join(
         str(part)
         for part in (row.get("text_vi") or "", row.get("text_en") or "", row.get("text_original") or "")
         if part
     )
+    raw_lower = unicodedata.normalize("NFC", text_blob.lower())
     norm = normalize_search_text(text_blob)
     sentiment = derive_review_sentiment(row.get("rating"), row.get("sub_ratings"))
 
-    for code, label_vi, pattern in _THEME_RULES:
+    # For positive reviews, prioritize substantive highlights (workspace, brunch, coffee, staff)
+    # ahead of neutral upstairs/wayfinding mentions so praise isn't mislabeled as "hard to find".
+    rules = _THEME_RULES
+    if sentiment == "positive":
+        deferred = {"stairs_access", "crowded_noisy", "slow_or_forgotten_order", "price_expensive"}
+        rules = tuple(r for r in _THEME_RULES if r[0] not in deferred) + tuple(
+            r for r in _THEME_RULES if r[0] in deferred
+        )
+
+    for code, label_vi, norm_pat, acc_pat, check_neg in rules:
         if code == "staff_attitude_issue" and sentiment == "positive":
             continue
         if code == "staff_friendly_attentive" and sentiment == "negative":
             continue
-        if code == "price_expensive" and sentiment == "positive" and "pricey" not in norm and "expensive" not in norm and "dat" not in norm:
+        if code == "price_expensive" and sentiment == "positive" and _VALUE_ENDORSE_RE.search(norm):
             continue
-        if pattern.search(norm):
+        if code == "crowded_noisy" and sentiment == "positive" and _MILD_BUSY_RE.search(norm):
+            continue
+        if _pattern_matches(acc_pat, raw_lower, check_negation=check_neg) or _pattern_matches(
+            norm_pat, norm, check_negation=check_neg
+        ):
             return code, label_vi
+
+    if sentiment == "positive" and _UPSTAIRS_SETTING_RE.search(norm):
+        return "upstairs_loft_space", "không gian trên lầu / vị trí ẩn mình"
 
     fallback_label = _ASPECT_LABELS_VI.get(primary_aspect, "trải nghiệm chung")
     return f"aspect_{primary_aspect}", fallback_label
