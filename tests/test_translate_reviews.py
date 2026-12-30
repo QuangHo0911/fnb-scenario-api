@@ -182,3 +182,51 @@ def test_auto_translate_mock_providers_and_missing_key_fail_fast(tmp_path: Path,
     finally:
         gemini_http.close()
         openai_http.close()
+
+
+def test_export_includes_text_en_and_auto_translate_pivots_on_text_en(tmp_path: Path):
+    seen_calls: list[tuple[str, str]] = []
+
+    def fake_translator(src_text: str, src_lang: str) -> str:
+        seen_calls.append((src_lang, src_text))
+        return (
+            "Quán cà phê trên lầu 3 hơi khó tìm nhưng không gian yên tĩnh, "
+            "ánh sáng tự nhiên nhiều và pha chế rất cẩn thận, phù hợp làm việc."
+        )
+
+    with _make_client(tmp_path) as client:
+        ing = client.post(
+            "/v1/ingest/reviews",
+            json={
+                "items": [
+                    {
+                        "business_name": "Workshop Pivot",
+                        "place_id": "ChIJ_piv_1",
+                        "location": "HCM",
+                        "raw_category": "Cafe",
+                        "review_external_id": "ja_piv_1",
+                        "text_original": "少し見つけにくいですが、静かで仕事に最適なカフェです。",
+                        "text_en": "Slightly hard to find, quiet cafe ideal for working.",
+                        "rating": 5,
+                    }
+                ]
+            },
+        )
+        assert ing.status_code == 200
+        assert ing.json()["quarantined"] == 1
+
+        exp_path = tmp_path / "pending_en.json"
+        assert export_pending_to_file(client, exp_path, filter_status="quarantined") == 1
+        exported = json.loads(exp_path.read_text(encoding="utf-8"))
+        assert exported[0]["text_en"] == "Slightly hard to find, quiet cafe ideal for working."
+
+        res = run_auto_translate(
+            client,
+            mode="mock",
+            translator=fake_translator,
+            filter_status="quarantined",
+            prefer_text_en=True,
+            rate_limit_seconds=0,
+        )
+        assert res.totals["promoted_accepted"] == 1
+        assert seen_calls == [("en", "Slightly hard to find, quiet cafe ideal for working.")]

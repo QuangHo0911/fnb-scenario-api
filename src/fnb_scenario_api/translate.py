@@ -133,6 +133,7 @@ def export_pending_to_file(
             "business_id": r.get("business_id"),
             "business_name": r.get("business_name"),
             "text_original": r["text_original"],
+            "text_en": r.get("text_en"),
             "text_vi": "",
         }
         for r in rows
@@ -376,6 +377,7 @@ def run_auto_translate(
     min_score: int = 50,
     max_age_days: int | None = 730,
     rate_limit_seconds: float = 1.0,
+    prefer_text_en: bool = True,
     dry_run: bool = False,
     sleep_fn: Callable[[float], None] = time.sleep,
 ) -> TranslateSummary:
@@ -403,8 +405,15 @@ def run_auto_translate(
             continue
         if idx > 0 and rate_limit_seconds > 0:
             sleep_fn(rate_limit_seconds)
+        pivot_en = str(row.get("text_en") or "").strip()
+        if prefer_text_en and pivot_en:
+            src_text = pivot_en
+            src_lang = "en"
+        else:
+            src_text = str(row["text_original"])
+            src_lang = lang
         try:
-            text_vi = translator(str(row["text_original"]), lang)
+            text_vi = translator(src_text, src_lang)
         except TranslationProviderError as exc:
             summary.halted_due_to_block = True
             summary.results.append(

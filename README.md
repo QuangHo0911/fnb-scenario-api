@@ -20,8 +20,10 @@ uv run uvicorn fnb_scenario_api.main:app --reload
 - OpenAPI JSON: `http://127.0.0.1:8000/openapi.json`
 - Chạy test: `uv run pytest`
 - Dịch review ngoại ngữ (`translation_status=pending`) sang tiếng Việt (`text_vi`):
-  - Xuất mẫu miễn phí: `uv run python scripts/translate_reviews.py --mode export --file pending.json`
+  - Xuất mẫu miễn phí: `uv run python scripts/translate_reviews.py --mode export --file pending.json` *(kèm `text_en` nếu có; `--mode gemini`/`openai` ưu tiên dịch từ `text_en`)*
   - Nhập bản dịch & chấm lại CX: `uv run python scripts/translate_reviews.py --mode import --file pending.json` *(hỗ trợ `--dry-run`, `--filter-status`, `--language`, `--business-id`, `--rate-limit-seconds`; hoặc opt-in `--mode gemini` / `--mode openai` khi tự đặt `GEMINI_API_KEY` / `OPENAI_API_KEY`)*
+- Gom ứng viên Lớp 2 (`scenarios`, chỉ đọc, miễn phí, xuất JSON + Markdown để duyệt tay):
+  - `uv run python scripts/build_scenario_candidates.py --db-url sqlite:///path/to.db --output-json draft.json --output-md draft.md` *(hoặc `--api-base-url http://127.0.0.1:8000`; hỗ trợ `--business-id`, `--location`, `--category-code`, `--published-from`, `--published-to`, `--min-group-size`)*
 - Cập nhật review mới (CLI): chạy qua `uv run python scripts/refresh_reviews.py ...` (hoặc `.venv/bin/python`, không gọi `python3` hệ thống):
   ```bash
   uv run python scripts/refresh_reviews.py \
