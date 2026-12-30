@@ -297,12 +297,16 @@ def make_live_probe_fetcher(*, timeout_seconds: float = 20.0) -> ReviewFetcher:
     return _fetch
 
 
+MAX_INGEST_BATCH_SIZE = 500
+
+
 def run_refresh(
     *,
     api_client: httpx.Client,
     businesses: list[TrackedBusiness],
     fetcher: ReviewFetcher,
     max_reviews: int = 20,
+    batch_size: int = MAX_INGEST_BATCH_SIZE,
     rate_limit_seconds: float = 2.0,
     dry_run: bool = False,
     min_score: int = 50,
@@ -311,12 +315,19 @@ def run_refresh(
 ) -> RefreshSummary:
     """Refresh new reviews for each tracked business via POST /v1/ingest/reviews only.
 
+    - Automatically chunks payloads larger than `batch_size` (capped at `MAX_INGEST_BATCH_SIZE = 500`).
     - Relies strictly on server-side `dedupe_key` to avoid duplicating existing reviews.
     - Never updates or deletes `scenarios`.
     - Halts immediately upon `SourceBlockedError` (CAPTCHA, 403/429, network failure, limited view).
     """
     if isinstance(max_reviews, bool) or not isinstance(max_reviews, int) or max_reviews < 1:
         raise ValueError("max_reviews must be an integer >= 1")
+    if (
+        isinstance(batch_size, bool)
+        or not isinstance(batch_size, int)
+        or not (1 <= batch_size <= MAX_INGEST_BATCH_SIZE)
+    ):
+        raise ValueError(f"batch_size must be an integer between 1 and {MAX_INGEST_BATCH_SIZE}")
 
     summary = RefreshSummary(dry_run=dry_run, total_businesses=len(businesses))
 
@@ -403,59 +414,104 @@ def run_refresh(
             )
             continue
 
-        payload: dict[str, Any] = {
-            "items": items_payload,
-            "min_score": min_score,
-            "max_age_days": max_age_days,
-        }
-        try:
-            resp = api_client.post("/v1/ingest/reviews", json=payload)
-        except httpx.HTTPError as exc:
-            summary.halted_due_to_block = True
-            summary.results.append(
-                RefreshBusinessResult(
-                    business_id=biz.business_id,
-                    business_name=defaults["business_name"],
-                    status="blocked",
-                    fetched=len(items_payload),
-                    detail=f"API network error: {exc}",
+        chunks = [items_payload[i : i + batch_size] for i in range(0, len(items_payload), batch_size)]
+        total_chunks = len(chunks)
+        total_fetched = 0
+        total_accepted = 0
+        total_rejected = 0
+        total_quarantined = 0
+        total_duplicates = 0
+        chunk_errors: list[str] = []
+        halted = False
+
+        for chunk_idx, chunk in enumerate(chunks, start=1):
+            prefix = f"batch {chunk_idx}/{total_chunks}: " if total_chunks > 1 else ""
+            payload: dict[str, Any] = {
+                "items": chunk,
+                "min_score": min_score,
+                "max_age_days": max_age_days,
+            }
+            try:
+                resp = api_client.post("/v1/ingest/reviews", json=payload)
+            except httpx.HTTPError as exc:
+                halted = True
+                summary.halted_due_to_block = True
+                detail = f"{prefix}API network error: {exc}"
+                if total_chunks > 1 and total_fetched > 0:
+                    detail += f" (ingested {total_fetched}/{len(items_payload)} items)"
+                summary.results.append(
+                    RefreshBusinessResult(
+                        business_id=biz.business_id,
+                        business_name=defaults["business_name"],
+                        status="blocked",
+                        fetched=total_fetched,
+                        new_accepted=total_accepted,
+                        rejected=total_rejected,
+                        quarantined=total_quarantined,
+                        duplicates=total_duplicates,
+                        detail=detail,
+                    )
                 )
-            )
+                break
+
+            if resp.status_code in (403, 429):
+                halted = True
+                summary.halted_due_to_block = True
+                detail = f"{prefix}API HTTP {resp.status_code}"
+                if total_chunks > 1 and total_fetched > 0:
+                    detail += f" (ingested {total_fetched}/{len(items_payload)} items)"
+                summary.results.append(
+                    RefreshBusinessResult(
+                        business_id=biz.business_id,
+                        business_name=defaults["business_name"],
+                        status="blocked",
+                        fetched=total_fetched,
+                        new_accepted=total_accepted,
+                        rejected=total_rejected,
+                        quarantined=total_quarantined,
+                        duplicates=total_duplicates,
+                        detail=detail,
+                    )
+                )
+                break
+            if resp.status_code >= 400:
+                chunk_errors.append(f"{prefix}API HTTP {resp.status_code}: {resp.text[:300]}")
+                continue
+            try:
+                body = resp.json()
+                c_total = int(body["total"])
+                c_accepted = int(body["accepted"])
+                c_rejected = int(body["rejected"])
+                c_quarantined = int(body["quarantined"])
+                c_duplicates = int(body["duplicates"])
+            except (ValueError, KeyError, TypeError) as exc:
+                chunk_errors.append(f"{prefix}API invalid JSON response: {exc}")
+                continue
+
+            total_fetched += c_total
+            total_accepted += c_accepted
+            total_rejected += c_rejected
+            total_quarantined += c_quarantined
+            total_duplicates += c_duplicates
+
+        if halted:
             break
 
-        if resp.status_code in (403, 429):
-            summary.halted_due_to_block = True
-            summary.results.append(
-                RefreshBusinessResult(
-                    business_id=biz.business_id,
-                    business_name=defaults["business_name"],
-                    status="blocked",
-                    fetched=len(items_payload),
-                    detail=f"API HTTP {resp.status_code}",
-                )
-            )
-            break
-        if resp.status_code >= 400:
+        if chunk_errors:
+            detail = "; ".join(chunk_errors)
+            if total_chunks > 1 and total_fetched > 0:
+                detail += f" (ingested {total_fetched}/{len(items_payload)} items)"
             summary.results.append(
                 RefreshBusinessResult(
                     business_id=biz.business_id,
                     business_name=defaults["business_name"],
                     status="error",
-                    fetched=len(items_payload),
-                    detail=f"API HTTP {resp.status_code}: {resp.text[:300]}",
-                )
-            )
-            continue
-        try:
-            body = resp.json()
-        except ValueError as exc:
-            summary.results.append(
-                RefreshBusinessResult(
-                    business_id=biz.business_id,
-                    business_name=defaults["business_name"],
-                    status="error",
-                    fetched=len(items_payload),
-                    detail=f"API invalid JSON response: {exc}",
+                    fetched=total_fetched,
+                    new_accepted=total_accepted,
+                    rejected=total_rejected,
+                    quarantined=total_quarantined,
+                    duplicates=total_duplicates,
+                    detail=detail,
                 )
             )
             continue
@@ -465,11 +521,12 @@ def run_refresh(
                 business_id=biz.business_id,
                 business_name=defaults["business_name"],
                 status="ok",
-                fetched=body["total"],
-                new_accepted=body["accepted"],
-                rejected=body["rejected"],
-                quarantined=body["quarantined"],
-                duplicates=body["duplicates"],
+                fetched=total_fetched,
+                new_accepted=total_accepted,
+                rejected=total_rejected,
+                quarantined=total_quarantined,
+                duplicates=total_duplicates,
+                detail=f"batches={total_chunks}" if total_chunks > 1 else "",
             )
         )
 

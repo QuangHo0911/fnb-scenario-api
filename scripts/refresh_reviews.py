@@ -17,6 +17,7 @@ from pathlib import Path
 import httpx
 
 from fnb_scenario_api.refresh import (
+    MAX_INGEST_BATCH_SIZE,
     fetch_businesses_from_api,
     format_summary_table,
     load_businesses_from_file,
@@ -51,6 +52,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--max-reviews", type=int, default=20, help="Số review tối đa mỗi quán (>= 1)")
     parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=MAX_INGEST_BATCH_SIZE,
+        help=f"Số review tối đa mỗi lần gọi POST /v1/ingest/reviews (1–{MAX_INGEST_BATCH_SIZE})",
+    )
+    parser.add_argument(
         "--rate-limit-seconds",
         type=float,
         default=2.0,
@@ -78,6 +85,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.max_reviews < 1:
         parser.error("--max-reviews must be >= 1")
+    if not (1 <= args.batch_size <= MAX_INGEST_BATCH_SIZE):
+        parser.error(f"--batch-size must be between 1 and {MAX_INGEST_BATCH_SIZE}")
     max_age_days = None if args.max_age_days <= 0 else args.max_age_days
 
     with httpx.Client(base_url=args.api_base_url, timeout=args.timeout_seconds) as client:
@@ -96,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
             businesses=businesses,
             fetcher=fetcher,
             max_reviews=args.max_reviews,
+            batch_size=args.batch_size,
             rate_limit_seconds=args.rate_limit_seconds,
             dry_run=args.dry_run,
             min_score=args.min_score,

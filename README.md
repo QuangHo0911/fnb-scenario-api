@@ -34,7 +34,8 @@ uv run uvicorn fnb_scenario_api.main:app --reload
     - `--api-base-url` (mặc định `http://127.0.0.1:8000`): base URL của `fnb-scenario-api`.
     - `--businesses-file`: file JSON/CSV danh sách quán (tự khử trùng `business_id`); bỏ trống thì đọc `GET /v1/raw-reviews` (kèm override `source.business_url` từ `GET /v1/scenarios`, chỉ đọc, không ghi đè/xóa `scenarios`).
     - `--source-dir`: thư mục chứa snapshot JSON đã bỏ PII; bỏ trống dùng live probe fail-closed.
-    - `--max-reviews` (mặc định `20`, bắt buộc `>= 1`; giới hạn API `POST /v1/ingest/reviews` là `500`/batch).
+    - `--max-reviews` (mặc định `20`, bắt buộc `>= 1`; khi vượt `500` sẽ tự chia nhiều batch gọi `POST /v1/ingest/reviews`).
+    - `--batch-size` (mặc định `500`, giới hạn `1–500`): số review tối đa mỗi request `POST /v1/ingest/reviews`.
     - `--rate-limit-seconds` (mặc định `2.0`): thời gian nghỉ tối thiểu giữa 2 quán.
     - `--timeout-seconds` (mặc định `20.0`): HTTP timeout (giây).
     - `--min-score` (mặc định `60`): ngưỡng chất lượng CX tối thiểu (`0–100`).

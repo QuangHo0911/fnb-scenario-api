@@ -10,6 +10,7 @@ from fnb_scenario_api.config import Settings
 from fnb_scenario_api.connectors.google_maps_client import SourceBlockedError
 from fnb_scenario_api.main import create_app
 from fnb_scenario_api.refresh import (
+    MAX_INGEST_BATCH_SIZE,
     TrackedBusiness,
     fetch_businesses_from_api,
     format_summary_table,
@@ -597,3 +598,237 @@ def test_cli_exit_codes_for_error_and_invalid_max_reviews(tmp_path: Path):
             ]
         )
     assert exc.value.code == 2
+
+    # Invalid --batch-size outside 1..MAX_INGEST_BATCH_SIZE -> argparse error exit 2
+    for bad_bs in ("0", str(MAX_INGEST_BATCH_SIZE + 1)):
+        with pytest.raises(SystemExit) as exc:
+            cli.main(
+                [
+                    "--businesses-file",
+                    str(biz_file),
+                    "--source-dir",
+                    str(snap_dir),
+                    "--batch-size",
+                    bad_bs,
+                    "--dry-run",
+                ]
+            )
+        assert exc.value.code == 2
+
+
+def test_run_refresh_chunks_large_payload_and_aggregates_counts():
+    biz = TrackedBusiness("ChIJ_bulk", None, "Bulk Cafe", "HCM", "Cafe")
+    total_items = 1203
+    batch_sizes_seen: list[int] = []
+
+    def fetcher(b, _max_reviews):
+        return (
+            {
+                "business_name": b.business_name,
+                "place_id": b.business_id,
+                "location": b.location,
+                "raw_category": b.raw_category,
+            },
+            [{"rating": 5, "text_original": f"Mock review #{i} {REVIEW_EN_1}"} for i in range(total_items)],
+        )
+
+    def api_handler(req: httpx.Request) -> httpx.Response:
+        body = json.loads(req.content)
+        n = len(body["items"])
+        batch_sizes_seen.append(n)
+        return httpx.Response(
+            200,
+            json={
+                "total": n,
+                "accepted": n - 3,
+                "rejected": 1,
+                "quarantined": 1,
+                "duplicates": 1,
+            },
+        )
+
+    with httpx.Client(base_url="http://mock.test", transport=httpx.MockTransport(api_handler)) as mock_client:
+        for bad_bs in (0, -5, MAX_INGEST_BATCH_SIZE + 1, True):
+            with pytest.raises(ValueError, match="batch_size"):
+                run_refresh(
+                    api_client=mock_client,
+                    businesses=[biz],
+                    fetcher=fetcher,
+                    max_reviews=total_items,
+                    batch_size=bad_bs,
+                )
+
+        summary = run_refresh(
+            api_client=mock_client,
+            businesses=[biz],
+            fetcher=fetcher,
+            max_reviews=total_items,
+            rate_limit_seconds=0,
+        )
+
+    assert batch_sizes_seen == [500, 500, 203]
+    assert summary.halted_due_to_block is False
+    assert summary.results[0].status == "ok"
+    assert summary.results[0].detail == "batches=3"
+    assert summary.totals == {
+        "fetched": 1203,
+        "new_accepted": 1194,
+        "rejected": 3,
+        "quarantined": 3,
+        "duplicates": 3,
+    }
+
+
+def test_run_refresh_chunks_end_to_end_with_dedupe(tmp_path: Path):
+    snap_dir = tmp_path / "snaps"
+    reviews = [
+        {"rating": 5, "text_original": f"Visit #{i}: {REVIEW_EN_1}"}
+        for i in range(5)
+    ]
+    _write_snapshot(snap_dir, "ChIJ_e2e_chunk", reviews)
+    businesses = [
+        TrackedBusiness("ChIJ_e2e_chunk", None, "Mock Cafe HCM", "HCM", "Cafe"),
+    ]
+    with _make_client(tmp_path) as client:
+        s1 = run_refresh(
+            api_client=client,
+            businesses=businesses,
+            fetcher=make_snapshot_fetcher(snap_dir),
+            max_reviews=20,
+            batch_size=2,
+            rate_limit_seconds=0,
+        )
+        assert s1.results[0].status == "ok"
+        assert s1.results[0].detail == "batches=3"
+        assert s1.totals == {
+            "fetched": 5,
+            "new_accepted": 5,
+            "rejected": 0,
+            "quarantined": 0,
+            "duplicates": 0,
+        }
+
+        s2 = run_refresh(
+            api_client=client,
+            businesses=businesses,
+            fetcher=make_snapshot_fetcher(snap_dir),
+            max_reviews=20,
+            batch_size=2,
+            rate_limit_seconds=0,
+        )
+        assert s2.totals == {
+            "fetched": 5,
+            "new_accepted": 0,
+            "rejected": 0,
+            "quarantined": 0,
+            "duplicates": 5,
+        }
+        assert len(client.get("/v1/raw-reviews").json()) == 5
+
+
+def test_run_refresh_chunk_partial_error_and_midstream_block():
+    biz_list = [
+        TrackedBusiness("ChIJ_partial", None, "Partial Cafe", "HCM", "Cafe"),
+        TrackedBusiness("ChIJ_after_partial", None, "After Cafe", "HCM", "Cafe"),
+    ]
+
+    def fetcher(b, _max_reviews):
+        n = 6 if b.business_id == "ChIJ_partial" else 1
+        return (
+            {
+                "business_name": b.business_name,
+                "place_id": b.business_id,
+                "location": b.location,
+                "raw_category": b.raw_category,
+            },
+            [{"rating": 5, "text_original": f"Mock #{i} {REVIEW_EN_1}"} for i in range(n)],
+        )
+
+    calls: list[tuple[str, int]] = []
+
+    def partial_error_handler(req: httpx.Request) -> httpx.Response:
+        items = json.loads(req.content)["items"]
+        bid = items[0]["business_id"]
+        calls.append((bid, len(items)))
+        if bid == "ChIJ_partial" and len(calls) == 2:
+            return httpx.Response(422, text="bad item in batch 2")
+        return httpx.Response(
+            200,
+            json={"total": len(items), "accepted": len(items), "rejected": 0, "quarantined": 0, "duplicates": 0},
+        )
+
+    with httpx.Client(base_url="http://mock.test", transport=httpx.MockTransport(partial_error_handler)) as c1:
+        s_err = run_refresh(
+            api_client=c1,
+            businesses=biz_list,
+            fetcher=fetcher,
+            batch_size=2,
+            rate_limit_seconds=0,
+        )
+    assert calls == [("ChIJ_partial", 2), ("ChIJ_partial", 2), ("ChIJ_partial", 2), ("ChIJ_after_partial", 1)]
+    assert s_err.halted_due_to_block is False
+    assert [r.status for r in s_err.results] == ["error", "ok"]
+    assert s_err.results[0].fetched == 4
+    assert s_err.results[0].new_accepted == 4
+    assert "batch 2/3" in s_err.results[0].detail
+    assert "ingested 4/6" in s_err.results[0].detail
+
+    # Mid-stream 429 must halt immediately and keep counts from committed batch 1
+    calls_429: list[str] = []
+
+    def block_midstream_handler(req: httpx.Request) -> httpx.Response:
+        items = json.loads(req.content)["items"]
+        calls_429.append(items[0]["business_id"])
+        if len(calls_429) == 2:
+            return httpx.Response(429, text="rate limited")
+        return httpx.Response(
+            200,
+            json={"total": len(items), "accepted": len(items), "rejected": 0, "quarantined": 0, "duplicates": 0},
+        )
+
+    with httpx.Client(base_url="http://mock.test", transport=httpx.MockTransport(block_midstream_handler)) as c2:
+        s_blk = run_refresh(
+            api_client=c2,
+            businesses=biz_list,
+            fetcher=fetcher,
+            batch_size=2,
+            rate_limit_seconds=0,
+        )
+    assert calls_429 == ["ChIJ_partial", "ChIJ_partial"]
+    assert s_blk.halted_due_to_block is True
+    assert len(s_blk.results) == 1
+    assert s_blk.results[0].status == "blocked"
+    assert s_blk.results[0].fetched == 2
+    assert s_blk.results[0].new_accepted == 2
+    assert "batch 2/3" in s_blk.results[0].detail
+    assert "ingested 2/6" in s_blk.results[0].detail
+
+    # Mid-stream network error must halt immediately and keep counts from committed batch 1
+    calls_net: list[str] = []
+
+    def net_midstream_handler(req: httpx.Request) -> httpx.Response:
+        items = json.loads(req.content)["items"]
+        calls_net.append(items[0]["business_id"])
+        if len(calls_net) == 2:
+            raise httpx.ConnectError("connection reset", request=req)
+        return httpx.Response(
+            200,
+            json={"total": len(items), "accepted": len(items), "rejected": 0, "quarantined": 0, "duplicates": 0},
+        )
+
+    with httpx.Client(base_url="http://mock.test", transport=httpx.MockTransport(net_midstream_handler)) as c3:
+        s_net = run_refresh(
+            api_client=c3,
+            businesses=biz_list,
+            fetcher=fetcher,
+            batch_size=2,
+            rate_limit_seconds=0,
+        )
+    assert calls_net == ["ChIJ_partial", "ChIJ_partial"]
+    assert s_net.halted_due_to_block is True
+    assert len(s_net.results) == 1
+    assert s_net.results[0].status == "blocked"
+    assert s_net.results[0].fetched == 2
+    assert s_net.results[0].new_accepted == 2
+    assert "batch 2/3" in s_net.results[0].detail
+    assert "ingested 2/6" in s_net.results[0].detail
