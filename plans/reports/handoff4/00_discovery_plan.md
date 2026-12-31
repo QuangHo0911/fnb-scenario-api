@@ -13,6 +13,8 @@
 
 **Total Selected Venues: `14` (`3` existing + `11` new — `100%` genuine `gcid:live_music_bar`, zero forced labels).**
 
+> **Export delta note:** Venue `09` (*The 1920's Lounge*) displayed `4,342` total reviews on Google Maps at discovery time; sequential `google-reviews-cli` export completed (`exit_code=0`, `END TOKEN reached`) with `4,341` unique reviews (`99.98%` — 1-review delta typical of a hidden/deleted review on Maps).
+
 ## Selected New Venues (`11` Total)
 
 | # | City | Business Name | District (Maps) | Rating (Reviews) | `ftid` (`source_place_id`) | `place_id` (`ChIJ...`) | Status (Maps) |
