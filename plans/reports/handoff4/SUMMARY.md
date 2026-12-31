@@ -19,5 +19,6 @@
 | 07 | `HAN` | Angela Hanoi - Dance Show & Live Music Bar | `ChIJMSax9XqrNTERcpcUMwHFfNo` | `0` (`completed`) | `74 / 55 / 2` | `28/28` | `0/55` | `2` (`1/0/1`) | `55.50` | `6/10 · 4/10` | [07_angela_hanoi.md](07_angela_hanoi.md) |
 | 08 | `HAN` | Son Ca Music Cafe | `ChIJCfLRX6RTNDERnrITwqSSIx8` | `0` (`completed`) | `12 / 1 / 0` | `0` | `0/1` | `0` (0 acc) | `—` | `0/10 · 0/10` | [08_son_ca_music_cafe.md](08_son_ca_music_cafe.md) |
 | 09 | `DAD` | The 1920's Lounge | `ChIJp5h-DjMYQjERTMBHOnlub0o` | `0` (`completed`) | `4,341 / 3,156 / 224` | `626/626` | `0/3,156` | `14` (`5/4/5`) | `67.86` | `10/10 · 10/10` | [09_the_1920s_lounge.md](09_the_1920s_lounge.md) |
+| 10 | `DAD` | C Bar | `ChIJh8C0GlYXQjERhjmDp-ik-Uc` | `0` (`completed`) | `659 / 446 / 42` | `121/121` | `0/446` | `13` (`4/4/5`) | `64.85` | `10/10 · 10/10` | [10_c_bar.md](10_c_bar.md) |
 
-*Remaining: `DAD` #10 (`C Bar`) scenarios + #11 (`Phòng trà Lãng Du`) commit.*
+*Remaining: commit `DAD` #11 (`Phòng trà Lãng Du`).*
