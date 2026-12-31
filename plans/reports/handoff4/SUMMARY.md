@@ -13,5 +13,6 @@
 | 01 | `HCM` | Phòng trà Vừng ơi mở ra | `ChIJrydL4UQvdTERVpLsRU7G2Yo` | `0` (`completed`) | `693 / 377 / 44` | `3/3` | `0/377` | `13` (`5/4/4`) | `60.38` | `10/10 · 9/10` | [01_phong_tra_vung_oi_mo_ra.md](01_phong_tra_vung_oi_mo_ra.md) |
 | 02 | `HCM` | MZ Club - Live Music | `ChIJzfA75jwvdTERNtCH4CU0HIA` | `0` (`completed`) | `534 / 298 / 32` | `40/40` | `0/298` | `12` (`2/4/6`) | `59.08` | `9/10 · 10/10` | [02_mz_club_live_music.md](02_mz_club_live_music.md) |
 | 03 | `HCM` | Bến Thành Music Lounge | `ChIJ86SLou0vdTER8ScdhpwGUDc` | `0` (`completed`) | `351 / 200 / 46` | `2/2` | `0/200` | `14` (`5/4/5`) | `63.29` | `10/10 · 10/10` | [03_ben_thanh_music_lounge.md](03_ben_thanh_music_lounge.md) |
+| 04 | `HCM` | Blue Monkey Bar Saigon | `ChIJL529z7UndTER2pKWcTPXdRg` | `0` (`completed`) | `131 / 57 / 3` | `2/2` | `0/57` | `3` (`1/1/1`) | `64.67` | `7/10 · 7/10` | [04_blue_monkey_bar_saigon.md](04_blue_monkey_bar_saigon.md) |
 
-*Discovery completed (`00_discovery_plan.md`: `11` new verified `Live music bar` venues = `4 HCM + 4 HAN + 3 DAD`, `14` total w/ Handoff 3; exhaustive search confirmed no 5th active `Live music bar` in Da Nang).*
+*`HCM` complete (`5/5` verified `gcid:live_music_bar`). Now exporting `HAN` (`05–08`) then `DAD` (`09–11`).*
