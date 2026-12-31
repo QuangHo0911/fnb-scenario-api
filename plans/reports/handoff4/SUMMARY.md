@@ -17,5 +17,6 @@
 | 05 | `HAN` | MIKEY'S ROCK CITY - Philippine Bar & Restaurant Hanoi, Vietnam | `ChIJgbmqORqrNTERlxd9HTk5Acc` | `0` (`completed`) | `357 / 196 / 16` | `5/5` | `0/196` | `9` (`3/2/4`) | `58.00` | `10/10 · 7/10` | [05_mikeys_rock_city.md](05_mikeys_rock_city.md) |
 | 06 | `HAN` | MIDDLE CAFE - LIVEMUSIC BAR | `ChIJuaPNwrmrNTERtTXlW9WDkRw` | `0` (`completed`) | `246 / 195 / 21` | `17/17` | `0/195` | `9` (`3/1/5`) | `61.89` | `9/10 · 10/10` | [06_middle_cafe.md](06_middle_cafe.md) |
 | 07 | `HAN` | Angela Hanoi - Dance Show & Live Music Bar | `ChIJMSax9XqrNTERcpcUMwHFfNo` | `0` (`completed`) | `74 / 55 / 2` | `28/28` | `0/55` | `2` (`1/0/1`) | `55.50` | `6/10 · 4/10` | [07_angela_hanoi.md](07_angela_hanoi.md) |
+| 08 | `HAN` | Son Ca Music Cafe | `ChIJCfLRX6RTNDERnrITwqSSIx8` | `0` (`completed`) | `12 / 1 / 0` | `0` | `0/1` | `0` (0 acc) | `—` | `0/10 · 0/10` | [08_son_ca_music_cafe.md](08_son_ca_music_cafe.md) |
 
-*`HCM` (`5/5`) done. Committing `HAN` #06 (`MIDDLE CAFE`) then #08 (`Son Ca`). Exporting `DAD` #09 (`The 1920's Lounge`).*
+*`HCM` (`5/5`) and `HAN` (`5/5`) complete! Exporting `DAD` #09 (`The 1920's Lounge`), then `DAD` #10 (`C Bar`) and #11 (`Phòng trà Lãng Du`).*
