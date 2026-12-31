@@ -7,7 +7,7 @@
 
 ## Ground-Truth Discovery Count Across 3 Cities
 
-- **`HCM`:** `5/5` verified active (`1` existing + **`4` new**; additional verified spares `VIET STAR BUFFET CLUB` [291], `Monalux Live Music` [102], `CUR8 Music Cafe-Bar` [206, held aside to avoid potential name overlap with an unrelated workspace client folder]).
+- **`HCM`:** `6/5` verified active (`1` existing + `4` Handoff 4 + **`1` CUR8 Music Cafe-Bar** [`206`, added post-Handoff 4 on explicit user approval using strictly public Google Maps reviews]; additional verified spares `VIET STAR BUFFET CLUB` [291], `Monalux Live Music` [102]).
 - **`HAN`:** `5/5` verified active (`1` existing + **`4` new**; exhaustive city + district checks across `Tay Ho`, `Hai Ba Trung`, `Cau Giay`, `Long Bien` confirmed only `3` non-excluded active `Live music bar` venues with `>= 50` reviews exist; `Son Ca Music Cafe` [12 reviews] is the 4th active venue with reviews and daily schedule; tiny backups: `Hùng Bolero cafe Âm Nhạc` [4], `Hanoi Beats` [2]).
 - **`DAD`:** **`4/5` verified active** (`1` existing + **`3` new**; exhaustive searches across `live music bar Da Nang`, `"Live music bar"` centered on Da Nang & Mỹ Khê/Ngũ Hành Sơn, `Son Tra`, `bar nhạc sống Đà Nẵng`, `phòng trà`, `acoustic bar`, `nhạc sống`, `music bar` confirmed **no 5th active `Live music bar` exists on Google Maps in Da Nang** — quoted `"Live music bar"` feed hits such as `The Trip 66`, `CHEERS PUB & BBQ`, `Emma's bar Da Nang`, `B.G. House`, `Kong 72 Speakeasy` show primary category `Bar` on their place panels).
 

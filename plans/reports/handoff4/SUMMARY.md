@@ -91,3 +91,14 @@
 | `/Users/apple/Artifacts/fnb-scenario-api/handoff4/screenshots/h4_10_c_bar_scenarios_swagger.png` | Refreshed `HTTP 200`, `len=27417` | `c4476751537c57ce12052a2f7e41f5666c18f343927ab0e100f0573288109f32` |
 
 *Per-venue raw/clean/dedupe/scenarios SHA-256 hashes live in each individual `01_..11_*.md` report. All `11` `/summary` PNGs and `5` unchanged `/scenarios` PNGs (`04/07/08/09/11`) remain exact matches to [verify-checker3-pii-visual-rubric.md](verify-checker3-pii-visual-rubric.md).*
+
+## Post-Handoff 4 Addendum: Business 12 — CUR8 Music Cafe-Bar (`HCM`, User-Approved)
+
+Added strictly from public Google Maps reviews (`"thêm cur8 và push"`, zero internal client data read or referenced):
+- **Live merged DB (`fnb_scenarios_combined.db`):** SHA-256 **`f1c5f29eccfd51a2f4bd57e209aae0c9bbc061b464ac57b58611ca731ed9c728`**
+- **Updated live `:8765` totals:** **`16` businesses** (`1` `gcid:cafe` + **`15` `gcid:live_music_bar`**: `6` HCM + `5` HAN + `4` DAD), **`11,631` `raw_reviews`** (`+153`), **`1,653` resolved quarantine (`0` open)**, **`146` `scenarios`** (`133` `gcid:live_music_bar` + `13` `gcid:cafe`, `+6`), **`355` `scenario_reviews`** (`+11`)
+- **CUR8 report & independent audit:** [12_cur8_music_cafe_bar.md](12_cur8_music_cafe_bar.md) · [verify-cur8-independent.md](verify-cur8-independent.md) (`PASS (bounded)`, `0 crit · 0 maj · 8 min`, independent rubric **`66.25/100`** data-limited FAIL — `202 × 5★`, `4 × 4★`, `0 × 1–3★` on Maps)
+- **Updated merged export & screenshots (`713/713` sealed `AGENT_OK`):**
+  - `h4_combined_scenarios_export.json` (`dafd1f94c50ef9c3adee91e6016f554c58e780451b35775a136ab95d6020b1b9`)
+  - `h4_all_live_music_bar_scenarios_swagger.png` (`52a9ad98c30e32f38f0adc801765db290599388c20dc42b483095b160d9f1497`, `len=299322`, `133` lmb)
+  - `h4_all_scenarios_total_swagger.png` (`87048c9b001eb0fa86f0c303e58d51cdef5544de42835de6be387d72a6ff3989`, `len=323397`, `146` total)
