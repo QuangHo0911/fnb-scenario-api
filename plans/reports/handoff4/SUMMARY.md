@@ -18,5 +18,6 @@
 | 06 | `HAN` | MIDDLE CAFE - LIVEMUSIC BAR | `ChIJuaPNwrmrNTERtTXlW9WDkRw` | `0` (`completed`) | `246 / 195 / 21` | `17/17` | `0/195` | `9` (`3/1/5`) | `61.89` | `9/10 · 10/10` | [06_middle_cafe.md](06_middle_cafe.md) |
 | 07 | `HAN` | Angela Hanoi - Dance Show & Live Music Bar | `ChIJMSax9XqrNTERcpcUMwHFfNo` | `0` (`completed`) | `74 / 55 / 2` | `28/28` | `0/55` | `2` (`1/0/1`) | `55.50` | `6/10 · 4/10` | [07_angela_hanoi.md](07_angela_hanoi.md) |
 | 08 | `HAN` | Son Ca Music Cafe | `ChIJCfLRX6RTNDERnrITwqSSIx8` | `0` (`completed`) | `12 / 1 / 0` | `0` | `0/1` | `0` (0 acc) | `—` | `0/10 · 0/10` | [08_son_ca_music_cafe.md](08_son_ca_music_cafe.md) |
+| 09 | `DAD` | The 1920's Lounge | `ChIJp5h-DjMYQjERTMBHOnlub0o` | `0` (`completed`) | `4,341 / 3,156 / 224` | `626/626` | `0/3,156` | `14` (`5/4/5`) | `67.86` | `10/10 · 10/10` | [09_the_1920s_lounge.md](09_the_1920s_lounge.md) |
 
-*`HCM` (`5/5`) and `HAN` (`5/5`) complete! Exporting `DAD` #09 (`The 1920's Lounge`), then `DAD` #10 (`C Bar`) and #11 (`Phòng trà Lãng Du`).*
+*Remaining: `DAD` #10 (`C Bar`) scenarios + #11 (`Phòng trà Lãng Du`) commit.*
