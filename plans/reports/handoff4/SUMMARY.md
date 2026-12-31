@@ -11,5 +11,6 @@
 | # | City | Business Name | `place_id` (`ChIJ...`) | Export Exit | Raw / L1 / Acc | Quar Translated | Dedupe P2 | Scenarios | `q_avg` | Aspects / Stages | Report |
 |---:|---|---|---|---:|---|---:|---|---:|---:|---|---|
 | 01 | `HCM` | Phòng trà Vừng ơi mở ra | `ChIJrydL4UQvdTERVpLsRU7G2Yo` | `0` (`completed`) | `693 / 377 / 44` | `3/3` | `0/377` | `13` (`5/4/4`) | `60.38` | `10/10 · 9/10` | [01_phong_tra_vung_oi_mo_ra.md](01_phong_tra_vung_oi_mo_ra.md) |
+| 02 | `HCM` | MZ Club - Live Music | `ChIJzfA75jwvdTERNtCH4CU0HIA` | `0` (`completed`) | `534 / 298 / 32` | `40/40` | `0/298` | `12` (`2/4/6`) | `59.08` | `9/10 · 10/10` | [02_mz_club_live_music.md](02_mz_club_live_music.md) |
 
-*Discovery for `DAD` and Hanoi bonus district check still in progress; `HCM` #2 (`MZ Club - Live Music`) exported (`exit=0`, `534` reviews) and awaiting translation/scenarios.*
+*Discovery for `DAD` and Hanoi bonus district check still in progress; `HCM` #3 (`Bến Thành Music Lounge`) exported (`exit=0`, `351` reviews) and translating; `HCM` #4 (`Blue Monkey Bar Saigon`) exporting.*
