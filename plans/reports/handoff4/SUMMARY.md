@@ -15,6 +15,7 @@
 | 03 | `HCM` | Bến Thành Music Lounge | `ChIJ86SLou0vdTER8ScdhpwGUDc` | `0` (`completed`) | `351 / 200 / 46` | `2/2` | `0/200` | `14` (`5/4/5`) | `63.29` | `10/10 · 10/10` | [03_ben_thanh_music_lounge.md](03_ben_thanh_music_lounge.md) |
 | 04 | `HCM` | Blue Monkey Bar Saigon | `ChIJL529z7UndTER2pKWcTPXdRg` | `0` (`completed`) | `131 / 57 / 3` | `2/2` | `0/57` | `3` (`1/1/1`) | `64.67` | `7/10 · 7/10` | [04_blue_monkey_bar_saigon.md](04_blue_monkey_bar_saigon.md) |
 | 05 | `HAN` | MIKEY'S ROCK CITY - Philippine Bar & Restaurant Hanoi, Vietnam | `ChIJgbmqORqrNTERlxd9HTk5Acc` | `0` (`completed`) | `357 / 196 / 16` | `5/5` | `0/196` | `9` (`3/2/4`) | `58.00` | `10/10 · 7/10` | [05_mikeys_rock_city.md](05_mikeys_rock_city.md) |
+| 06 | `HAN` | MIDDLE CAFE - LIVEMUSIC BAR | `ChIJuaPNwrmrNTERtTXlW9WDkRw` | `0` (`completed`) | `246 / 195 / 21` | `17/17` | `0/195` | `9` (`3/1/5`) | `61.89` | `9/10 · 10/10` | [06_middle_cafe.md](06_middle_cafe.md) |
 | 07 | `HAN` | Angela Hanoi - Dance Show & Live Music Bar | `ChIJMSax9XqrNTERcpcUMwHFfNo` | `0` (`completed`) | `74 / 55 / 2` | `28/28` | `0/55` | `2` (`1/0/1`) | `55.50` | `6/10 · 4/10` | [07_angela_hanoi.md](07_angela_hanoi.md) |
 
-*`HCM` complete (`5/5`). Retrying `HAN` #06 (`MIDDLE CAFE`) via direct `?q=place_id:` URL, then `HAN` #08 (`Son Ca`) and `DAD` (`09–11`).*
+*`HCM` (`5/5`) done. Committing `HAN` #06 (`MIDDLE CAFE`) then #08 (`Son Ca`). Exporting `DAD` #09 (`The 1920's Lounge`).*
