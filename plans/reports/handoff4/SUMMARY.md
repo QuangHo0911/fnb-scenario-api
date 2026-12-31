@@ -72,7 +72,7 @@
   - `T1` (`07 rev_5f3c19dbf4704370`): minor omission of bottled-water switch / car model in `text_vi`; all monetary & count figures exact.
   - `DEF-V3-01`: raw Layer 1 `owner_response.text` in clean JSONs (outside Git) keeps public reviewer greeting names (`02/05/09`) and `5` hotline / `2` FB URL hits (scrubbed from DB `raw_reviews.owner_response_json` on ingest; not exposed by `GET /v1/scenarios`).
   - `DEF-V3-02` / `DEF-V3-03`: inherent Swagger UI full-page height / scrollable response box traits (all `24/24` PNGs verified crisp & `HTTP 200` byte-exact).
-- **Round-2 Verification:** Pending fresh read-only `V2-round2` audit ([verify-checker2-facts-round2.md](verify-checker2-facts-round2.md)) after this commit.
+- **Round-2 Verification:** `V2-round2` ([verify-checker2-facts-round2.md](verify-checker2-facts-round2.md)) — **`PASS (bounded)`** (`0 critical`, `0 major`, `1 minor` optional editorial note `R2-01` double-parenthetical in `D7`). Confirmed `12/12` `D1..D12` closed, `DEF-V3-04` keep-verbatim verified, `51/51` baseline preserved, `8/8` refreshed PNGs `HTTP 200` byte-exact, `11/11` `SUMMARY.md` hashes `OK`, `12/12` pin `OK`, `335/335` seal subset `OK`, `AGENT_OK`.
 
 ## Key External Artifacts & SHA-256 (Outside Git, Sealed in `/Users/apple/Artifacts/manifest.json`)
 
