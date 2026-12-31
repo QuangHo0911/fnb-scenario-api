@@ -12,5 +12,6 @@
 |---:|---|---|---|---:|---|---:|---|---:|---:|---|---|
 | 01 | `HCM` | Phòng trà Vừng ơi mở ra | `ChIJrydL4UQvdTERVpLsRU7G2Yo` | `0` (`completed`) | `693 / 377 / 44` | `3/3` | `0/377` | `13` (`5/4/4`) | `60.38` | `10/10 · 9/10` | [01_phong_tra_vung_oi_mo_ra.md](01_phong_tra_vung_oi_mo_ra.md) |
 | 02 | `HCM` | MZ Club - Live Music | `ChIJzfA75jwvdTERNtCH4CU0HIA` | `0` (`completed`) | `534 / 298 / 32` | `40/40` | `0/298` | `12` (`2/4/6`) | `59.08` | `9/10 · 10/10` | [02_mz_club_live_music.md](02_mz_club_live_music.md) |
+| 03 | `HCM` | Bến Thành Music Lounge | `ChIJ86SLou0vdTER8ScdhpwGUDc` | `0` (`completed`) | `351 / 200 / 46` | `2/2` | `0/200` | `14` (`5/4/5`) | `63.29` | `10/10 · 10/10` | [03_ben_thanh_music_lounge.md](03_ben_thanh_music_lounge.md) |
 
-*Discovery for `DAD` and Hanoi bonus district check still in progress; `HCM` #3 (`Bến Thành Music Lounge`) exported (`exit=0`, `351` reviews) and translating; `HCM` #4 (`Blue Monkey Bar Saigon`) exporting.*
+*Discovery completed (`00_discovery_plan.md`: `11` new verified `Live music bar` venues = `4 HCM + 4 HAN + 3 DAD`, `14` total w/ Handoff 3; exhaustive search confirmed no 5th active `Live music bar` in Da Nang).*
